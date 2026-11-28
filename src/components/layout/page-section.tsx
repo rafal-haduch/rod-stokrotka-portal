@@ -90,6 +90,7 @@ export default function PageSection({
     bottomPadding = 'large',
     horizontalPadding = 'medium',
     children,
+    className,
     ...props
 }: PageSectionProps) {
     return (
@@ -100,7 +101,7 @@ export default function PageSection({
                     bottomPadding,
                     horizontalPadding,
                 }),
-                props.className
+                className
             )}
             {...props}
         >
