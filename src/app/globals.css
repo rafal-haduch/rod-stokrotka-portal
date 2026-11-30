@@ -127,6 +127,11 @@
     --surface-border: var(--background-brand-primary-accent);
     --surface-content: var(--foreground-brand-primary-strong);
 
+    --table-background-brand-head: var(--background-brand-primary-soft);
+    --table-content-brand-head: var(--foreground-brand-primary-strong);
+    --table-background-brand-alternating-row: var(--background-secondary);
+    --table-background-brand-row-hover: var(--brand-primary-100);
+
     --h1-color: var(--foreground-primary);
 
     --decorative-line-color: var(--background-brand-primary-accent);
@@ -233,6 +238,11 @@
     --surface-border: var(--background-brand-secondary-accent);
     --surface-content: var(--foreground-brand-secondary-accent);
 
+    --table-background-brand-head: var(--background-brand-primary-soft);
+    --table-content-brand-head: var(--foreground-brand-secondary-accent);
+    --table-background-brand-alternating-row: var(--background-secondary);
+    --table-background-brand-row-hover: var(--brand-primary-100);
+
     --h1-color: var(--foreground-brand-secondary-accent);
 
     --decorative-line-color: var(--foreground-brand-secondary-accent);
@@ -337,6 +347,11 @@
     --surface-gradient-to-hover: var(--brand-primary-500);
     --surface-border: var(--background-brand-secondary-accent);
     --surface-content: var(--foreground-brand-secondary-accent);
+
+    --table-background-brand-head: var(--background-brand-primary-soft);
+    --table-content-brand-head: var(--foreground-brand-secondary-accent);
+    --table-background-brand-alternating-row: var(--background-secondary);
+    --table-background-brand-row-hover: var(--brand-primary-100);
 
     --h1-color: var(--foreground-brand-secondary-accent);
 
@@ -443,6 +458,11 @@
     --surface-border: var(--background-brand-secondary-accent);
     --surface-content: var(--foreground-brand-secondary-accent);
 
+    --table-background-brand-head: var(--background-brand-primary-soft);
+    --table-content-brand-head: var(--foreground-brand-secondary-accent);
+    --table-background-brand-alternating-row: var(--background-secondary);
+    --table-background-brand-row-hover: var(--brand-primary-100);
+
     --h1-color: var(--foreground-brand-secondary-accent);
 
     --decorative-line-color: var(--background-brand-secondary-accent);
@@ -547,6 +567,11 @@
     --surface-gradient-to-hover: var(--brand-primary-500);
     --surface-border: var(--background-brand-secondary-accent);
     --surface-content: var(--foreground-brand-secondary-strong);
+
+    --table-background-brand-head: var(--background-brand-primary-soft);
+    --table-content-brand-head: var(--foreground-brand-secondary-accent);
+    --table-background-brand-alternating-row: var(--background-secondary);
+    --table-background-brand-row-hover: var(--brand-primary-100);
 
     --h1-color: var(--foreground-brand-secondary-accent);
 
@@ -676,6 +701,19 @@
     --color-surface-border: var(--surface-border);
     --color-surface-content: var(--surface-content);
 
+    /* Table */
+    --color-table-background-head: var(--color-neutral-200);
+    --color-table-content-head: var(--foreground-primary);
+    --color-table-background-alternating-row-: var(--color-neutral-50);
+    --color-table-background-row-hover: var(--color-neutral-100);
+
+    --color-table-background-brand-head: var(--table-background-brand-head);
+    --color-table-content-brand-head: var(--table-content-brand-head);
+    --color-table-background-brand-alternating-row: var(--table-background-brand-alternating-row);
+    --color-table-background-brand-row-hover: var(--table-background-brand-row-hover);
+
+    --color-table-border: var(--color-slate-700);
+
     --color-h1-color: var(--h1-color);
 
     --color-decorative-line-color: var(--decorative-line-color);
@@ -688,11 +726,15 @@
 
 @layer base {
     body {
-        @apply bg-background-secondary text-foreground-secondary font-sans antialiased;
+        @apply bg-background-secondary text-foreground-secondary font-sans text-lg antialiased;
     }
 
     main {
         @apply bg-background-primary;
+    }
+
+    section {
+        @apply scroll-mt-24;
     }
 
     h2,
@@ -704,7 +746,7 @@
     }
 
     h1 {
-        @apply text-h1-color font-display text-center text-6xl font-bold;
+        @apply text-h1-color font-display pt-8 text-center text-6xl font-bold;
     }
 
     h2 {
@@ -718,9 +760,33 @@
     address {
         @apply not-italic;
     }
+
+    table {
+        @apply text-base;
+    }
+
+    thead th {
+        @apply font-bold;
+    }
+
+    th {
+        @apply font-normal;
+    }
 }
 
 @layer components {
+    .h1 {
+        @apply text-h1-color font-display pt-8 text-center text-6xl font-bold;
+    }
+
+    .h2 {
+        @apply mb-4 text-center font-serif text-2xl uppercase sm:text-3xl;
+    }
+
+    .h3 {
+        @apply text-xl font-semibold normal-case sm:text-2xl;
+    }
+
     .link-context {
         @apply text-foreground-brand-primary-accent hover:text-foreground-brand-primary-strong font-semibold hover:underline;
     }
@@ -768,7 +834,7 @@
     }
 
     .btn-outline {
-        @apply hover:from-button-gradient-from hover:to-button-gradient-to border-button-border hover:text-button-primary-content text-button-content bg-transparent hover:bg-linear-to-br;
+        @apply hover:from-button-gradient-from hover:to-button-gradient-to border-button-border hover:text-button-primary-content text-button-content bg-white hover:bg-linear-to-br;
     }
 
     .btn-ghost {
@@ -800,6 +866,29 @@
     /* TODO button loading state */
     .btn-loading {
         @apply bg-pink-400;
+    }
+
+    /* --- Table --- */
+    .table-border {
+        @apply border-collapse;
+    }
+
+    .table-border tbody tr:first-child > * {
+        @apply border-t-0;
+    }
+
+    .table-border th,
+    .table-border td {
+        @apply border-table-border border px-2 py-1 text-center;
+    }
+
+    .table-alternating-rows tbody tr:nth-child(even) {
+        @apply bg-table-background-brand-alternating-row;
+    }
+
+    /* --- Form --- */
+    .input-form {
+        @apply border-surface-border w-full rounded-xl border-2 bg-white p-2 outline-0;
     }
 
     /* --- Animations --- */

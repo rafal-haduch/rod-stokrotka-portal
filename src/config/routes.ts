@@ -109,7 +109,7 @@ export const ROUTES = {
         path: '/polityka-prywatnosci',
         label: 'Polityka prywatności',
     },
-    LOGIN: {
+    SIGN_IN: {
         path: '/logowanie',
         label: 'Logowanie',
     },

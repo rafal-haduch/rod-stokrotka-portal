@@ -95,11 +95,11 @@ export const SEO = {
             canonical: ROUTES.PRIVACY_POLICY.path,
         },
     },
-    LOGIN: {
+    SIGN_IN: {
         title: 'Logowanie',
         description: '...',
         alternates: {
-            canonical: ROUTES.LOGIN.path,
+            canonical: ROUTES.SIGN_IN.path,
         },
     },
     MY_ACCOUNT: { robots: { index: false, follow: false } },

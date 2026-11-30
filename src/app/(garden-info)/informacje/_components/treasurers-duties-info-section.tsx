@@ -1,18 +1,24 @@
 import { treasurerDutySchedule } from '@/content/treasurers-duties';
 
-export default function TreasurersDutiesSection() {
+import SectionForInformation from '@/app/(garden-info)/informacje/_components/section-for-information';
+import { INFORMATIONS_PAGE_SECTIONS } from '@/app/(garden-info)/informacje/page';
+
+export default function TreasurersDutiesInfoSection() {
     return (
-        <section id="dyzury-skarbnika">
-            <h3 className="text-center">
-                Dyżury Skarbnika (działka 25) na {treasurerDutySchedule.year} rok
-            </h3>
+        <SectionForInformation
+            id={INFORMATIONS_PAGE_SECTIONS.treasurersDuties}
+            ariaLabelledBy="treasures-duties-title"
+        >
+            <h2 id="treasures-duties-title" className="h3">
+                Dyżury skarbnika (działka 25) na {treasurerDutySchedule.year} rok
+            </h2>
             <p>
                 W związku ze zbliżającym się końcem sezonu działkowego w 2026 roku informujemy, że
                 dyżury skarbnika nie będą już planowane. W przypadku konieczności uregulowania
                 zaległych płatności gotówką, prosimy o indywidualne uzgodnienie terminu spotkania ze
                 skarbnikiem.
             </p>
-            <ul className="text-center">
+            <ul>
                 {treasurerDutySchedule.appointments.map((item, i) => (
                     <li key={i}>
                         <span>
@@ -22,6 +28,6 @@ export default function TreasurersDutiesSection() {
                     </li>
                 ))}
             </ul>
-        </section>
+        </SectionForInformation>
     );
 }

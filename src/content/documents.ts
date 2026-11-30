@@ -12,7 +12,7 @@ export const governingAndGardenDocuments = [
     },
 ] as const satisfies readonly DownloadableDocument[];
 
-export const formsAndAgreements = [
+export const documentTemplatesAndAgreements = [
     {
         title: 'Umowa dzierżawy działkowej',
         href: '/documents/Umowa_Dzierzawy_Dzialkowej.pdf',
@@ -35,7 +35,7 @@ export const formsAndAgreements = [
     },
 ] as const satisfies readonly DownloadableDocument[];
 
-export const meetingMinutes = [
+export const protocols = [
     {
         title: 'Protokół walnego zebrania 2025r',
         href: '/documents/Protokol_Zebrania_17.05.2025.pdf',

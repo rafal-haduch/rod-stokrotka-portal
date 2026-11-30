@@ -1,14 +1,11 @@
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 import AnimateOnView from '@/components/layout/animated-h2';
-import DecorativeLine from '@/components/layout/decorative-line';
 
 export default function AboutUsSection() {
     return (
         <PageSection {...PAGE_SECTION_PRESETS.first} aria-labelledby="about-us-title">
-            <h1 id="about-us-title">O Nas</h1>
-            <DecorativeLine variant="forHeading" />
             <AnimateOnView className="h2-animate">
-                <h2>Kilka słów o ogrodzie ,,Stokrotka'' w Sanoku</h2>
+                <h2 id="about-us-title">Kilka słów o ogrodzie ,,Stokrotka'' w Sanoku</h2>
             </AnimateOnView>
             <div className="mx-auto mt-12 flex max-w-4xl flex-col gap-6">
                 <h3>Historia i teraźniejszość</h3>

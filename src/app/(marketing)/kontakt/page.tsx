@@ -10,6 +10,8 @@ export const metadata = SEO.CONTACT;
 export default function ContactPage() {
     return (
         <>
+            <h1>Dane Kontaktowe</h1>
+            <DecorativeLine variant="forHeading" />
             <AssociationDetailsSection />
             <DecorativeLine variant="forContent" />
             <ContactFormSection />

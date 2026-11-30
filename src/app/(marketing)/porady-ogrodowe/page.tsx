@@ -10,6 +10,11 @@ export const metadata = SEO.GARDENING_GUIDE;
 export default function GardeningGuidePage() {
     return (
         <>
+            <header>
+                <h1>Porady Ogrodowe</h1>
+                <DecorativeLine variant="forHeading" />
+                <p className="h2">Porady, wskazówki i inspiracje dla ogrodu</p>
+            </header>
             <RecommendedWebsitesSection />
             <DecorativeLine variant="forContent" />
             <RecommendedArticlesSection />

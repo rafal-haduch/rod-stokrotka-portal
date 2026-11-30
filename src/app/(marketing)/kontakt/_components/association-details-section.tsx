@@ -2,7 +2,6 @@ import { ADDRESS, CONTACT_LINKS, EMAIL, PHONE } from '@/data/contact';
 import { associationRegistrationNumbers } from '@/data/association';
 
 import AnimateOnView from '@/components/layout/animated-h2';
-import DecorativeLine from '@/components/layout/decorative-line';
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 
 //TODO: Refactor
@@ -10,10 +9,10 @@ import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-sect
 export default function AssociationDetailsSection() {
     return (
         <PageSection {...PAGE_SECTION_PRESETS.first} aria-labelledby="association-details-title">
-            <h1 id="association-details-title">Dane Kontaktowe</h1>
-            <DecorativeLine variant="forHeading" />
             <AnimateOnView className="h2-animate">
-                <h2>Dane Stowarzyszenia Ogrodowego ,,Stokrotka" w Sanoku</h2>
+                <h2 id="association-details-title">
+                    Dane Stowarzyszenia Ogrodowego ,,Stokrotka" w Sanoku
+                </h2>
             </AnimateOnView>
             {/* REVIEW: how grid template area work? */}
             <div className="grid grid-cols-1 justify-items-center gap-4 text-center md:mx-auto md:w-3/5 md:grid-cols-2 md:[grid-template-areas:'name_name''left_right''email_email']">

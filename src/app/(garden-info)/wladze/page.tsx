@@ -5,6 +5,7 @@ import {
     associationBoard,
     auditCommittee,
     arbitrationCommittee,
+    others,
 } from '@/data/governance';
 
 import DecorativeLine from '@/components/layout/decorative-line';
@@ -15,27 +16,20 @@ export const metadata = SEO.GOVERNANCE;
 
 export default function GovernanceAssociation() {
     return (
-        <article>
-            <h1>Władze</h1>
-            <DecorativeLine variant="forHeading" />
-            <p className="mb-10 text-center">
-                Wybrano: <time dateTime={governanceElectedOn}>{governanceElectedOn}</time>
-            </p>
-
+        <>
+            <header>
+                <h1>Władze</h1>
+                <DecorativeLine variant="forHeading" />
+                <p className="mb-12 text-center">
+                    Poniższy skład zarządu wybrano dnia:{' '}
+                    <time dateTime={governanceElectedOn}>{governanceElectedOn}</time>
+                </p>
+            </header>
             <GovernanceSection title="Zarząd" members={associationBoard} />
-
             <GovernanceSection title="Komisja Rewizyjna" members={auditCommittee} />
-
             <GovernanceSection title="Komisja Rozjemcza" members={arbitrationCommittee} />
-
-            <DecorativeLine my="my-10" />
-
-            <section className="text-center">
-                <dl>
-                    <dd className="text-xl font-semibold">Administrator strony:</dd>
-                    <dt>Rafał Haduch</dt>
-                </dl>
-            </section>
-        </article>
+            <DecorativeLine variant="forContent" />
+            <GovernanceSection title="Pozostali" members={others} numbered={false} />
+        </>
     );
 }

@@ -42,7 +42,7 @@ export default function UserPanelHeader() {
                         <CustomButton
                             type="button"
                             title="Wyloguj się"
-                            onClick={() => signOut({ callbackUrl: ROUTES.LOGIN.path })}
+                            onClick={() => signOut({ callbackUrl: ROUTES.SIGN_IN.path })}
                             size="sm"
                             variant="primary"
                         >

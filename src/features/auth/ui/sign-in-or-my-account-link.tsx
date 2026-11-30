@@ -27,7 +27,7 @@ export default function SignInOrMyAccountLink({ onClick }: SignInOrMyAccountLink
         </Link>
     ) : (
         <Link
-            href={ROUTES.LOGIN.path}
+            href={ROUTES.SIGN_IN.path}
             title="Zaloguj się"
             onClick={onClick}
             className="cursor-pointer font-serif text-white hover:underline"

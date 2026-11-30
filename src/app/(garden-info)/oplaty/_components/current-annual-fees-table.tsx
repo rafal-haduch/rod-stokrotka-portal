@@ -10,15 +10,15 @@ const MEMBERSHIP_FEE = 25; //zł
 
 const pln = (amount: number) => `${amount.toFixed(2)} zł`;
 
-export default function FeeTable() {
+export default function CurrentAnnualFeesTable() {
     return (
         <div className="overflow-x-auto">
-            <table className={cn('mx-auto mb-4 w-full max-w-2xl', 'text-md text-center')}>
-                <thead>
+            <table className="text-md table-border table-alternating-rows mx-auto mb-4 w-full max-w-2xl text-center">
+                <thead className="bg-table-background-brand-head">
                     <tr>
                         <th className="px-3 py-2">Nr działki</th>
                         <th className="px-3 py-2">Powierzchnia</th>
-                        <th className="px-3 py-2">Kwota (0.70zł/m2)</th>
+                        <th className="px-3 py-2">Kwota</th>
                         <th className="px-3 py-2">Nieczystości</th>
                         <th className="px-3 py-2">Składka członkowska</th>
                         <th className="px-3 py-2">Energia</th>
@@ -37,7 +37,7 @@ export default function FeeTable() {
                         return (
                             <tr
                                 key={row.id}
-                                className="hover:bg-theme-bg-secondary whitespace-nowrap"
+                                className="hover:bg-table-background-brand-row-hover whitespace-nowrap"
                             >
                                 <td className="px-3 py-1">{row.plotNumber}</td>
                                 <td className="px-3 py-1">{row.plotArea} m²</td>

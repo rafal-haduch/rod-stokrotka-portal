@@ -12,6 +12,8 @@ export const metadata = SEO.ABOUT_US;
 export default function AboutUsPage() {
     return (
         <>
+            <h1>O Nas</h1>
+            <DecorativeLine variant="forHeading" />
             <AboutUsSection />
             <DecorativeLine variant="forContent" />
             <GardenStatsSection />

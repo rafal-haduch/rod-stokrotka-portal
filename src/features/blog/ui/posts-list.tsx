@@ -3,7 +3,6 @@
 import { useState } from 'react';
 
 import { cn } from '@/shared/utils/cn';
-
 import { RoutePath } from '@/config/routes';
 
 import { NotFoundContent } from '@/components/layout/not-found-content';
@@ -30,11 +29,10 @@ export default function PostsList({ posts, postBasePath }: PostsListProps) {
             : sortPostsByDate(posts, 'ascending');
 
     return (
-        <div>
+        <>
+            {/* --- Sorted Options --- */}
             <div className="flex justify-end gap-1 p-4">
-                <label htmlFor="sort-by-date" className="">
-                    Sortuj:
-                </label>
+                <label htmlFor="sort-by-date">Sortuj:</label>
                 <select
                     id="sort-by-date"
                     value={sortByDate}
@@ -44,7 +42,7 @@ export default function PostsList({ posts, postBasePath }: PostsListProps) {
                     <option value="ascending">Najstarsze</option>
                 </select>
             </div>
-
+            {/* --- Cards --- */}
             <div
                 className={cn(
                     posts.length === 1
@@ -52,12 +50,10 @@ export default function PostsList({ posts, postBasePath }: PostsListProps) {
                         : 'grid grid-cols-1 justify-items-center gap-14 lg:grid-cols-2'
                 )}
             >
-                {sortedPosts.map((post, i) => (
-                    <article key={i} className="w-full max-w-xl">
-                        <PostCard post={post} postBasePath={postBasePath} />
-                    </article>
+                {sortedPosts.map((post) => (
+                    <PostCard key={post.slug} post={post} postBasePath={postBasePath} />
                 ))}
             </div>
-        </div>
+        </>
     );
 }

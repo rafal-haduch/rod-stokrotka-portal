@@ -5,16 +5,12 @@ import { ROUTES } from '@/config/routes';
 
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 import AnimateOnView from '@/components/layout/animated-h2';
-import DecorativeLine from '@/components/layout/decorative-line';
 
 export default function WelcomeSection() {
     return (
         <PageSection {...PAGE_SECTION_PRESETS.first} aria-labelledby="welcome-title">
-            <h1 id="welcome-title">Strona Główna</h1>
-            <DecorativeLine variant="forHeading" />
-
             <AnimateOnView className="h2-animate">
-                <h2>Strona internetowa ROD ,,Stokrotka'' w Sanoku</h2>
+                <h2 id="welcome-title">Strona internetowa ROD ,,Stokrotka'' w Sanoku</h2>
             </AnimateOnView>
             <p className="mx-auto mb-8 max-w-3xl text-left sm:text-center">
                 Zachęcamy Działkowców do odwiedzania naszej strony internetowej poświęconej

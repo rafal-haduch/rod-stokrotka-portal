@@ -7,7 +7,7 @@ interface AnnualFeeItem {
 }
 
 export const annualFeeItems = [
-    { label: 'Powierzchnia działki', amountDescription: '0,70 zł / m²' },
+    { label: 'Powierzchnia działki', amountDescription: '0.70 zł / m²' },
     { label: 'Wywóz nieczystości', amountDescription: '50 zł' },
     { label: 'Składka członkowska', amountDescription: '25 zł' },
     { label: 'Energia elektryczna', amountDescription: 'według zużycia' },

@@ -2,6 +2,8 @@ export type BoardPosition = 'Prezes' | 'Wiceprezes' | 'Sekretarz' | 'Skarbnik';
 
 export type CommitteePosition = 'Przewodniczący' | 'Przewodnicząca' | 'Członek komisji';
 
+export type OtherRole = 'Gospodarz ogrodów' | 'Administrator strony';
+
 export interface GovernanceMember<Position extends string> {
     name: string;
     position: Position;
@@ -27,3 +29,8 @@ export const arbitrationCommittee: GovernanceMember<CommitteePosition>[] = [
     { name: 'Bogdan Jagielski', position: 'Członek komisji' },
     { name: 'Halina Cecuła', position: 'Członek komisji' },
 ] as const;
+
+export const others: GovernanceMember<OtherRole>[] = [
+    { name: 'Bogdan Czernik', position: 'Gospodarz ogrodów' },
+    { name: 'Rafał Haduch', position: 'Administrator strony' },
+];

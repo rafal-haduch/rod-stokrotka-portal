@@ -20,7 +20,7 @@ export async function requireSession(): Promise<UserSession> {
     const session = await getUserSession();
 
     if (!session || !session.role || !session.id || !session.name) {
-        redirect(ROUTES.LOGIN.path);
+        redirect(ROUTES.SIGN_IN.path);
     }
 
     return {

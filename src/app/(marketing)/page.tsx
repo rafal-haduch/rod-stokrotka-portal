@@ -7,6 +7,8 @@ import GalleryGardenSection from '@/app/(marketing)/_components/gallery-garden-s
 export default function HomePage() {
     return (
         <>
+            <h1>Strona Główna</h1>
+            <DecorativeLine variant="forHeading" />
             <WelcomeSection />
             <DecorativeLine variant="forContent" />
             <LatestAnnouncementsSection />
