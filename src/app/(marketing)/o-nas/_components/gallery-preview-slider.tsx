@@ -88,7 +88,7 @@ export default function GalleryPreviewSlider() {
                 />
             </div>
             {/* --- Thumbnail container -- */}
-            <div className="relative w-full max-w-3xl rounded-b-2xl bg-slate-200 px-6 py-4">
+            <div className="from-surface-gradient-from to-surface-gradient-to relative w-full max-w-3xl rounded-b-2xl bg-linear-to-br px-6 py-4">
                 {/* --- Arrows --- */}
                 <button
                     onClick={() => scroll('left')}
@@ -112,7 +112,7 @@ export default function GalleryPreviewSlider() {
                             key={i}
                             onClick={() => setCurrentIndex(i)}
                             className={`relative h-16 w-24 shrink-0 border-4 hover:cursor-pointer ${
-                                i === currentIndex ? 'border-teal-300' : 'border-transparent'
+                                i === currentIndex ? 'border-surface-border' : 'border-transparent'
                             } overflow-hidden rounded-lg`}
                         >
                             <Image

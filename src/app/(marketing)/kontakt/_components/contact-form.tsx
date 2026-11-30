@@ -10,21 +10,7 @@ import { CustomButton } from '@/components/ui/custom-button';
 //TODO: Refactor
 
 export default function ContactForm() {
-    const shortText = (
-        <>
-            Potrzebujesz skontaktować się z Zarządem ROD Stokrotka w Sanoku? <br />
-        </>
-    );
-    const fullText = (
-        <>
-            {shortText}
-            Wypełnij formularz poniżej – to najszybszy i najwygodniejszy sposób kontaktu. <br />
-            Odpowiedź otrzymasz na podany adres e-mail.
-        </>
-    );
-
     const [isMobile, setIsMobile] = useState(true);
-    const [expanded, setExpanded] = useState(false);
 
     const [nickname, setNickname] = useState(''); // anti-bot protection
     const [name, setName] = useState('');
@@ -77,25 +63,12 @@ export default function ContactForm() {
 
     return (
         <>
-            <p className="text-lfet sm:text-center">
-                {isMobile ? (expanded ? fullText : shortText) : fullText}
-            </p>
-
-            {isMobile && (
-                <button
-                    title="Czytaj więcej."
-                    className="text-theme-hr mx-auto flex items-center justify-center hover:cursor-pointer"
-                    onClick={() => setExpanded(!expanded)}
-                >
-                    {expanded ? <ChevronUp size={64} /> : <ChevronDown size={64} />}
-                </button>
-            )}
-
             <form
                 onSubmit={handleSubmit}
-                className="form surface-elevated mx-auto mb-8 max-w-3xl space-y-4 p-8 sm:mt-4"
+                className="form surface-elevated mx-auto max-w-3xl space-y-4 p-8 sm:mt-4"
             >
-                {/* NOTE: Nickname - anti-bot protection */}
+                {/* --- Nickname --- */}
+                {/* NOTE: Anti-bot protection. */}
                 <div className="hidden">
                     <label htmlFor="nickname" className="text-theme-txt block text-xl">
                         Nazwa działkowca
@@ -109,8 +82,7 @@ export default function ContactForm() {
                         className="input-form"
                     />
                 </div>
-
-                {/* User Name */}
+                {/* --- Name --- */}
                 <div>
                     <label htmlFor="name" className="text-theme-txt block text-xl">
                         Imię i nazwisko (opcjonalnie numer działki)
@@ -121,12 +93,10 @@ export default function ContactForm() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        placeholder="np. Jan Kowalski - 123"
                         className="input-form"
                     />
                 </div>
-
-                {/* User E-mail */}
+                {/* --- E-mail --- */}
                 <div>
                     <label htmlFor="email" className="text-theme-txt block text-xl">
                         Twój adres e-mail
@@ -137,12 +107,10 @@ export default function ContactForm() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        placeholder="np. jankowalski@gmail.com"
                         className="input-form"
                     />
                 </div>
-
-                {/* Subject */}
+                {/* --- Subject --- */}
                 <div>
                     <label className="text-theme-txt block text-xl">Temat wiadomości</label>
                     <div className="relative mt-1">
@@ -152,13 +120,11 @@ export default function ContactForm() {
                             value={subject}
                             onChange={(e) => setSubject(e.target.value)}
                             required
-                            placeholder="np. Pytanie w sprawie działki"
                             className="input-form"
                         />
                     </div>
                 </div>
-
-                {/* Message */}
+                {/* --- Message --- */}
                 <div>
                     <label htmlFor="content" className="text-theme-txt block text-xl">
                         Treść wiadomości
@@ -174,34 +140,26 @@ export default function ContactForm() {
                         />
                     </div>
                 </div>
-
-                {/* Send Button */}
-                <CustomButton
+                {/* --- Send Button --- */}
+                <button
                     type="submit"
                     disabled={status === 'loading'}
-                    size="lg"
-                    variant="outline"
-                    className="mx-auto w-1/2"
+                    className="btn btn-lg btn-primary mx-auto w-1/2"
                 >
                     <span>{status === 'loading' ? 'Wysyłanie...' : 'Wyślij'}</span>
                     <SendHorizontal />
-                </CustomButton>
+                </button>
             </form>
-
-            <div>
-                <h3 className="text-left sm:text-center">Zgoda na przetwarzanie danych:</h3>
-                <p className="text-left sm:text-center">
-                    Wysyłając wiadomość, wyrażam zgodę na przetwarzanie moich danych osobowych
-                    podanych w formularzu kontaktowym przez Stowarzyszenie Ogrodowe „Stokrotka” w
-                    Sanoku w celu udzielenia odpowiedzi na wiadomość. Znam zasady przetwarzania
-                    danych opisane w{' '}
-                    <Link href="/privacy-policy" className="link-context">
-                        Polityce prywatności
-                    </Link>
-                    .
-                </p>
-            </div>
-
+            {/* --- Legal info --- */}
+            <p className="text-foreground-muted mx-auto max-w-2xl text-justify">
+                *Wysyłając wiadomość, wyrażam zgodę na przetwarzanie moich danych osobowych podanych
+                w formularzu kontaktowym przez Stowarzyszenie Ogrodowe „Stokrotka” w Sanoku w celu
+                udzielenia odpowiedzi na wiadomość. Znam zasady przetwarzania danych opisane w{' '}
+                <Link href="/privacy-policy" className="link-context">
+                    Polityce prywatności
+                </Link>
+                .
+            </p>
             {/* Popups loading */}
             {status === 'loading' && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -215,7 +173,6 @@ export default function ContactForm() {
                     </div>
                 </div>
             )}
-
             {/* Popups success */}
             {status === 'success' && (
                 <Popup
@@ -224,7 +181,6 @@ export default function ContactForm() {
                     onClose={() => setStatus('idle')}
                 />
             )}
-
             {/* Popups failed */}
             {status === 'error' && (
                 <Popup type="error" message={` ${errorMsg}`} onClose={() => setStatus('idle')} />
