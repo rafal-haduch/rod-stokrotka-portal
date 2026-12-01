@@ -7,8 +7,7 @@ import { cn } from '@/shared/utils/cn';
 import { ROUTES } from '@/config/routes';
 import { FULL_SITE_NAME } from '@/data/site';
 
-import SeasonalThemesToggle from '@/features/theme/ui/themes-toggle';
-import ThemesSelectorModal from '@/features/theme/ui/themes-selector-modal';
+import ThemeModeToggle from '@/features/theme/ui/theme-mode-toggle';
 
 export default function Footer() {
     const startYear = 2025;

@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/shared/utils/cn';
 import { PUBLIC_NAV_ITEMS, ROUTES } from '@/config/routes';
 
-import SeasonalThemesToggle from '@/features/theme/ui/themes-toggle';
+import ThemeModeToggle from '@/features/theme/ui/theme-mode-toggle';
 import SignInOrMyAccountLink from '@/features/auth/ui/sign-in-or-my-account-link';
 
 export default function Navbar() {
@@ -79,7 +79,7 @@ export default function Navbar() {
                 </nav>
                 {/* --- Desktop Nav Options --- */}
                 <div className="hidden gap-4 xl:flex">
-                    <SeasonalThemesToggle />
+                    <ThemeModeToggle />
                     <SignInOrMyAccountLink />
                 </div>
                 {/* --- Hambuerger Button --- */}
@@ -132,7 +132,7 @@ export default function Navbar() {
                         ))}
                     </ul>
                     <div className="mx-auto flex w-full max-w-md items-center justify-between px-4">
-                        <SeasonalThemesToggle />
+                        <ThemeModeToggle />
                         <SignInOrMyAccountLink onClick={() => setIsOpen(false)} />
                     </div>
                 </nav>

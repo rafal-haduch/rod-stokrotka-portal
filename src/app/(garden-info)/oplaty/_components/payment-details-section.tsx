@@ -49,7 +49,6 @@ export default function PaymentDetailsSection() {
                     </p>
                     <strong className="text-lg sm:text-2xl">{bankAccountNumber}</strong>
                 </div>
-
                 <div className="flex flex-col items-center gap-2">
                     <button
                         type="button"
@@ -65,7 +64,6 @@ export default function PaymentDetailsSection() {
                             : ''}
                     </p>
                 </div>
-
                 <div className="flex flex-col gap-2">
                     <h3>Tytuł przelewu</h3>
                     <p>W tytule przelewu podaj numer działki, czego dotyczy przelew i rok.</p>

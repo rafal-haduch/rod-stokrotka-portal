@@ -1,10 +1,10 @@
 # TODOS:
 
-- improve dialog (modal, banner, drawer) components
+- refactor theme feature 
 
-- add seasonal theme selector into only dev component (button + modal)
+- improve project structure (/src/shared?)
 
-- refactor auth section (clean up all pages.tsx and add section page component, fix old jsx styles with new seasonem theme tokens system, remove custom button)
+- refactor auth section (move main into layouts clean up all pages.tsx and add section page component, fix old jsx styles with new seasonem theme tokens system, remove custom button, replace old crud-modal with the new modal)
 
 # REVIEWS:
 

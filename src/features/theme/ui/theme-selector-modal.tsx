@@ -4,25 +4,43 @@ import { cn } from '@/shared/utils/cn';
 
 import Modal from '@/components/ui/modal';
 
-import { SEASONAL_THEME_OPTIONS } from '@/features/theme/domain/theme.constants';
-import { useTheme } from '@/features/theme/ui/theme-provider';
-import SeasonalThemesToggle from '@/features/theme/ui/themes-toggle';
+import { seasons, type Season } from '@/features/theme/domain/theme-model';
+import { useTheme } from '@/features/theme/ui/use-theme';
+import ThemeModeToggle from '@/features/theme/ui/theme-mode-toggle';
 
-interface ThemesSelectorModalProps {
+const seasonalThemeLabels: Record<Season, string> = {
+    spring: 'Wiosna',
+    summer: 'Lato',
+    autumn: 'Jesień',
+    winter: 'Zima',
+};
+
+interface SeasonalThemeOption {
+    id: Season;
+    label: string;
+}
+
+/** Seasonal theme options with Polish labels. */
+const seasonalThemeOptions: readonly SeasonalThemeOption[] = [
+    ...seasons.map((s) => ({
+        id: s,
+        label: seasonalThemeLabels[s],
+    })),
+];
+
+interface ThemeSelectorModalProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-export default function ThemesSelectorModal({ isOpen, onClose }: ThemesSelectorModalProps) {
-    const {
-        activeTheme,
-        setActiveTheme,
-        isSeasonalThemeEnabled: seasonalThemeEnabled,
-    } = useTheme();
+export default function ThemeSelectorModal({ isOpen, onClose }: ThemeSelectorModalProps) {
+    const { themeMode, activeTheme, setActiveTheme } = useTheme();
 
-    const label = seasonalThemeEnabled
-        ? 'Wybierz motyw sezonowy:'
-        : 'Włącz motywy sezonowe aby móc wybierać';
+    const isSeasonalThemeModeEnabled = themeMode === 'seasonal';
+
+    const modalLabel = isSeasonalThemeModeEnabled
+        ? 'Wybierz motyw sezonowy'
+        : 'Włącz motyw sezonowy aby móc wybrać';
 
     return (
         <Modal
@@ -32,11 +50,11 @@ export default function ThemesSelectorModal({ isOpen, onClose }: ThemesSelectorM
             panelClassName="bg-linear-to-br from-surface-gradient-from to-surface-gradient-to text-surface-content border-2 border-surface-border"
         >
             <div className="flex w-full flex-col gap-4 pt-4 text-center">
-                <SeasonalThemesToggle />
+                <ThemeModeToggle />
                 <fieldset className="w-full">
-                    <legend className="mx-auto mb-4">{label}</legend>
+                    <legend className="mx-auto mb-4">{modalLabel}</legend>
                     <div className="mx-auto grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-                        {SEASONAL_THEME_OPTIONS.map((t) => (
+                        {seasonalThemeOptions.map((t) => (
                             <label
                                 key={t.id}
                                 className={cn(
@@ -44,7 +62,7 @@ export default function ThemesSelectorModal({ isOpen, onClose }: ThemesSelectorM
                                     'hover:border-surface-border hover:-translate-y-0.5 hover:shadow-md',
                                     'has-checked:border-surface-border has-checked:bg-white/70 has-checked:shadow-md',
                                     'has-focus-visible:outline-surface-border has-focus-visible:outline-2 has-focus-visible:outline-offset-2',
-                                    !seasonalThemeEnabled &&
+                                    !isSeasonalThemeModeEnabled &&
                                         'cursor-not-allowed opacity-50 hover:translate-y-0 hover:shadow-sm'
                                 )}
                             >
@@ -53,7 +71,7 @@ export default function ThemesSelectorModal({ isOpen, onClose }: ThemesSelectorM
                                     name="theme"
                                     checked={activeTheme === t.id}
                                     onChange={() => setActiveTheme(t.id)}
-                                    disabled={!seasonalThemeEnabled}
+                                    disabled={!isSeasonalThemeModeEnabled}
                                     aria-label={`${t.label} — motyw sezonowy`}
                                     className="sr-only"
                                 />

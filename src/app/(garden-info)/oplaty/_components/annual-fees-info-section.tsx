@@ -1,8 +1,10 @@
 import Link from 'next/link';
 
+import { ROUTES } from '@/config/routes';
+
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 import AnimateOnView from '@/components/layout/animated-h2';
-import { ROUTES } from '@/config/routes';
+
 import { INFORMATIONS_PAGE_SECTIONS } from '@/app/(garden-info)/informacje/page';
 
 export default function FeesInfoSection() {

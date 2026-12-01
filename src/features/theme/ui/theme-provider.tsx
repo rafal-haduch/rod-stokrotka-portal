@@ -1,55 +1,36 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { ThemeType } from '@/features/theme/domain/theme.types';
 import {
-    applyThemeToDocument,
-    resolveThemeFromPreference,
-} from '@/features/theme/domain/theme.helpers';
-import {
-    getSeasonalThemePreference,
-    setSeasonalThemePreference,
-} from '@/features/theme/domain/theme-preference-local-storage';
+    getThemeModePreference,
+    setThemeModePreference,
+} from '@/features/theme/infrastructure/theme-preference-storage';
+import { applyThemeToDocument } from '@/features/theme/infrastructure/apply-theme-to-document';
 
-interface ThemeContextValue {
-    activeTheme: ThemeType;
-    setActiveTheme: (theme: ThemeType) => void;
-    isSeasonalThemeEnabled: boolean;
-    toggleSeasonalThemePreference: (enabled: boolean) => void;
-}
+import type { Theme, ThemeMode } from '@/features/theme/domain/theme-model';
+import { resolveActiveTheme } from '@/features/theme/domain/resolve-active-theme';
 
-/**
- * React context used to share theme state and controls across the application.
- */
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+import { ThemeContext } from '@/features/theme/ui/theme-context';
 
-/**
- * Provides theme state and theme management logic to the application.
- *
- * Responsibilities:
- * - Determines the initial theme based on stored preferences.
- * - Applies the active theme to the document.
- * - Exposes theme controls via React context.
- * - Displays the seasonal theme preference prompt on first visit.
- */
+/** Provides theme state and actions to the application. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [isSeasonalThemeEnabled, setIsSeasonalThemeEnabled] = useState(true);
-    const [activeTheme, setActiveTheme] = useState<ThemeType>('default');
+    const [themeMode, updateThemeMode] = useState<ThemeMode>('seasonal');
+    const [activeTheme, setActiveTheme] = useState<Theme>(resolveActiveTheme('seasonal'));
     const [initialized, setInitialized] = useState(false);
 
-    // Initializes theme state from stored user preference (default seasonal themes on).
+    // Load the saved mode; seasonal mode is the default.
     useEffect(() => {
-        let pref = getSeasonalThemePreference();
+        let prefTheme = getThemeModePreference();
 
-        if (pref == null || pref == undefined) {
-            setIsSeasonalThemeEnabled(true);
-            setSeasonalThemePreference(true);
-            pref = true;
+        if (prefTheme == null) {
+            updateThemeMode('seasonal');
+            setThemeModePreference('seasonal');
+            prefTheme = 'seasonal';
         }
 
-        setIsSeasonalThemeEnabled(pref);
-        setActiveTheme(resolveThemeFromPreference(pref));
+        updateThemeMode(prefTheme);
+        setActiveTheme(resolveActiveTheme(prefTheme));
 
         setInitialized(true);
     }, []);
@@ -58,46 +39,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         applyThemeToDocument(activeTheme);
     }, [activeTheme]);
 
-    /**
-     * Enables or disables seasonal themes.
-     *
-     * Updates:
-     * - localStorage preference
-     * - internal state
-     * - currently active theme
-     */
-    const toggleSeasonalThemePreference = useCallback((enabled: boolean) => {
-        setSeasonalThemePreference(enabled);
-        setIsSeasonalThemeEnabled(enabled);
-        setActiveTheme(resolveThemeFromPreference(enabled));
+    /** Saves the mode and resolves its active theme. */
+    const setThemeMode = useCallback((mode: ThemeMode) => {
+        setThemeModePreference(mode);
+        updateThemeMode(mode);
+        setActiveTheme(resolveActiveTheme(mode));
     }, []);
 
-    /**
-     * Memoized context value to prevent unnecessary re-renders
-     * of components consuming the ThemeContext.
-     */
+    /** Memoizes the context value for consumers. */
     const value = useMemo(
         () => ({
+            themeMode,
+            setThemeMode,
             activeTheme,
             setActiveTheme,
-            isSeasonalThemeEnabled,
-            toggleSeasonalThemePreference,
         }),
-        [activeTheme, isSeasonalThemeEnabled]
+        [activeTheme, setThemeMode, themeMode]
     );
 
     if (!initialized) return null;
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-/**
- * Hook for accessing theme state and actions from ThemeContext.
- *
- * Must be used inside ThemeProvider.
- */
-export function useTheme() {
-    const ctx = useContext(ThemeContext);
-    if (!ctx) throw new Error('useTheme() must be used inside ThemeProvider!');
-    return ctx;
 }
