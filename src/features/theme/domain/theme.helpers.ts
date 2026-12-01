@@ -1,7 +1,20 @@
-import { getSeason } from '@/shared/utils/get-season';
-
 import { THEME_CLASSES } from '@/features/theme/domain/theme.constants';
 import { ThemeClasses, ThemeType } from '@/features/theme/domain/theme.types';
+import { type Season } from '@/features/theme/domain/season.constants';
+
+export function getSeason(date = new Date()): Season {
+    const year = date.getFullYear();
+
+    const springStart = new Date(year, 2, 21); // 21 marca
+    const summerStart = new Date(year, 5, 22); // 22 czerwca
+    const autumnStart = new Date(year, 8, 23); // 23 września
+    const winterStart = new Date(year, 11, 22); // 22 grudnia
+
+    if (date >= springStart && date < summerStart) return 'spring';
+    if (date >= summerStart && date < autumnStart) return 'summer';
+    if (date >= autumnStart && date < winterStart) return 'autumn';
+    return 'winter';
+}
 
 /**
  * Resolves the active theme based on the seasonal themes preference.

@@ -1,11 +1,5 @@
-import { Season, SEASONS } from '@/shared/utils/get-season';
-
+import { SEASONS, type Season } from '@/features/theme/domain/season.constants';
 import { SeasonalThemeOption, ThemeClasses } from '@/features/theme/domain/theme.types';
-
-/**
- * Key used in localStorage to store seasonal theme preference.
- */
-export const STORAGE_KEY = 'seasonalThemesEnabled';
 
 /**
  * All CSS theme classes that may be applied to the `<html>` element.

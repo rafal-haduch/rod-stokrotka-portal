@@ -1,3 +1,5 @@
+import OpenThemesSelectorModalButton from '@/features/theme/ui/open-themes-selector-modal-button';
+
 /**
  * Provides global application UI components.
  *
@@ -5,5 +7,9 @@
  * from the current page content.
  */
 export default function AppUI() {
-    return <></>;
+    return (
+        <>
+            <OpenThemesSelectorModalButton />
+        </>
+    );
 }

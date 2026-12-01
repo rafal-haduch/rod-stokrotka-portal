@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/shared/utils/cn';
 import { PUBLIC_NAV_ITEMS, ROUTES } from '@/config/routes';
 
-import SeasonalThemesToggle from '@/features/theme/ui/seasonal-themes-toggle';
+import SeasonalThemesToggle from '@/features/theme/ui/themes-toggle';
 import SignInOrMyAccountLink from '@/features/auth/ui/sign-in-or-my-account-link';
 
 export default function Navbar() {

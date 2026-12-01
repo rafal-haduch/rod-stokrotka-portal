@@ -10,12 +10,12 @@ import {
 import {
     getSeasonalThemePreference,
     setSeasonalThemePreference,
-} from '@/features/theme/domain/theme.storage';
+} from '@/features/theme/domain/theme-preference-local-storage';
 
 interface ThemeContextValue {
     activeTheme: ThemeType;
     setActiveTheme: (theme: ThemeType) => void;
-    seasonalThemeEnabled: boolean;
+    isSeasonalThemeEnabled: boolean;
     toggleSeasonalThemePreference: (enabled: boolean) => void;
 }
 
@@ -34,17 +34,22 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  * - Displays the seasonal theme preference prompt on first visit.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [seasonalThemeEnabled, setSeasonalThemeEnabled] = useState(true);
+    const [isSeasonalThemeEnabled, setIsSeasonalThemeEnabled] = useState(true);
     const [activeTheme, setActiveTheme] = useState<ThemeType>('default');
     const [initialized, setInitialized] = useState(false);
 
-    // Initializes theme state from stored user preference.
+    // Initializes theme state from stored user preference (default seasonal themes on).
     useEffect(() => {
-        const pref = getSeasonalThemePreference();
-        const enabled = pref ?? true;
+        let pref = getSeasonalThemePreference();
 
-        setSeasonalThemeEnabled(enabled);
-        setActiveTheme(resolveThemeFromPreference(enabled));
+        if (pref == null || pref == undefined) {
+            setIsSeasonalThemeEnabled(true);
+            setSeasonalThemePreference(true);
+            pref = true;
+        }
+
+        setIsSeasonalThemeEnabled(pref);
+        setActiveTheme(resolveThemeFromPreference(pref));
 
         setInitialized(true);
     }, []);
@@ -63,7 +68,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
      */
     const toggleSeasonalThemePreference = useCallback((enabled: boolean) => {
         setSeasonalThemePreference(enabled);
-        setSeasonalThemeEnabled(enabled);
+        setIsSeasonalThemeEnabled(enabled);
         setActiveTheme(resolveThemeFromPreference(enabled));
     }, []);
 
@@ -75,10 +80,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         () => ({
             activeTheme,
             setActiveTheme,
-            seasonalThemeEnabled,
+            isSeasonalThemeEnabled,
             toggleSeasonalThemePreference,
         }),
-        [activeTheme, seasonalThemeEnabled]
+        [activeTheme, isSeasonalThemeEnabled]
     );
 
     if (!initialized) return null;

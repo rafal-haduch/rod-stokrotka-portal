@@ -1,7 +1,11 @@
 'use client';
 
 import { createPortal } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
+
+interface PortalProps {
+    children: ReactNode;
+}
 
 /**
  * Renders children outside the normal React tree directly into document.body.
@@ -12,10 +16,12 @@ import { useEffect, useState } from 'react';
  * Prevents issues with z-index, overflow:hidden and scroll containers.
  * Waits for client mount to avoid SSR hydration mismatch.
  */
-export  function Portal({ children }: { children: React.ReactNode }) {
+export default function Portal({ children }: PortalProps) {
     const [mounted, setMounted] = useState(false);
 
-    useEffect(() => setMounted(true), []);
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     if (!mounted) return null;
 

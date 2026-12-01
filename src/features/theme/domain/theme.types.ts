@@ -1,4 +1,4 @@
-import { Season } from '@/shared/utils/get-season';
+import type { Season } from '@/features/theme/domain/season.constants';
 
 export type ThemeType = Season | 'default';
 
