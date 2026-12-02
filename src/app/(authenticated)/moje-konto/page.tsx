@@ -11,10 +11,10 @@ import { getUserProfile } from '@/features/user/domain/queries/get-user-profile-
 
 export const metadata = SEO.MY_ACCOUNT;
 
-export default async function MyProfilePage() {
+export default async function MyAccountPage() {
     const session = await requireSession();
     const userProfile = await getUserProfile(session.id);
-    //REVIEW: change to 500?
+
     if (!userProfile) notFound();
 
     return (

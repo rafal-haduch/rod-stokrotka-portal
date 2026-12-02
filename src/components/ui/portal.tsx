@@ -3,6 +3,8 @@
 import { createPortal } from 'react-dom';
 import { ReactNode, useEffect, useState } from 'react';
 
+//REVIEW: Przeniesc do layout?
+
 interface PortalProps {
     children: ReactNode;
 }

@@ -6,11 +6,11 @@ import { PreFooter } from '@/components/layout/pre-footer';
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
     return (
-        <>
+        <main className="mx-auto min-h-screen max-w-7xl">
             <Hero />
             {children}
             <ImageSeparator />
             <PreFooter />
-        </>
+        </main>
     );
 }

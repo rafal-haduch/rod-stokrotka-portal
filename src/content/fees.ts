@@ -1,18 +1,18 @@
 interface Fee {
     /** Internal plot identifier derived from its plot number (e.g. `D001` or `D23A`). */
-    id: string;
+    readonly id: string;
 
     /** Plot number assigned within the garden. */
-    plotNumber: string;
+    readonly plotNumber: string;
 
     /** Plot area in square metres (m²), used to calculate the area-based fee. */
-    plotArea: number;
+    readonly plotArea: number;
 
     /** Electricity charge for the season, in PLN; omit if the plot has no electricity connection, use `0` if connected with no consumption. */
-    electricityChargeAmount?: number;
+    readonly electricityChargeAmount?: number;
 }
 
-export const dataForFeeSchedule = [
+export const dataForFeeSchedule: readonly Fee[] = [
     {
         id: 'D000',
         plotNumber: '0',
@@ -391,4 +391,4 @@ export const dataForFeeSchedule = [
         plotArea: 396,
         electricityChargeAmount: 1.85,
     },
-] as const satisfies readonly Fee[];
+];

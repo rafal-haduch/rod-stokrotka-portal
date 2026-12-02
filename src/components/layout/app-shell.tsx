@@ -15,7 +15,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     return (
         <>
             <Navbar />
-            <main className="mx-auto min-h-screen max-w-7xl">{children}</main>
+            {children}
             <Footer />
             <AppUI />
         </>

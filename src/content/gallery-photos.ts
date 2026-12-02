@@ -2,7 +2,7 @@ import type { Photo } from '@/shared/models/photo';
 
 const baseAlt = 'Zdjęcie z naszego ogrodu.';
 
-export const galleryPhotos = [
+export const galleryPhotos: readonly Photo[] = [
     {
         src: 'https://res.cloudinary.com/dc3xn9rpm/image/upload/v1764027149/001_fuv5zn.jpg',
         alt: baseAlt,
@@ -63,4 +63,4 @@ export const galleryPhotos = [
         src: 'https://res.cloudinary.com/dc3xn9rpm/image/upload/v1764027161/015_hkakwv.jpg',
         alt: baseAlt,
     },
-] as const satisfies readonly Photo[];
+];

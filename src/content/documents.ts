@@ -37,7 +37,11 @@ export const documentTemplatesAndAgreements = [
 
 export const protocols = [
     {
-        title: 'Protokół walnego zebrania 2025r',
+        title: 'Protokół walnego zebrania 2026',
+        href: '/documents/Protokol_Zebrania_08.05.2026.pdf',
+    },
+    {
+        title: 'Protokół walnego zebrania 2025',
         href: '/documents/Protokol_Zebrania_17.05.2025.pdf',
     },
 ] as const satisfies readonly DownloadableDocument[];

@@ -2,15 +2,15 @@ type AnnualFeePaymentStatus = 'Opłacone' | 'Nieopłacone' | '...';
 
 interface PlotAnnualFeePaymentStatus {
     /** Internal plot code (e.g. `D001` or `D23A`) to comply with the RODO. */
-    id: string;
+    readonly id: string;
 
     /** Whether the annual fee has been paid. */
-    status: AnnualFeePaymentStatus;
+    readonly status: AnnualFeePaymentStatus;
 }
 
 export const annualFeeStatusAsOf = '02.11.2025';
 
-export const annualFeePaymentStatuses = [
+export const annualFeePaymentStatuses: readonly PlotAnnualFeePaymentStatus[] = [
     { id: 'D000', status: 'Opłacone' },
     { id: 'D001', status: 'Opłacone' },
     { id: 'D002', status: 'Opłacone' },
@@ -75,4 +75,4 @@ export const annualFeePaymentStatuses = [
     { id: 'D058', status: 'Opłacone' },
     { id: 'D059', status: 'Opłacone' },
     { id: 'D060', status: 'Opłacone' },
-] as const satisfies readonly PlotAnnualFeePaymentStatus[];
+];

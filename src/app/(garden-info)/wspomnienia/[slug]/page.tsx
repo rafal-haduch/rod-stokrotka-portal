@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 
 import { memoriesPostsDirectoryPath } from '@/features/blog/domain/blog-constants';
-import { getPostsFromDirectory } from '@/features/blog/domain/get-posts-from-directory';
-import { getPostByPath } from '@/features/blog/domain/get-post-by-path';
+import { getPostsFromDirectory } from '@/features/blog/infrastructure/get-posts-from-directory';
+import { getPostByPath } from '@/features/blog/infrastructure/get-post-by-path';
 
 import PostArticle from '@/features/blog/ui/post-article';
 

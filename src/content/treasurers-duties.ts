@@ -1,3 +1,5 @@
+import { MonthNumber } from '@/shared/utils/get-month-name';
+
 interface TreasurerDutyAppointment {
     /** Day of the month when the treasurer is available. */
     dayOfMonth: number;
@@ -14,7 +16,7 @@ interface TreasurerDutySchedule {
     year: number;
 
     /** Calendar month of the schedule, from 1 to 12. */
-    month: number;
+    month: MonthNumber;
 
     /** Scheduled treasurer duty appointments. */
     appointments: readonly TreasurerDutyAppointment[];
