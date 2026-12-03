@@ -1,5 +1,6 @@
-import { RouteNames, ROUTES } from '@/config/routes';
 import { Metadata } from 'next';
+
+import { RouteNames, ROUTES } from '@/config/routes';
 
 type SeoPageKey = Exclude<RouteNames, 'HOME'>;
 
@@ -102,17 +103,13 @@ export const SEO = {
             canonical: ROUTES.SIGN_IN.path,
         },
     },
-    MY_ACCOUNT: { robots: { index: false, follow: false } },
-    MY_PLOTS: { robots: { index: false, follow: false } },
-    MY_PAYMENTS: { robots: { index: false, follow: false } },
-    MY_SURVEYS: { robots: { index: false, follow: false } },
-    CHANGE_PASSWORD: { robots: { index: false, follow: false } },
-    PANEL: { robots: { index: false, follow: false } },
-    PANEL_USERS: { robots: { index: false, follow: false } },
-    PANEL_PLOTS: { robots: { index: false, follow: false } },
-    PANEL_FEES: { robots: { index: false, follow: false } },
-    PANEL_PAYMENTS: { robots: { index: false, follow: false } },
-    PANEL_ANNOUNCEMENTS: { robots: { index: false, follow: false } },
-    PANEL_DOCUMENTS: { robots: { index: false, follow: false } },
-    PANEL_SURVEYS: { robots: { index: false, follow: false } },
+    MY_ACCOUNT: { title: 'Moje konto', robots: { index: false, follow: false } },
+    MY_PAYMENTS: { title: 'Moje płatności', robots: { index: false, follow: false } },
+    CHANGE_PASSWORD: { title: 'Zmień hasło', robots: { index: false, follow: false } },
+    PANEL: { title: 'Panel zarzadzania', robots: { index: false, follow: false } },
+    PANEL_USERS: { title: 'Działkowcy', robots: { index: false, follow: false } },
+    PANEL_PLOTS: { title: 'Działki', robots: { index: false, follow: false } },
+    PANEL_FEES: { title: 'Opłaty', robots: { index: false, follow: false } },
+    PANEL_PAYMENTS: { title: 'Płatności', robots: { index: false, follow: false } },
+    PANEL_DOCUMENTS: { title: 'Dokumenty', robots: { index: false, follow: false } },
 } satisfies Record<SeoPageKey, Metadata>;

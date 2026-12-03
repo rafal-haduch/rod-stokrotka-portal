@@ -808,19 +808,19 @@
     }
 
     .btn-sm {
-        @apply border px-3 py-1 text-sm sm:text-base;
+        @apply border px-3 py-1 text-base;
     }
 
     .btn-md {
-        @apply border px-3 py-1 text-base sm:text-lg;
+        @apply border px-3 py-1 text-lg;
     }
 
     .btn-lg {
-        @apply border-2 px-4 py-2 text-lg sm:text-xl;
+        @apply border-2 px-4 py-2 text-xl;
     }
 
     .btn-xl {
-        @apply border-2 px-6 py-3 text-xl sm:text-2xl;
+        @apply border-2 px-6 py-3 text-2xl;
     }
 
     /* Button - Visual Variants */

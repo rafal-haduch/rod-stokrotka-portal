@@ -116,14 +116,8 @@ export const ROUTES = {
     // --- Account ---
     MY_ACCOUNT: {
         path: '/moje-konto',
-        label: 'Profil',
+        label: 'Moje konto',
         accountNav: { order: 1 },
-    },
-    MY_PLOTS: {
-        path: '/moje-konto/dzialki',
-        label: 'Działki',
-        accountNav: { order: 2 },
-        parent: 'MY_ACCOUNT',
     },
     MY_PAYMENTS: {
         path: '/moje-konto/platnosci',
@@ -131,14 +125,8 @@ export const ROUTES = {
         accountNav: { order: 3 },
         parent: 'MY_ACCOUNT',
     },
-    MY_SURVEYS: {
-        path: '/moje-konto/ankiety',
-        label: 'Ankiety',
-        accountNav: { order: 4 },
-        parent: 'MY_ACCOUNT',
-    },
     CHANGE_PASSWORD: {
-        path: '/moje-konto/zmiana-hasla',
+        path: '/moje-konto/zmien-haslo',
         label: 'Zmień hasło',
         parent: 'MY_ACCOUNT',
     },
@@ -171,22 +159,10 @@ export const ROUTES = {
         panelNav: { order: 4 },
         parent: 'PANEL',
     },
-    PANEL_ANNOUNCEMENTS: {
-        path: '/panel/ogloszenia',
-        label: 'Ogłoszenia',
-        panelNav: { order: 5 },
-        parent: 'PANEL',
-    },
     PANEL_DOCUMENTS: {
         path: '/panel/dokumenty',
         label: 'Dokumenty',
         panelNav: { order: 6 },
-        parent: 'PANEL',
-    },
-    PANEL_SURVEYS: {
-        path: '/panel/ankiety',
-        label: 'Ankiety',
-        panelNav: { order: 7 },
         parent: 'PANEL',
     },
 } as const satisfies Record<string, AppRoute>;

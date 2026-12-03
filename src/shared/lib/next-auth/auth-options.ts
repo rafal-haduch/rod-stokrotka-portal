@@ -1,6 +1,5 @@
-import Credentials from 'next-auth/providers/credentials';
 import { AuthOptions, SessionStrategy } from 'next-auth';
-import { UserRole } from '@prisma/client';
+import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcrypt';
 
 import { prisma } from '@/shared/lib/prisma';
@@ -20,13 +19,16 @@ export const authOptions: AuthOptions = {
                 });
                 if (!user) return null;
 
-                const ok = await bcrypt.compare(credentials.password, user.passwordHash);
-                if (!ok) return null;
+                const correctPassword = await bcrypt.compare(
+                    credentials.password,
+                    user.passwordHash
+                );
+                if (!correctPassword) return null;
 
                 return {
                     id: user.id.toString(),
                     name: user.name,
-                    role: user.role as UserRole,
+                    role: user.role,
                 };
             },
         }),
@@ -34,18 +36,17 @@ export const authOptions: AuthOptions = {
     callbacks: {
         jwt: async ({ token, user }) => {
             if (user) {
-                token.id = user.id;
-                token.name = user.name;
-                token.role = user.role as UserRole;
+                token.id = Number(user.id);
+                token.role = user.role;
             }
             return token;
         },
         session: async ({ session, token }) => {
-            if (session.user) {
-                session.user.id = Number(token.id);
-                session.user.name = token.name!;
-                session.user.role = token.role;
+            if (typeof token.id !== 'number' || !token.role) {
+                throw new Error('Required user data (id, role) missing from the token!');
             }
+            session.user.id = token.id;
+            session.user.role = token.role;
             return session;
         },
     },

@@ -5,27 +5,24 @@ import { ROUTES } from '@/config/routes';
 import { getUserSession } from '@/shared/lib/next-auth/get-user-session';
 import { isAdminOrBoard } from '@/shared/auth/is-admin-or-board';
 
-//REVIEW: czy to nie powinno jakims typem z konfiguracji next auth?
-export interface UserSession {
-    name: string;
+export interface AuthenticatedUser {
     id: number;
     role: UserRole;
 }
 
 /**
- * Ensures a user session exists. Redirects to login if not.
- * @returns {Promise<UserSession>} The current user session.
+ * Requires an authenticated user, redirecting to sign-in otherwise.
+ * Returns the user's ID and role, the identity data needed for server-side access checks and actions.
  */
-export async function requireSession(): Promise<UserSession> {
+export async function requireSession(): Promise<AuthenticatedUser> {
     const session = await getUserSession();
 
-    if (!session || !session.role || !session.id || !session.name) {
+    if (!session || typeof session.id !== 'number' || !session.role) {
         redirect(ROUTES.SIGN_IN.path);
     }
 
     return {
         id: session.id,
-        name: session.name,
         role: session.role,
     };
 }
