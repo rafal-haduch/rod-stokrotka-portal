@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 import { ROUTES } from '@/config/routes';
 import { FULL_SITE_NAME } from '@/data/site';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 type ModalSize = 'extraSmall' | 'small' | 'medium' | 'large' | 'extraLarge' | 'full';
 

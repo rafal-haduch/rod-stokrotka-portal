@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { safeAction, SafeActionResult } from '@/shared/actions/safe-action';
+import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 
 import { createUser } from '@/features/user/domain/actions/create-user-action';

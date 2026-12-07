@@ -2,7 +2,7 @@ import { signOut } from 'next-auth/react';
 import { LogOut } from 'lucide-react';
 
 import { ROUTES } from '@/config/routes';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 interface SignOutButtonProps {
     variant?: 'primary' | 'outline';

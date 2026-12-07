@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 import { PUBLIC_NAV_ITEMS, ROUTES } from '@/config/routes';
 
 import ThemeModeToggle from '@/features/theme/ui/theme-mode-toggle';

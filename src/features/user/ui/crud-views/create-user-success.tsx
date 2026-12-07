@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Copy, TriangleAlert } from 'lucide-react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 import { CustomButton } from '@/components/ui/custom-button';
 

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Check, X } from 'lucide-react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 import { annualFeePaymentStatuses } from '@/content/annual-fee-payment-statuses';
 

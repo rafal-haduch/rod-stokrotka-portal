@@ -1,4 +1,4 @@
-import type { Photo } from '@/models/photo';
+import type { Photo } from '@/types/photo';
 
 const baseAlt = 'Zdjęcie z naszego ogrodu.';
 

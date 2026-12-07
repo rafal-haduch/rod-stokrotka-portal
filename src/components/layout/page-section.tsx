@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { SizeScale } from '@/types/scale';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 type SectionPadding = SizeScale | 'none';
 

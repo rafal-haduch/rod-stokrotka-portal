@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 
 import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { ActionResult } from '@/shared/actions/action-result';
+import { ActionResult } from '@/contracts/action-result';
 import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
-import { safeAction } from '@/shared/actions/safe-action';
+import { safeAction } from '@/lib/safe-action';
 
 import { createPlot } from '@/features/plot/domain/actions/create-plot-action';
 import { CreatePlotData } from '@/features/plot/domain/plot-api-contracts';

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 import { useEscapeKey } from '@/hooks/use-escape-key';
 
 import { useScrollLock } from '@/hooks/use-scroll-lock';

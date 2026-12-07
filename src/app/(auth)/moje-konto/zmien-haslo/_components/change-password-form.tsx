@@ -6,7 +6,7 @@ import { Save } from 'lucide-react';
 import { changePassword } from '@/features/user/domain/actions/change-password.action';
 
 import ChangePasswordSuccess from './change-password-success';
-import { ActionResult } from '@/shared/actions/action-result';
+import { ActionResult } from '@/contracts/action-result';
 
 //TODO: improve responsive styles
 export default function ChangePasswordForm() {

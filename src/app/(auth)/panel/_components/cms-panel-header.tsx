@@ -5,7 +5,7 @@ import { ArrowLeft, CircleUserRound, X } from 'lucide-react';
 
 import { PANEL_NAV_ITEMS, ROUTES } from '@/config/routes';
 import { usePathname } from 'next/navigation';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 import { useEffect, useState } from 'react';
 import { CustomButton } from '@/components/ui/custom-button';
 

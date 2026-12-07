@@ -1,4 +1,4 @@
-import { Photo } from '@/models/photo';
+import { Photo } from '@/types/photo';
 
 export type SortOrder = 'ascending' | 'descending';
 

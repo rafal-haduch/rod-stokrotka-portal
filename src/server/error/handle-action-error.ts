@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
 
-import { ActionResultError } from '@/shared/actions/action-result';
+import { ActionResultError } from '@/contracts/action-result';
 
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';

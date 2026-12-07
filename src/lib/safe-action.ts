@@ -1,4 +1,4 @@
-import { ActionResult, ActionResultError } from '@/shared/actions/action-result';
+import { ActionResult, ActionResultError } from '@/contracts/action-result';
 import { ErrorCode } from '@/server/error/error-codes';
 
 export type SafeActionResult<T> = ActionResult<T> | ActionResultError;

@@ -2,7 +2,7 @@
 
 import bcrypt from 'bcrypt';
 
-import { ActionResult, ActionResultSuccess } from '@/shared/actions/action-result';
+import { ActionResult, ActionResultSuccess } from '@/contracts/action-result';
 import { requireSession } from '@/server/authorization/require-session';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';

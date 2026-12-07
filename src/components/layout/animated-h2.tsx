@@ -3,7 +3,7 @@
 import { ReactNode } from 'react';
 
 import { useInView } from '@/hooks/use-in-view';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/cn';
 
 interface AnimateOnViewProps {
     children: ReactNode;

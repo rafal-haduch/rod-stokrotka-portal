@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-import { ActionResult } from '@/shared/actions/action-result';
+import { ActionResult } from '@/contracts/action-result';
 import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
 import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
-import { safeAction } from '@/shared/actions/safe-action';
+import { safeAction } from '@/lib/safe-action';
 
 import { Portal } from '@/components/ui/portal';
 

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { Photo } from '@/models/photo';
+import { Photo } from '@/types/photo';
 
 interface PhotoGalleryProps {
     photos: readonly Photo[];

@@ -2,7 +2,7 @@
 
 import { revalidateTag } from 'next/cache';
 
-import { ActionResult } from '@/shared/actions/action-result';
+import { ActionResult } from '@/contracts/action-result';
 import { requireSession } from '@/server/authorization/require-session';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
