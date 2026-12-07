@@ -3,18 +3,18 @@
 import { revalidateTag } from 'next/cache';
 import bcrypt from 'bcrypt';
 
-import { DomainError } from '@/shared/error/domain-error';
-import { ErrorCode } from '@/shared/error/error-codes';
-import { ActionResult } from '@/shared/contracts/action-result';
-import { requireSession } from '@/shared/auth/guards';
-import { isAdminOrBoard } from '@/shared/auth/is-admin-or-board';
-import { handleActionError } from '@/shared/error/handle-action-error';
+import { DomainError } from '@/server/error/domain-error';
+import { ErrorCode } from '@/server/error/error-codes';
+import { ActionResult } from '@/shared/actions/action-result';
+import { requireSession } from '@/server/authorization/require-session';
+import { handleActionError } from '@/server/error/handle-action-error';
 
 import { parseCreateUserInput } from '@/features/user/domain/user-input-parse';
 import { userRepository } from '@/features/user/domain/user-repository';
 import { generateLogin, generatePassword } from '@/features/user/domain/user-helpers';
 import { CreateUserData } from '@/features/user/domain/user-api-contracts';
 import { mapToCreatedUserData } from '@/features/user/domain/user-mapper';
+import { isAdminOrBoard } from '@/server/authorization/permissions';
 
 export async function createUser(formData: FormData): Promise<ActionResult<CreateUserData>> {
     try {

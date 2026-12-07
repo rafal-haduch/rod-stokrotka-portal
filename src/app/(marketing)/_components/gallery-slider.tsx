@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { Photo } from '@/shared/models/photo';
+import { Photo } from '@/models/photo';
 
 const mainSliderImagesURL = '/images/main-slider/' as const;
 export const mainSliderImages: Photo[] = [

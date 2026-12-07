@@ -1,4 +1,4 @@
-import { validateId } from '@/shared/utils/validate-id';
+import { validateId } from '@/server/helpers/validate-id';
 
 import { validatePlotArea, validatePlotNumber } from '@/features/plot/domain/plot-validation';
 

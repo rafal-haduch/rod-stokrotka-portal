@@ -4,9 +4,9 @@ import { X } from 'lucide-react';
 import { useState } from 'react';
 
 import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { ActionResult } from '@/shared/contracts/action-result';
-import { TECHNICAL_ERROR, TechnicalError } from '@/shared/error/technical-error';
-import { safeAction } from '@/shared/utils/safe-action';
+import { ActionResult } from '@/shared/actions/action-result';
+import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
+import { safeAction } from '@/shared/actions/safe-action';
 
 import { Portal } from '@/components/ui/portal';
 
@@ -23,7 +23,7 @@ interface Props {
 }
 
 export function DeletePlotModal({ plot, onCloseModal, onPlotDeleted }: Props) {
-    const [result, setResult] = useState<ActionResult<DeletePlotData> | TechnicalError | null>(
+    const [result, setResult] = useState<ActionResult<DeletePlotData> | UnexpectedError | null>(
         null
     );
     const [loading, setLoading] = useState(false);
@@ -40,7 +40,7 @@ export function DeletePlotModal({ plot, onCloseModal, onPlotDeleted }: Props) {
 
         setResult(res);
 
-        if (res !== TECHNICAL_ERROR && res.success) {
+        if (res !== UNEXPECTED_ERROR && res.success) {
             onPlotDeleted(res.data);
         }
 
@@ -48,7 +48,7 @@ export function DeletePlotModal({ plot, onCloseModal, onPlotDeleted }: Props) {
     }
 
     const errorMsg =
-        result === TECHNICAL_ERROR
+        result === UNEXPECTED_ERROR
             ? SYSTEM_MESSAGES.TECHNICAL_ERROR
             : result && !result.success
               ? result.errorMsg

@@ -1,4 +1,4 @@
-import { getMonthName } from '@/shared/utils/get-month-name';
+import { getMonthName } from '@/utils/get-month-name';
 
 import { wasteCollectionSchedule } from '@/content/waste-collection-schedule';
 

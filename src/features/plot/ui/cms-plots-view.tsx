@@ -3,7 +3,7 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
-import { CRUDModalType } from '@/shared/types/crud-modal';
+import { CRUDModalType } from '@/types/crud-modal';
 
 import { CustomButton } from '@/components/ui/custom-button';
 

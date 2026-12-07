@@ -2,8 +2,8 @@
 
 import { Pencil, Trash2 } from 'lucide-react';
 
-import { CRUDModalType } from '@/shared/types/crud-modal';
-import { formatPlotCode } from '@/shared/utils/format-plot-code';
+import { CRUDModalType } from '@/types/crud-modal';
+import { formatPlotCode } from '@/features/plot/domain/format-plot-code';
 
 import { CustomButton } from '@/components/ui/custom-button';
 

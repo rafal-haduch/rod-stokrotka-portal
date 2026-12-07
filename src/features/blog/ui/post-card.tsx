@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar } from 'lucide-react';
 
-import { formatDate } from '@/shared/utils/format-date';
+import { formatDate } from '@/utils/format-date';
 import { RoutePath } from '@/config/routes';
 
 import { PostListItem } from '@/features/blog/domain/blog-types';

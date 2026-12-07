@@ -1,4 +1,4 @@
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 import { BoardPosition, CommitteePosition, GovernanceMember, OtherRole } from '@/data/governance';
 

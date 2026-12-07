@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 import Modal from '@/components/ui/modal';
 

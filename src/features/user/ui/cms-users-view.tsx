@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
-import { CRUDModalType } from '@/shared/types/crud-modal';
-import { ComponentWithPlotOptionsProps } from '@/shared/models/plot-options-props';
+import { CRUDModalType } from '@/types/crud-modal';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 
 import { CustomButton } from '@/components/ui/custom-button';
 

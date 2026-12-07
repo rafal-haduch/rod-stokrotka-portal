@@ -1,4 +1,4 @@
-import { MonthNumber } from '@/shared/utils/get-month-name';
+import { MonthNumber } from '@/utils/get-month-name';
 
 interface WasteCollectionMonthSchedule {
     /** Calendar month, from 1 to 12. */

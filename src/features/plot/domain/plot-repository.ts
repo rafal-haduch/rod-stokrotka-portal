@@ -1,4 +1,4 @@
-import { prisma } from '@/shared/lib/prisma';
+import { prisma } from '@/lib/prisma/prisma';
 
 import { PlotTableRowsFromDb, plotTableRowsSelect } from '@/features/plot/domain/plot-db-types';
 import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';

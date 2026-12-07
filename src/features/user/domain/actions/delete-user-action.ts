@@ -2,12 +2,12 @@
 
 import { revalidateTag } from 'next/cache';
 
-import { ActionResult } from '@/shared/contracts/action-result';
-import { requireSession } from '@/shared/auth/guards';
-import { isAdminOrBoard } from '@/shared/auth/is-admin-or-board';
-import { DomainError } from '@/shared/error/domain-error';
-import { ErrorCode } from '@/shared/error/error-codes';
-import { handleActionError } from '@/shared/error/handle-action-error';
+import { ActionResult } from '@/shared/actions/action-result';
+import { requireSession } from '@/server/authorization/require-session';
+import { isAdminOrBoard } from '@/server/auth/is-admin-or-board';
+import { DomainError } from '@/server/error/domain-error';
+import { ErrorCode } from '@/server/error/error-codes';
+import { handleActionError } from '@/server/error/handle-action-error';
 
 import { parseDeleteUserInput } from '@/features/user/domain/user-input-parse';
 import { userRepository } from '@/features/user/domain/user-repository';

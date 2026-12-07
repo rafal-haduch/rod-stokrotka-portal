@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 
-import { cn } from '@/shared/utils/cn';
-import { useEscapeKey } from '@/shared/hooks/use-escape-key';
+import { cn } from '@/utils/cn';
+import { useEscapeKey } from '@/hooks/use-escape-key';
 
-import { useScrollLock } from '@/shared/hooks/use-scroll-lock';
+import { useScrollLock } from '@/hooks/use-scroll-lock';
 import Portal from '@/components/ui/portal';
 
 /**

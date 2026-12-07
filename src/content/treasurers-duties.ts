@@ -1,4 +1,4 @@
-import { MonthNumber } from '@/shared/utils/get-month-name';
+import { MonthNumber } from '@/utils/get-month-name';
 
 interface TreasurerDutyAppointment {
     /** Day of the month when the treasurer is available. */

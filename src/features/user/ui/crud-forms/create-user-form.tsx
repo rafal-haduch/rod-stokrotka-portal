@@ -3,7 +3,7 @@
 import { UserRole } from '@prisma/client';
 import { CirclePlus } from 'lucide-react';
 
-import { ComponentWithPlotOptionsProps } from '@/shared/models/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 
 import { CustomButton } from '@/components/ui/custom-button';
 import { TooltipIcon } from '@/components/ui/tooltip-icon';

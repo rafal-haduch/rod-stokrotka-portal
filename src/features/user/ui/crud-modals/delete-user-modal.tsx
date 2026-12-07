@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 
 import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { ActionResult } from '@/shared/contracts/action-result';
-import { TECHNICAL_ERROR, TechnicalError } from '@/shared/error/technical-error';
-import { safeAction } from '@/shared/utils/safe-action';
+import { ActionResult } from '@/shared/actions/action-result';
+import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
+import { safeAction } from '@/shared/actions/safe-action';
 
 import { Portal } from '@/components/ui/portal';
 
@@ -24,7 +24,7 @@ interface Props {
 }
 
 export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: Props) {
-    const [result, setResult] = useState<ActionResult<DeleteUserData> | TechnicalError | null>(
+    const [result, setResult] = useState<ActionResult<DeleteUserData> | UnexpectedError | null>(
         null
     );
     const [loading, setLoading] = useState(false);
@@ -41,7 +41,7 @@ export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: P
 
         setResult(res);
 
-        if (res !== TECHNICAL_ERROR && res.success) {
+        if (res !== UNEXPECTED_ERROR && res.success) {
             onUserDeleted(res.data);
         }
 
@@ -49,7 +49,7 @@ export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: P
     }
 
     const errorMsg =
-        result === TECHNICAL_ERROR
+        result === UNEXPECTED_ERROR
             ? SYSTEM_MESSAGES.TECHNICAL_ERROR
             : result && !result.success
               ? result.errorMsg

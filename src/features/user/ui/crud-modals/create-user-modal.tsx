@@ -2,13 +2,8 @@
 
 import { useState } from 'react';
 
-import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { ActionResult } from '@/shared/contracts/action-result';
-import { TECHNICAL_ERROR, TechnicalError } from '@/shared/error/technical-error';
-import { safeAction } from '@/shared/utils/safe-action';
-import { ComponentWithPlotOptionsProps } from '@/shared/models/plot-options-props';
-
-import { Portal } from '@/components/ui/portal';
+import { safeAction, SafeActionResult } from '@/shared/actions/safe-action';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 
 import { createUser } from '@/features/user/domain/actions/create-user-action';
 import { CreateUserData } from '@/features/user/domain/user-api-contracts';
@@ -16,6 +11,7 @@ import { CreateUserData } from '@/features/user/domain/user-api-contracts';
 import { CreateUserForm } from '@/features/user/ui/crud-forms/create-user-form';
 import { CreateUserSuccess } from '@/features/user/ui/crud-views/create-user-success';
 import { CRUDModal } from '@/components/ui/crud-modal';
+import Portal from '@/components/ui/portal';
 
 interface Props extends ComponentWithPlotOptionsProps {
     onCloseModal: () => void;
@@ -23,9 +19,7 @@ interface Props extends ComponentWithPlotOptionsProps {
 }
 
 export function CreateUserModal({ plotOptions, onCloseModal, onUserCreated }: Props) {
-    const [result, setResult] = useState<ActionResult<CreateUserData> | TechnicalError | null>(
-        null
-    );
+    const [result, setResult] = useState<SafeActionResult<CreateUserData> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -40,19 +34,14 @@ export function CreateUserModal({ plotOptions, onCloseModal, onUserCreated }: Pr
 
         setResult(res);
 
-        if (res !== TECHNICAL_ERROR && res.success) {
+        if (res.success) {
             onUserCreated(res.data);
         }
 
         setLoading(false);
     }
 
-    const errorMsg =
-        result === TECHNICAL_ERROR
-            ? SYSTEM_MESSAGES.TECHNICAL_ERROR
-            : result && !result.success
-              ? result.errorMsg
-              : null;
+    const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
 
     return (
         <Portal>
@@ -62,7 +51,7 @@ export function CreateUserModal({ plotOptions, onCloseModal, onUserCreated }: Pr
                 resetResult={() => setResult(null)}
                 onCloseModal={onCloseModal}
             >
-                {result !== TECHNICAL_ERROR && result?.success && result.data ? (
+                {result?.success && result.data ? (
                     <CreateUserSuccess result={result.data} />
                 ) : (
                     <CreateUserForm

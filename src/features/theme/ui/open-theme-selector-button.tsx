@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Palette } from 'lucide-react';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 import ThemeSelectorModal from '@/features/theme/ui/theme-selector-modal';
 

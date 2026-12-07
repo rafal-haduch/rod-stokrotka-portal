@@ -1,7 +1,7 @@
 import { UserRole } from '@prisma/client';
 
-import { DomainError } from '@/shared/error/domain-error';
-import { ErrorCode } from '@/shared/error/error-codes';
+import { DomainError } from '@/server/error/domain-error';
+import { ErrorCode } from '@/server/error/error-codes';
 
 export function validateRole(value: unknown): UserRole {
     if (typeof value !== 'string') {
@@ -42,4 +42,22 @@ export function validateUserName(value: unknown): string {
     }
 
     return normalized;
+}
+
+export function validateUserPassword(value: unknown): string {
+    if (typeof value !== 'string') {
+        throw new DomainError(ErrorCode.INVALID_INPUT);
+    }
+
+    const trimmed = value.trim();
+
+    if (trimmed.length === 0) {
+        throw new DomainError(ErrorCode.EMPTY_INPUT);
+    }
+
+    if (trimmed.length > 128) {
+        throw new DomainError(ErrorCode.INVALID_INPUT);
+    }
+
+    return trimmed;
 }

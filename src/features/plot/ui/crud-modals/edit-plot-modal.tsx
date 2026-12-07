@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-import { ActionResult } from '@/shared/contracts/action-result';
+import { ActionResult } from '@/shared/actions/action-result';
 import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { TECHNICAL_ERROR, TechnicalError } from '@/shared/error/technical-error';
-import { safeAction } from '@/shared/utils/safe-action';
+import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
+import { safeAction } from '@/shared/actions/safe-action';
 
 import { Portal } from '@/components/ui/portal';
 
@@ -23,7 +23,7 @@ interface Props {
 }
 
 export function EditPlotModal({ plot, onCloseModal, onPlotUpdated }: Props) {
-    const [result, setResult] = useState<ActionResult<void> | TechnicalError | null>(null);
+    const [result, setResult] = useState<ActionResult<void> | UnexpectedError | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +38,7 @@ export function EditPlotModal({ plot, onCloseModal, onPlotUpdated }: Props) {
 
         setResult(res);
 
-        if (res !== TECHNICAL_ERROR && res.success) {
+        if (res !== UNEXPECTED_ERROR && res.success) {
             onPlotUpdated(res.data);
         }
 
@@ -46,7 +46,7 @@ export function EditPlotModal({ plot, onCloseModal, onPlotUpdated }: Props) {
     }
 
     const errorMsg =
-        result === TECHNICAL_ERROR
+        result === UNEXPECTED_ERROR
             ? SYSTEM_MESSAGES.TECHNICAL_ERROR
             : result && !result.success
               ? result.errorMsg

@@ -1,6 +1,6 @@
 import { PlotRole, UserRole } from '@prisma/client';
 
-import { prisma } from '@/shared/lib/prisma';
+import { prisma } from '@/lib/prisma/prisma';
 
 import {
     UserProfileFromDb,

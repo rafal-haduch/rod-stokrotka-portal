@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
 

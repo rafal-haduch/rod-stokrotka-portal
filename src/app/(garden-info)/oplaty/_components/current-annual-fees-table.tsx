@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { pln } from '@/shared/utils/format-price-pln';
+import { pln } from '@/utils/format-price-pln';
 
 import { dataForFeeSchedule } from '@/content/fees';
 import { MEMBERSHIP_FEE, RATE_PER_M2, WASTE_FEE } from '@/data/fee-rates';

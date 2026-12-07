@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 interface GardenStatsItem {
     id: number;

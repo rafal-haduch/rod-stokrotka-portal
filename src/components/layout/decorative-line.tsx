@@ -1,6 +1,6 @@
 import { Flower } from 'lucide-react';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 interface DecorativeLineProps {
     variant: 'forHeading' | 'forContent';

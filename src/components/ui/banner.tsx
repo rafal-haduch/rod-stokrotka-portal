@@ -1,7 +1,7 @@
 'use client';
 
 import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 type BannerPlacement = 'top' | 'bottom';
 

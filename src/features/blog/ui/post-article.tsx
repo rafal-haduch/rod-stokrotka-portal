@@ -1,4 +1,4 @@
-import { formatDate } from '@/shared/utils/format-date';
+import { formatDate } from '@/utils/format-date';
 
 import DecorativeLine from '@/components/layout/decorative-line';
 import PhotoGallery from '@/components/ui/photo-gallery';

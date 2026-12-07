@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { Photo } from '@/shared/models/photo';
+import { Photo } from '@/models/photo';
 
 const galleryPreviewImagesURL = '/images/gallery-preview-slider/' as const;
 export const galleryPreviewImages: Photo[] = [

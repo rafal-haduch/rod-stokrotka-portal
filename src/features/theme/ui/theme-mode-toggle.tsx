@@ -2,7 +2,7 @@
 
 import { Palette, PowerOff, SunSnow } from 'lucide-react';
 
-import { cn } from '@/shared/utils/cn';
+import { cn } from '@/utils/cn';
 
 import { useTheme } from '@/features/theme/ui/use-theme';
 
