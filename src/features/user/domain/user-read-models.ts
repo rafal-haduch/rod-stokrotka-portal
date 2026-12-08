@@ -14,6 +14,7 @@ export interface UserProfile extends UserBase {
  */
 export interface UserTableRow extends UserBase, PlotsAssignedToUser {
     plots: number;
+    memberSince: Date | null;
     createdAt: Date;
     lastLogin: Date | null;
 }

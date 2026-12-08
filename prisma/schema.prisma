@@ -18,9 +18,8 @@ enum UserRole {
 }
 
 enum PlotRole {
-    OWNER
-    CO_OWNER
-    USER
+    LESSEE
+    CO_USER
 }
 
 enum PaymentMethod {
@@ -45,8 +44,10 @@ enum Entity {
 
 model User {
     id           Int       @id @default(autoincrement())
-    name         String
+    firstName    String
+    lastName     String
     role         UserRole  @default(ALLOTMENT_GARDENER)
+    memberSince  DateTime? @map("member_since")
     login        String    @unique
     passwordHash String    @map("password_hash")
     lastLogin    DateTime? @map("last_login")

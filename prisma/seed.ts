@@ -17,17 +17,30 @@ async function main() {
         where: { login: adminLogin },
         update: {},
         create: {
-            name: 'Rafał H.',
+            firstName: 'Rafał',
+            lastName: 'Haduch',
             login: adminLogin,
             passwordHash,
             role: UserRole.ADMIN,
+            memberSince: new Date(),
         },
     });
 
     const plots = [
-        { number: '1', area: 250 },
-        { number: '2', area: 150 },
-        { number: '3', area: 200.5 },
+        { number: '0', area: 346 },
+        { number: '1', area: 380 },
+        { number: '2', area: 478 },
+        { number: '3', area: 389 },
+        { number: '4', area: 424 },
+        { number: '5', area: 395 },
+        { number: '6', area: 390 },
+        { number: '7', area: 400 },
+        { number: '8', area: 415 },
+        { number: '9', area: 380 },
+        { number: '10', area: 365 },
+        { number: '11', area: 398 },
+        { number: '12', area: 400 },
+        { number: '12A', area: 400 },
         // ...
     ];
 

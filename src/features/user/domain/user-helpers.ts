@@ -15,24 +15,27 @@ export function getUserRoleLabel(UserRole: UserRole | null | undefined) {
     return USER_ROLE_LABEL[UserRole];
 }
 
-/**
- * Generates a unique login based on the provided full name.
- *
- * Used during user account creation and when updating the user's name.
- *
- * @returns User login in the format: name.s.123
- */
-export function generateLogin(name: string) {
-    const normalizedName = name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+function normalizeLoginPart(value: string): string {
+    return value
         .toLowerCase()
-        .trim()
-        .replace(/\s+/g, '.');
+        .replace(/[^a-z0-9ąćęłńóśźż]/g, '');
+}
+/**
+ * Generates a login candidate in the format: firstnamel123.
+ * Check the result for uniqueness before saving it.
+ */
+export function generateLogin(firstName: string, lastName: string): string {
+    const normalizedFirstName = normalizeLoginPart(firstName);
+    const normalizedLastName = normalizeLoginPart(lastName);
 
+    if (!normalizedFirstName || !normalizedLastName) {
+        throw new DomainError(ErrorCode.INVALID_INPUT);
+    }
+
+    const lastNameInitial = normalizedLastName[0];
     const numberSuffix = Math.floor(Math.random() * 900) + 100;
 
-    return normalizedName + numberSuffix;
+    return `${normalizedFirstName}${lastNameInitial}${numberSuffix}`;
 }
 
 /**

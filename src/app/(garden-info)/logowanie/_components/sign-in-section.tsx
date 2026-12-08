@@ -1,5 +1,5 @@
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
-import LoginForm from '@/features/user/ui/login-form';
+import LoginForm from '@/features/auth/ui/login-form';
 
 export default function SignInSection() {
     return (

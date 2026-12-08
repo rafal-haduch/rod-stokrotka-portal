@@ -1,22 +1,17 @@
-import { Metadata } from 'next';
+import { requireSession } from '@/server/authorization/require-session';
+import { requireAdminOrBoardRole } from '@/server/authorization/require-admin-or-board-role';
 
-import { requireAdminOrBoardRole, requireSession } from '@/server/authorization/require-session';
-
-import { CMSPanelHeader } from '@/app/(auth)/panel/_components/cms-panel-header';
-
-export const metadata: Metadata = {
-    title: 'Panel zarządzania',
-    robots: 'noindex, nofollow',
-};
+import { PanelNav } from '@/app/(auth)/panel/_components/panel-nav';
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
     const session = await requireSession();
+
     requireAdminOrBoardRole(session.role);
 
     return (
-        <>
-            <CMSPanelHeader />
-            <main className="max-w-8xl mx-auto min-h-screen">{children}</main>
-        </>
+        <div className="flex flex-col justify-center md:flex-row">
+            <PanelNav />
+            <main className="min-h-screen w-full max-w-7xl">{children}</main>
+        </div>
     );
 }

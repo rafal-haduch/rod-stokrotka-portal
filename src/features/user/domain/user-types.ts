@@ -4,18 +4,17 @@ import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
 
 export interface UserBase {
     id: number;
-    name: string;
+    firstName: string;
+    lastName: string;
     role: UserRole;
 }
 
 export interface PlotIdsAssignedToUser {
-    ownedPlotIds: number[];
-    coOwnedPlotIds: number[];
-    usedPlotIds: number[];
+    leasePlotIds: number[];
+    jointlyUsedPlotIds: number[];
 }
 
 export interface PlotsAssignedToUser {
-    ownedPlots: PlotMinimalReference[];
-    coOwnedPlots: PlotMinimalReference[];
-    usedPlots: PlotMinimalReference[];
+    leasePlots: PlotMinimalReference[];
+    jointlyUsedPlots: PlotMinimalReference[];
 }

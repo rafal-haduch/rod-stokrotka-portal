@@ -12,7 +12,7 @@ export default function CurrentAnnualFeesTable() {
                 Przesuń w bok aby zobaczyć całą tabelkę.
             </p>
             <div className="overflow-x-auto">
-                <table className="text-md table-border table-alternating-rows mx-auto mb-4 w-full max-w-2xl text-center">
+                <table className="text-md table-border table-alternating-rows-brand mx-auto mb-4 w-full max-w-2xl text-center">
                     <thead className="bg-table-background-brand-head">
                         <tr>
                             <th className="px-3 py-2">Nr działki</th>

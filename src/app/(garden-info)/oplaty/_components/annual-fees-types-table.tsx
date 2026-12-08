@@ -16,7 +16,7 @@ export const annualFeeItems: readonly AnnualFeeItem[] = [
 
 export default function AnnualFeesTypesTable() {
     return (
-        <table className="table-border table-alternating-rows mx-auto mt-8 max-w-xl">
+        <table className="table-border table-alternating-rows-brand mx-auto mt-8 max-w-xl">
             <caption className="sr-only">
                 Rodzaje opłat obowiązujących członków stowarzyszenia
             </caption>

@@ -1,8 +1,9 @@
 'use client';
 
-import { cn } from '@/lib/cn';
-import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+
+import { cn } from '@/lib/cn';
 
 export interface MultiSelectOption {
     id: number;
@@ -28,9 +29,17 @@ export function MultiSelectDropdown({
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState<number[]>(initialSelectedIds);
     const ref = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
 
     function toggle(id: number) {
         setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    }
+
+    function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+        if (e.key === 'Escape' && open) {
+            setOpen(false);
+            triggerRef.current?.focus();
+        }
     }
 
     // Click outside the component
@@ -47,25 +56,37 @@ export function MultiSelectDropdown({
     const selectedLabels = options.filter((o) => selected.includes(o.id)).map((o) => o.label);
 
     return (
-        <div ref={ref} className="relative w-full">
+        <div ref={ref} className="relative w-full min-w-0" onKeyDown={handleKeyDown}>
             {/* trigger */}
             <button
+                ref={triggerRef}
+                id={id}
                 type="button"
                 onClick={() => setOpen((o) => !o)}
+                aria-expanded={open}
+                aria-controls={`${id}-options`}
                 className={cn(
-                    'border-theme-200 focus:border-theme-ui-border-dark bg-theme-bg-primary w-full rounded-md border px-3 py-2 shadow-sm hover:cursor-pointer focus:outline-none',
+                    'bg-theme-bg-primary border-surface-border w-full hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
                     className
                 )}
             >
-                {selected.length === 0 ? (
-                    <span className="flex items-center justify-between">
-                        Kliknij aby rozwinąć <ChevronDown />
+                <span className="flex min-w-0 items-center justify-between gap-2">
+                    <span
+                        className={cn(
+                            'min-w-0 truncate',
+                            selected.length === 0 ? 'text-foreground-muted' : ''
+                        )}
+                    >
+                        {selected.length === 0 ? 'wybierz działki...' : selectedLabels.join(', ')}
                     </span>
-                ) : (
-                    <span className="flex items-center justify-between">
-                        {selectedLabels.join(', ')} <ChevronDown />
-                    </span>
-                )}
+                    <ChevronDown
+                        aria-hidden="true"
+                        className={cn(
+                            'h-4 w-4 shrink-0 transition-transform',
+                            open && 'rotate-180'
+                        )}
+                    />
+                </span>
             </button>
 
             {/* dropdown */}

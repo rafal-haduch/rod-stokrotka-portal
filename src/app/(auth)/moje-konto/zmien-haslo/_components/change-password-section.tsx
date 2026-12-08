@@ -1,6 +1,5 @@
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
-
-import ChangePasswordForm from '@/app/(auth)/moje-konto/zmien-haslo/_components/change-password-form';
+import ChangePasswordForm from '@/features/user/ui/change-password/change-password-form';
 
 export default function ChangePasswordSection() {
     return (

@@ -702,10 +702,10 @@
     --color-surface-content: var(--surface-content);
 
     /* Table */
-    --color-table-background-head: var(--color-neutral-200);
+    --color-table-background-head: var(--color-neutral-300);
     --color-table-content-head: var(--foreground-primary);
-    --color-table-background-alternating-row-: var(--color-neutral-50);
-    --color-table-background-row-hover: var(--color-neutral-100);
+    --color-table-background-alternating-row: var(--color-neutral-100);
+    --color-table-background-row-hover: var(--color-neutral-200);
 
     --color-table-background-brand-head: var(--table-background-brand-head);
     --color-table-content-brand-head: var(--table-content-brand-head);
@@ -721,6 +721,7 @@
     /*--- State Colors ---*/
     --color-state-info: var(--color-blue-400);
     --color-state-success: var(--color-green-400);
+    --color-state-warning: var(--color-amber-500);
     --color-state-error: var(--color-red-400);
 }
 
@@ -780,7 +781,7 @@
     }
 
     .h2 {
-        @apply mb-4 text-center font-serif text-2xl uppercase sm:text-3xl;
+        @apply mb-4 pt-0 text-center font-serif text-2xl uppercase sm:text-3xl;
     }
 
     .h3 {
@@ -812,7 +813,7 @@
     }
 
     .btn-md {
-        @apply border px-3 py-1 text-lg;
+        @apply border-2 px-3 py-1 text-lg;
     }
 
     .btn-lg {
@@ -856,6 +857,10 @@
         @apply border-0 bg-red-400 text-white hover:bg-red-500;
     }
 
+    .btn-in-table {
+        @apply mx-auto;
+    }
+
     /*--- Button State Modifiers ---*/
 
     /* TODO button disable state */
@@ -883,7 +888,19 @@
     }
 
     .table-alternating-rows tbody tr:nth-child(even) {
+        @apply bg-table-background-alternating-row;
+    }
+
+    .table-alternating-rows-brand tbody tr:nth-child(even) {
         @apply bg-table-background-brand-alternating-row;
+    }
+
+    .table-hover-row tbody tr {
+        @apply hover:bg-table-background-row-hover;
+    }
+
+    .table-hover-row-brand tbody tr {
+        @apply hover:bg-table-background-brand-row-hover;
     }
 
     /* --- Form --- */

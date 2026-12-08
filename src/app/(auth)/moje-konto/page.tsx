@@ -4,7 +4,7 @@ import { SEO } from '@/config/seo';
 
 import { requireSession } from '@/server/authorization/require-session';
 
-import { getUserProfile } from '@/features/user/domain/queries/get-user-profile-query';
+import { getUserProfile } from '@/features/user/server/queries/get-user-profile-query';
 
 import MyAccountSection from '@/app/(auth)/moje-konto/_components/my-account-section';
 

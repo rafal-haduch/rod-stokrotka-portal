@@ -10,7 +10,7 @@ import { annualFeePaymentStatuses } from '@/content/annual-fee-payment-statuses'
 export default function CurrentAnnualFeeStatusTable() {
     return (
         <>
-            <table className="text-md table-border table-alternating-rows mx-auto mt-8 mb-4 w-full max-w-md table-fixed text-center">
+            <table className="text-md table-border table-alternating-rows-brand mx-auto mt-8 mb-4 w-full max-w-md table-fixed text-center">
                 <thead className="bg-table-background-brand-head">
                     <tr>
                         <th className="px-3 py-2">Kod działki</th>

@@ -121,7 +121,7 @@ export const ROUTES = {
     },
     MY_PAYMENTS: {
         path: '/moje-konto/platnosci',
-        label: 'Płatności',
+        label: 'Moje płatności',
         accountNav: { order: 3 },
         parent: 'MY_ACCOUNT',
     },
@@ -133,30 +133,36 @@ export const ROUTES = {
     // --- Panel ---
     PANEL: {
         path: '/panel',
-        label: 'Panel zarządzania',
+        label: 'Panel zarzadzania',
+    },
+    PANEL_DASHBOARD: {
+        path: '/panel/dashboard',
+        label: 'Podsumowanie',
+        panelNav: { order: 1 },
+        parent: 'PANEL',
     },
     PANEL_USERS: {
-        path: '/panel/czlonkowie',
+        path: '/panel/dzialkowcy',
         label: 'Działkowcy',
-        panelNav: { order: 1 },
+        panelNav: { order: 2 },
         parent: 'PANEL',
     },
     PANEL_PLOTS: {
         path: '/panel/dzialki',
         label: 'Działki',
-        panelNav: { order: 2 },
+        panelNav: { order: 3 },
         parent: 'PANEL',
     },
     PANEL_FEES: {
         path: '/panel/oplaty',
         label: 'Opłaty',
-        panelNav: { order: 3 },
+        panelNav: { order: 4 },
         parent: 'PANEL',
     },
     PANEL_PAYMENTS: {
         path: '/panel/platnosci',
         label: 'Płatności',
-        panelNav: { order: 4 },
+        panelNav: { order: 5 },
         parent: 'PANEL',
     },
     PANEL_DOCUMENTS: {
