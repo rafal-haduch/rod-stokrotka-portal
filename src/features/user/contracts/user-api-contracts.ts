@@ -1,47 +1,43 @@
 import { UserRole } from '@prisma/client';
 
-import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
+import { UserProfile, UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 
-import { UserProfile, UserTableRow } from '@/features/user/domain/user-read-models';
-import { PlotsAssignedToUser, UserBase } from '@/features/user/domain/user-types';
+// --- For Queries ---
 
-// === FOR QUERIES ===
-
-/**
- * API contract representing data returned by the get user profile query.
- */
+/** API contract representing data returned by the get user profile query. */
 export interface GetUserProfileResponse extends UserProfile {}
 
-/**
- * API contract representing data returned by the get user table rows query.
- */
-export type GetUserTableRowsResponse = UserTableRow[];
+/** API contract representing data returned by the get user table rows query. */
+export type GetUserAccountDetailsListResponse = UserAccountDetails[];
 
-// === FOR ACTIONS ===
+// --- For Actions ---
 
-/**
- * API contract representing data returned by the create user action upon successful completion.
- */
-export interface CreateUserData extends UserBase, PlotsAssignedToUser {
+/** API contract representing data returned by the create user action upon successful completion. */
+export interface CreatedUserResponse extends PlotsAssignedToUser {
+    id: number;
+    firstName: string;
+    lastName: string;
+    role: UserRole;
     login: string;
     password: string;
+    lastLogin: null;
     memberSince: Date | null;
     createdAt: Date;
-    lastLogin: null;
 }
 
-/**
- * API contract representing data returned by the update user action upon successful completion.
- */
-export interface UpdateUserData extends UserBase, PlotsAssignedToUser {
-    createdAt: Date;
+/** API contract representing data returned by the update user action upon successful completion. */
+export interface UpdatedUserResponse extends PlotsAssignedToUser {
+    id: number;
+    firstName: string;
+    lastName: string;
+    role: UserRole;
     lastLogin: Date | null;
     memberSince: Date | null;
+    createdAt: Date;
 }
 
-/**
- * API contract representing data returned by the delete user action upon successful completion.
- */
-export interface DeleteUserData {
+/** API contract representing data returned by the delete user action upon successful completion. */
+export interface DeletedUserResponse {
     id: number;
 }

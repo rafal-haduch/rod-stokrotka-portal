@@ -4,47 +4,43 @@ import { revalidateTag } from 'next/cache';
 
 import { ActionResult } from '@/contracts/action-result';
 import { requireSession } from '@/server/authorization/require-session';
+import { isAdminOrBoard } from '@/server/authorization/permissions';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { handleActionError } from '@/server/error/handle-action-error';
 
-import { UpdateUserData } from '@/features/user/contracts/user-api-contracts';
-import { parseUpdateUserInput } from '@/features/user/server/user-input-parse';
+import { UpdatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { parseUpdateUserInput } from '@/features/user/server/user-form-data-parser';
 import { userRepository } from '@/features/user/infrastructure/user-repository';
-import { mapToUpdatedUserData } from '@/features/user/server/user-mapper';
-import { isAdminOrBoard } from '@/server/authorization/permissions';
+import { mapToUpdatedUser } from '@/features/user/server/user-mapper';
 
-export async function updateUser(formData: FormData): Promise<ActionResult<UpdateUserData>> {
+/** Updates a user's details and plot assignments. */
+export async function updateUser(formData: FormData): Promise<ActionResult<UpdatedUserResponse>> {
+    const session = await requireSession();
+
     try {
-        const session = await requireSession();
-
         if (!isAdminOrBoard(session.role)) {
             throw new DomainError(ErrorCode.NO_PERMISSION);
         }
 
-        const {
-            id,
-            name,
-            role,
-            leasePlotsIdRaw: ownedPlotIds,
-            jointlyUsedPlotsIdRaw: coOwnedPlotIds,
-            usedPlotIds,
-        } = parseUpdateUserInput(formData);
+        const { id, firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds } =
+            parseUpdateUserInput(formData);
 
         const result = await userRepository.update({
             id,
-            name,
+            firstName,
+            lastName,
             role,
-            ownedPlotIds,
-            coOwnedPlotIds,
-            usedPlotIds,
+            memberSince,
+            leasePlotIds,
+            jointlyUsedPlotIds,
         });
 
         revalidateTag('users');
 
         return {
             success: true,
-            data: mapToUpdatedUserData(result),
+            data: mapToUpdatedUser(result),
         };
     } catch (e) {
         return handleActionError(e);

@@ -7,19 +7,20 @@ import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { ActionResult } from '@/contracts/action-result';
 import { requireSession } from '@/server/authorization/require-session';
+import { isAdminOrBoard } from '@/server/authorization/permissions';
 import { handleActionError } from '@/server/error/handle-action-error';
 
-import { parseCreateUserInput } from '@/features/user/server/user-input-parse';
+import { parseCreateUserInput } from '@/features/user/server/user-form-data-parser';
 import { userRepository } from '@/features/user/infrastructure/user-repository';
-import { generateLogin, generatePassword } from '@/features/user/domain/user-helpers';
-import { CreateUserData } from '@/features/user/contracts/user-api-contracts';
-import { mapToCreatedUserData } from '@/features/user/server/user-mapper';
-import { isAdminOrBoard } from '@/server/authorization/permissions';
+import { generateLogin, generateTemporaryPassword } from '@/features/user/server/user-utils';
+import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { mapToCreatedUser } from '@/features/user/server/user-mapper';
 
-export async function createUser(formData: FormData): Promise<ActionResult<CreateUserData>> {
+/** Creates a user, assigns plots, and returns the generated credentials. */
+export async function createUser(formData: FormData): Promise<ActionResult<CreatedUserResponse>> {
+    const session = await requireSession();
+
     try {
-        const session = await requireSession();
-
         if (!isAdminOrBoard(session.role)) {
             throw new DomainError(ErrorCode.NO_PERMISSION);
         }
@@ -28,7 +29,7 @@ export async function createUser(formData: FormData): Promise<ActionResult<Creat
             parseCreateUserInput(formData);
 
         const login = generateLogin(firstName, lastName);
-        const password = generatePassword();
+        const password = generateTemporaryPassword();
         const passwordHash = await bcrypt.hash(password, 10);
 
         const result = await userRepository.create({
@@ -48,7 +49,7 @@ export async function createUser(formData: FormData): Promise<ActionResult<Creat
         // NOTE: The login and password are returned because they are needed to be passed on to the user for whom the account was created.
         return {
             success: true,
-            data: mapToCreatedUserData(result, password),
+            data: mapToCreatedUser(result, password),
         };
     } catch (e) {
         return handleActionError(e);

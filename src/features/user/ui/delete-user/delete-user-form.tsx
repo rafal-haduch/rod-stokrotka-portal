@@ -2,10 +2,10 @@
 
 import { CustomButton } from '@/components/ui/custom-button';
 
-import { UserTableRow } from '@/features/user/domain/user-read-models';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 
 interface Props {
-    userData: UserTableRow;
+    userData: UserAccountDetails;
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     onCloseModal: () => void;
     loading: boolean;

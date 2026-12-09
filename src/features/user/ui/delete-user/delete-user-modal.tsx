@@ -6,22 +6,22 @@ import { X } from 'lucide-react';
 import { ActionResult } from '@/contracts/action-result';
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
 
-import { UserTableRow } from '@/features/user/domain/user-read-models';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { deleteUser } from '@/features/user/server/actions/delete-user-action';
-import { DeleteUserData } from '@/features/user/contracts/user-api-contracts';
+import { DeletedUserResponse } from '@/features/user/contracts/user-api-contracts';
 
 import { DeleteUserForm } from '@/features/user/ui/delete-user/delete-user-form';
 import { CRUDModal } from '@/components/ui/crud-modal';
 import Portal from '@/components/ui/portal';
 
 interface Props {
-    user: UserTableRow;
+    user: UserAccountDetails;
     onCloseModal: () => void;
-    onUserDeleted: (deletedUser: DeleteUserData) => void;
+    onUserDeleted: (deletedUser: DeletedUserResponse) => void;
 }
 
 export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: Props) {
-    const [result, setResult] = useState<SafeActionResult<DeleteUserData> | null>(null);
+    const [result, setResult] = useState<SafeActionResult<DeletedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

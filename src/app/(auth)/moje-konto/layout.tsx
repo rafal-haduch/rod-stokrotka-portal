@@ -1,4 +1,4 @@
-import AccountNav from './_components/account-nav';
+import AccountNav from '@/app/(auth)/moje-konto/_components/account-nav';
 
 export default async function MyAccountLayout({ children }: { children: React.ReactNode }) {
     return (

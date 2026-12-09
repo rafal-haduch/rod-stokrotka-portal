@@ -7,8 +7,8 @@ import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
 
 import { updateUser } from '@/features/user/server/actions/update-user-action';
-import { UserTableRow } from '@/features/user/domain/user-read-models';
-import { UpdateUserData } from '@/features/user/contracts/user-api-contracts';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UpdatedUserResponse } from '@/features/user/contracts/user-api-contracts';
 
 import { EditUserForm } from '@/features/user/ui/update-user/edit-user-form';
 import { CRUDModal } from '@/components/ui/crud-modal';
@@ -16,15 +16,15 @@ import Portal from '@/components/ui/portal';
 import Modal from '@/components/ui/modal';
 
 interface Props {
-    user: UserTableRow;
+    user: UserAccountDetails;
     plotOptions: PlotMinimalReference[];
     isOpen: boolean;
     onCloseModal: () => void;
-    onUpdatedUser: (updatedUserRow: UpdateUserData) => void;
+    onUpdatedUser: (updatedUserRow: UpdatedUserResponse) => void;
 }
 
 export function UpdateUserModal({ user, plotOptions, isOpen, onCloseModal, onUpdatedUser }: Props) {
-    const [result, setResult] = useState<SafeActionResult<UpdateUserData> | null>(null);
+    const [result, setResult] = useState<SafeActionResult<UpdatedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

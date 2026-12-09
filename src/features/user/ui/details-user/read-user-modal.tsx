@@ -1,10 +1,10 @@
 import { CRUDModal } from '@/components/ui/crud-modal';
 import Portal from '@/components/ui/portal';
-import { UserTableRow } from '@/features/user/domain/user-read-models';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { DetailsUser } from '@/features/user/ui/details-user/details-user';
 
 interface Props {
-    user: UserTableRow;
+    user: UserAccountDetails;
     onCloseModal: () => void;
 }
 

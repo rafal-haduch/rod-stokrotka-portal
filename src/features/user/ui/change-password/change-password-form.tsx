@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import { Save } from 'lucide-react';
 
+import { ActionResult } from '@/contracts/action-result';
+
 import { changePassword } from '@/features/user/server/actions/change-password.action';
 
-import ChangePasswordSuccess from './change-password-success';
-import { ActionResult } from '@/contracts/action-result';
+import ChangePasswordSuccess from '@/features/user/ui/change-password/change-password-success';
 
 //TODO: improve responsive styles
 export default function ChangePasswordForm() {
@@ -15,7 +16,7 @@ export default function ChangePasswordForm() {
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        console.log('handleSubmit');
+
 
         setResult(null);
         setLoading(true);

@@ -1,4 +1,6 @@
-import { UserRole } from '@prisma/client';
+import 'server-only';
+
+import type { UserRole } from '@prisma/client';
 
 import { validateId } from '@/server/helpers/validate-id';
 
@@ -6,32 +8,25 @@ import { validatePlotIds } from '@/features/plot/domain/plot-validation';
 
 import {
     validateUserName,
-    validateRole,
+    validateUserRole,
     validateUserPassword,
-    validateDate,
+    validateOptionalDate,
 } from '@/features/user/server/user-validation';
-import { PlotIdsAssignedToUser, UserBase } from '@/features/user/domain/user-types';
+import type { PlotIdsAssignedToUser } from '@/features/user/domain/user-types';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 
-// --- USE CASE: CREATE USER --
+// --- Create User ---
 
-interface CreateUserFormInput extends PlotIdsAssignedToUser {
+interface CreateUserInput extends PlotIdsAssignedToUser {
     firstName: string;
     lastName: string;
     role: UserRole;
     memberSince: Date | null;
 }
 
-/**
- * Parses and validates FormData for the create user use-case.
- *
- * Throws `DomainError` when validation fails.
- *
- * @param formData - Raw form data submitted by the client
- * @returns Validated input ready for user creation
- */
-export function parseCreateUserInput(formData: FormData): CreateUserFormInput {
+/** Parses and validates form data for user creation. */
+export function parseCreateUserInput(formData: FormData): CreateUserInput {
     const firstNameRaw = formData.get('firstName');
     const lastNameRaw = formData.get('lastName');
     const roleRaw = formData.get('role');
@@ -41,41 +36,38 @@ export function parseCreateUserInput(formData: FormData): CreateUserFormInput {
 
     const firstName = validateUserName(firstNameRaw);
     const lastName = validateUserName(lastNameRaw);
-    const role = validateRole(roleRaw);
-    const memberSince = validateDate(memberSinceRaw);
+    const role = validateUserRole(roleRaw);
+    const memberSince = validateOptionalDate(memberSinceRaw);
     const leasePlotIds = validatePlotIds(leasePlotIdsRaw);
     const jointlyUsedPlotIds = validatePlotIds(jointlyUsedPlotIdsRaw);
 
     return { firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds };
 }
 
-// === USE CASE: UPDATE USER ===
+// --- Update User ---
 
-interface UpdateUserFormInput extends UserBase, PlotIdsAssignedToUser {
+interface UpdateUserInput extends PlotIdsAssignedToUser {
+    id: number;
+    firstName: string;
+    lastName: string;
+    role: UserRole;
     memberSince: Date | null;
 }
 
-/**
- * Parses and validates FormData for the update user use-case.
- *
- * Throws `DomainError` when validation fails.
- *
- * @param formData - Raw form data submitted by the client
- * @returns Validated input ready for user update
- */
-export function parseUpdateUserInput(formData: FormData): UpdateUserFormInput {
+/** Parses and validates form data for user updates. */
+export function parseUpdateUserInput(formData: FormData): UpdateUserInput {
     const idRaw = formData.get('id');
     const nameRaw = formData.get('name');
     const roleRaw = formData.get('role');
     const memberSinceRaw = formData.get('rodMemberSince');
-    const leasePlotIdsRaw = formData.getAll('leasePlotIds');
-    const jointlyUsedPlotIdsRaw = formData.getAll('jointlyUsedPlotIds');
+    const leasePlotIdsRaw = formData.getAll('ownedPlotIds');
+    const jointlyUsedPlotIdsRaw = formData.getAll('coOwnedPlotIds');
 
     const id = validateId(idRaw);
     const firstName = validateUserName(nameRaw);
     const lastName = validateUserName(nameRaw);
-    const role = validateRole(roleRaw);
-    const memberSince = validateDate(memberSinceRaw);
+    const role = validateUserRole(roleRaw);
+    const memberSince = validateOptionalDate(memberSinceRaw);
     const leasePlotIds = validatePlotIds(leasePlotIdsRaw);
     const jointlyUsedPlotIds = validatePlotIds(jointlyUsedPlotIdsRaw);
 
@@ -90,21 +82,14 @@ export function parseUpdateUserInput(formData: FormData): UpdateUserFormInput {
     };
 }
 
-// === USE CASE: DELETE USER ===
+// --- Delete User ---
 
-interface DeleteUserFormInput {
+interface DeleteUserInput {
     id: number;
 }
 
-/**
- * Parses and validates FormData for the delete user use-case.
- *
- * Throws `DomainError` when validation fails.
- *
- * @param formData - Raw form data submitted by the client
- * @returns Validated input ready for user deletion
- */
-export function parseDeleteUserInput(formData: FormData): DeleteUserFormInput {
+/** Parses and validates form data for user deletion. */
+export function parseDeleteUserInput(formData: FormData): DeleteUserInput {
     const idRaw = formData.get('userId');
 
     const id = validateId(idRaw);
@@ -112,22 +97,20 @@ export function parseDeleteUserInput(formData: FormData): DeleteUserFormInput {
     return { id };
 }
 
+// --- Change Password ---
+
 interface ChangePasswordInput {
     currentPassword: string;
     newPassword: string;
 }
-/**
- * Parses and validates FormData for the change password use-case.
- * Performs additional password consistency checks.
- * Throws DomainError when validation fails.
- */
+
+/** Parses and validates form data for a password change. */
 export function parseChangePasswordInput(formData: FormData): ChangePasswordInput {
     const currentPasswordRaw = formData.get('currentPassword');
     const newPasswordRaw = formData.get('newPassword');
-    const newPasswordRepeatRaw = formData.get('newPasswordRepeat');
+    const passwordConfirmationRaw = formData.get('newPasswordRepeat');
 
-    // Basic validation
-    if (newPasswordRaw !== newPasswordRepeatRaw) {
+    if (newPasswordRaw !== passwordConfirmationRaw) {
         throw new DomainError(ErrorCode.NEW_PASSWORDS_MISMATCH);
     }
 

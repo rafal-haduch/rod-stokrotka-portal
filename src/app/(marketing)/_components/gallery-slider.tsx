@@ -23,7 +23,7 @@ export default function GallerySlider() {
 
     const prevSlide = () => {
         setCurrent((prev) => (prev === 0 ? mainSliderImages.length - 1 : prev - 1));
-        console.log(mainSliderImages.length);
+
     };
 
     const nextSlide = () => {

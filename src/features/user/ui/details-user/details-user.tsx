@@ -1,8 +1,8 @@
-import { getUserRoleLabel } from '@/features/user/domain/user-helpers';
-import { UserTableRow } from '@/features/user/domain/user-read-models';
+import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 
 interface Props {
-    userData: UserTableRow;
+    userData: UserAccountDetails;
 }
 
 function Field({ term, children }: { term: string; children: React.ReactNode }) {

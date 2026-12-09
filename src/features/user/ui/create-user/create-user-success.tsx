@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { Copy, TriangleAlert } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
-import { getUserRoleLabel } from '@/features/user/domain/user-helpers';
-import { CreateUserData } from '@/features/user/contracts/user-api-contracts';
+import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
+import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
 
 interface CreateUserSuccessProps {
-    result: CreateUserData;
+    result: CreatedUserResponse;
 }
 
 export function CreateUserSuccess({ result }: CreateUserSuccessProps) {

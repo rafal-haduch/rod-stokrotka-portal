@@ -2,29 +2,26 @@
 
 import bcrypt from 'bcrypt';
 
-import { ActionResult, ActionResultSuccess } from '@/contracts/action-result';
+import { ActionResult } from '@/contracts/action-result';
 import { requireSession } from '@/server/authorization/require-session';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { handleActionError } from '@/server/error/handle-action-error';
 
 import { userRepository } from '@/features/user/infrastructure/user-repository';
-import { parseChangePasswordInput } from '@/features/user/server/user-input-parse';
-import { enforcePasswordPolicy } from '@/features/user/domain/user-helpers';
+import { parseChangePasswordInput } from '@/features/user/server/user-form-data-parser';
+import { enforcePasswordPolicy } from '@/features/user/server/user-utils';
 
+/** Changes the signed-in user's password after verifying the current password. */
 export async function changePassword(formData: FormData): Promise<ActionResult<void>> {
+    const session = await requireSession();
+
     try {
-        const { id, role } = await requireSession();
-
-        if (!id || !role) {
-            throw new DomainError(ErrorCode.NO_SESSION);
-        }
-
         const { currentPassword, newPassword } = parseChangePasswordInput(formData);
 
-        enforcePasswordPolicy(newPassword, role);
+        enforcePasswordPolicy(newPassword, session.role);
 
-        const result = await userRepository.getPasswordHash(id);
+        const result = await userRepository.findPasswordHashByUserId(session.id);
         if (!result?.passwordHash) {
             throw new DomainError(ErrorCode.USER_NOT_FOUND);
         }
@@ -36,7 +33,7 @@ export async function changePassword(formData: FormData): Promise<ActionResult<v
 
         const newPasswordHash = await bcrypt.hash(newPassword, 10);
 
-        await userRepository.updatePasswordHash(id, newPasswordHash);
+        await userRepository.updatePasswordHashByUserId(session.id, newPasswordHash);
 
         return {
             success: true,

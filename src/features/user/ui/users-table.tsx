@@ -4,14 +4,14 @@ import { Pencil, Search, Trash2 } from 'lucide-react';
 
 import { CRUDModalType } from '@/types/crud-modal';
 
-import { UserTableRow } from '@/features/user/domain/user-read-models';
-import { getUserRoleLabel } from '@/features/user/domain/user-helpers';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface Props {
-    data: UserTableRow[];
-    onDetails: (type: CRUDModalType, user: UserTableRow) => void;
-    onUpdate: (type: CRUDModalType, user: UserTableRow) => void;
-    onDelete: (type: CRUDModalType, user: UserTableRow) => void;
+    data: UserAccountDetails[];
+    onDetails: (type: CRUDModalType, user: UserAccountDetails) => void;
+    onUpdate: (type: CRUDModalType, user: UserAccountDetails) => void;
+    onDelete: (type: CRUDModalType, user: UserAccountDetails) => void;
 }
 
 export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Props) {

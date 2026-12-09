@@ -3,18 +3,14 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-import { ActionResult } from '@/contracts/action-result';
-import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
-import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
-import { safeAction } from '@/lib/safe-action';
-
-import { Portal } from '@/components/ui/portal';
+import { safeAction, SafeActionResult } from '@/lib/safe-action';
 
 import { updatePlot } from '@/features/plot/domain/actions/update-plot-action';
 import { UpdatePlotData } from '@/features/plot/domain/plot-api-contracts';
 import { PlotTableRow } from '@/features/plot/domain/plot-read-models';
 
 import { EditPlotForm } from '@/features/plot/ui/crud-forms/edit-plot-form';
+import Portal from '@/components/ui/portal';
 
 interface Props {
     plot: PlotTableRow;
@@ -23,7 +19,7 @@ interface Props {
 }
 
 export function EditPlotModal({ plot, onCloseModal, onPlotUpdated }: Props) {
-    const [result, setResult] = useState<ActionResult<void> | UnexpectedError | null>(null);
+    const [result, setResult] = useState<SafeActionResult<UpdatePlotData> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,19 +34,14 @@ export function EditPlotModal({ plot, onCloseModal, onPlotUpdated }: Props) {
 
         setResult(res);
 
-        if (res !== UNEXPECTED_ERROR && res.success) {
+        if (res.success) {
             onPlotUpdated(res.data);
         }
 
         setLoading(false);
     }
 
-    const errorMsg =
-        result === UNEXPECTED_ERROR
-            ? SYSTEM_MESSAGES.TECHNICAL_ERROR
-            : result && !result.success
-              ? result.errorMsg
-              : null;
+    const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
 
     return (
         <Portal>

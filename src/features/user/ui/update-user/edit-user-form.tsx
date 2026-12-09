@@ -8,12 +8,12 @@ import { MultiSelectDropdown } from '@/components/ui/multi-select-plots-dropdown
 
 import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
 
-import { UserTableRow } from '@/features/user/domain/user-read-models';
+import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
-import { getUserRoleLabel } from '@/features/user/domain/user-helpers';
+import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface Props {
-    userData: UserTableRow;
+    userData: UserAccountDetails;
     plotsOptions: PlotMinimalReference[];
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     loading: boolean;

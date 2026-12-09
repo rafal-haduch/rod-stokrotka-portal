@@ -1,73 +1,68 @@
 import { PlotRole } from '@prisma/client';
 
-import { CreateUserData, UpdateUserData } from '@/features/user/contracts/user-api-contracts';
-import {
-    UserProfileFromDb,
-    UserTableRowsFromDb,
-} from '@/features/user/infrastructure/user-db-types';
-import { UserProfile, UserTableRow } from '@/features/user/domain/user-read-models';
-import { userRepository } from '@/features/user/infrastructure/user-repository';
-import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
-import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 import { AssignmentPlotToUser } from '@/features/plot/domain/plot-db-types';
 
-/**
- * Helper mapper maps raw plot relations from the database into a structured UserPlotAssignment.
- *
- * Combines owned plots and plot memberships, and splits them into
- * owned, co-owned, and used plot collections based on their roles.
- */
-export function mapUserPlotsAssignment(
-    plotMembershipsDb: AssignmentPlotToUser[]
-): PlotsAssignedToUser {
+import {
+    CreatedUserResponse,
+    GetUserAccountDetailsListResponse,
+    GetUserProfileResponse,
+    UpdatedUserResponse,
+} from '@/features/user/contracts/user-api-contracts';
+
+import {
+    UserProfileFromDb,
+    UserAccountDetailsListFromDb,
+} from '@/features/user/infrastructure/user-queries';
+import { userRepository } from '@/features/user/infrastructure/user-repository';
+
+import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
+
+/** Maps database plot memberships to the user's plot assignments. */
+function mapPlotAssignments(plotMembershipsFromDb: AssignmentPlotToUser[]): PlotsAssignedToUser {
     return {
-        leasePlots: plotMembershipsDb
+        leasePlots: plotMembershipsFromDb
             .filter((m) => m.role === PlotRole.LESSEE)
             .map((m) => ({ id: m.plot.id, number: m.plot.number })),
-        jointlyUsedPlots: plotMembershipsDb
+        jointlyUsedPlots: plotMembershipsFromDb
             .filter((m) => m.role === PlotRole.CO_USER)
             .map((m) => ({ id: m.plot.id, number: m.plot.number })),
     };
 }
 
-/**
- * Maps a row user entity with plots from database to a user profile read model.
- */
-export function mapToUserProfile(input: UserProfileFromDb): UserProfile {
+/** Maps the profile query result to the client response. */
+export function mapToUserProfile(input: UserProfileFromDb): GetUserProfileResponse {
     return {
-        id: input.id,
         firstName: input.firstName,
         lastName: input.lastName,
         role: input.role,
-        login: input.login,
         createdAt: input.createdAt,
+        memberSince: input.memberSince,
+        ...mapPlotAssignments(input.plotMemberships),
     };
 }
 
-/**
- * Maps a row collection of users with plots from database to CMS user table rows read model.
- */
-export function mapToUserTableRows(input: UserTableRowsFromDb): UserTableRow[] {
+/** Maps account detail query results to the client response. */
+export function mapToUserAccountDetailsList(
+    input: UserAccountDetailsListFromDb
+): GetUserAccountDetailsListResponse {
     return input.map((userRow) => ({
         id: userRow.id,
         firstName: userRow.firstName,
         lastName: userRow.lastName,
         role: userRow.role,
-        createdAt: userRow.createdAt,
         lastLogin: userRow.lastLogin,
         memberSince: userRow.memberSince,
+        createdAt: userRow.createdAt,
         plots: userRow.plotMemberships.length,
-        ...mapUserPlotsAssignment(userRow.plotMemberships),
+        ...mapPlotAssignments(userRow.plotMemberships),
     }));
 }
 
-/**
- * Maps raw user entity returned from `create` action to CreateUserData contract.
- */
-export function mapToCreatedUserData(
+/** Maps the created user record from the database  to the client response. */
+export function mapToCreatedUser(
     input: Awaited<ReturnType<typeof userRepository.create>>,
     password: string
-): CreateUserData {
+): CreatedUserResponse {
     return {
         id: input.id,
         firstName: input.firstName,
@@ -78,16 +73,14 @@ export function mapToCreatedUserData(
         password: password,
         createdAt: input.createdAt,
         lastLogin: null,
-        ...mapUserPlotsAssignment(input.plotMemberships),
+        ...mapPlotAssignments(input.plotMemberships),
     };
 }
 
-/**
- * Maps raw user entity returned from `update` action to UpdateUserData contract.
- */
-export function mapToUpdatedUserData(
+/** Maps the updated user record from the database to the client response. */
+export function mapToUpdatedUser(
     input: Awaited<ReturnType<typeof userRepository.update>>
-): UpdateUserData {
+): UpdatedUserResponse {
     return {
         id: input.id,
         firstName: input.firstName,
@@ -96,6 +89,6 @@ export function mapToUpdatedUserData(
         memberSince: input.memberSince,
         lastLogin: input.lastLogin,
         createdAt: input.createdAt,
-        ...mapUserPlotsAssignment(input.plotMemberships),
+        ...mapPlotAssignments(input.plotMemberships),
     };
 }

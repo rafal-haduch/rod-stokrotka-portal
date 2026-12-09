@@ -1,3 +1,5 @@
+import 'server-only';
+
 import { PlotRole, UserRole } from '@prisma/client';
 
 import { prisma } from '@/lib/prisma/prisma';
@@ -5,12 +7,10 @@ import { prisma } from '@/lib/prisma/prisma';
 import {
     UserProfileFromDb,
     userProfileSelect,
-    UserTableRowsFromDb,
-    userTableRowsSelect,
-    userWithPlotsInclude,
-} from '@/features/user/infrastructure/user-db-types';
-
-// === TYPES FOR DB OPERATIONS ===
+    UserAccountDetailsListFromDb,
+    userAccountDetailsSelect,
+    userWithPlotAssignmentsInclude,
+} from '@/features/user/infrastructure/user-queries';
 
 interface CreateUserDbInput {
     firstName: string;
@@ -33,17 +33,8 @@ interface UpdateUserDbInput {
     jointlyUsedPlotIds: number[];
 }
 
-// === USER REPOSITORY ===
-
 export const userRepository = {
-    // === TRANSACTIONAL OPERATIONS (CREATE, UPDATE, DELETE) ===
-
-    /**
-     * Creates a new user along with assigned plots if provided.
-     *
-     * This operation is executed inside a transaction.
-     * @returns The newly created user including assigned plots.
-     */
+    /** Creates a user and assigns plots in one transaction. */
     async create({
         firstName,
         lastName,
@@ -61,8 +52,8 @@ export const userRepository = {
                     lastName,
                     memberSince,
                     login,
-                    passwordHash: passwordHash,
-                    role: role,
+                    passwordHash,
+                    role,
                 },
             });
 
@@ -88,17 +79,12 @@ export const userRepository = {
 
             return tx.user.findUniqueOrThrow({
                 where: { id: user.id },
-                ...userWithPlotsInclude,
+                ...userWithPlotAssignmentsInclude,
             });
         });
     },
 
-    /**
-     * Updates user data and plot assignments.
-     *
-     * This operation is executed inside a transaction.
-     * @returns The updated user including assigned plots.
-     */
+    /** Replaces a user's data and plot assignments in one transaction. */
     async update({
         id,
         firstName,
@@ -140,18 +126,15 @@ export const userRepository = {
 
             return tx.user.findUniqueOrThrow({
                 where: { id },
-                ...userWithPlotsInclude,
+                ...userWithPlotAssignmentsInclude,
             });
         });
     },
 
-    /**
-     * Deletes a user by ID and all associated plot assignments.
-     *
-     * This operation is executed inside a transaction.
-     * @param id - User ID to delete.
-     */
-    async delete(id: number) {
+    //TODO: Add soft delete by set 'deleted_at'
+
+    /** Permanently deletes a user and their plot assignments in one transaction. */
+    async hardDelete(id: number): Promise<void> {
         await prisma.$transaction(async (tx) => {
             await tx.userPlot.deleteMany({
                 where: { userId: id },
@@ -163,84 +146,25 @@ export const userRepository = {
         });
     },
 
-    // === GENERAL FINDERS (INCLUDE RELATIONS) ===
-
-    /**
-     * Retrieves a user by ID.
-     * @param id - User ID.
-     */
-    async findById(id: number) {
-        return prisma.user.findUnique({
-            where: { id },
-        });
-    },
-
-    /**
-     * Retrieves a user by ID including assigned plots.
-     * @param id - User ID.
-     */
-    async findByIdWithPlots(id: number) {
-        return prisma.user.findUnique({
-            where: { id: id },
-            ...userWithPlotsInclude,
-        });
-    },
-
-    /**
-     * Retrieves all users without relations.
-     */
-    async findMany() {
-        return prisma.user.findMany();
-    },
-
-    /**
-     * Retrieves all users including assigned plots.
-     */
-    async findManyWithPlots() {
-        return prisma.user.findMany({
-            ...userWithPlotsInclude,
-        });
-    },
-
-    // === USE CASE SPECIFIC QUERIES (SELECT SUBSETS) ===
-
-    /**
-     * Retrieves a user profile by ID.
-     * @param id - User ID.
-     * @returns Selected user profile or null if not found.
-     */
-    async getUserProfile(id: number): Promise<UserProfileFromDb | null> {
+    async findUserProfileById(id: number): Promise<UserProfileFromDb | null> {
         return prisma.user.findUnique({
             where: { id },
             select: userProfileSelect.select,
         });
     },
 
-    /**
-     * Retrieves all users for table display.
-     * @returns Array of user table rows.
-     */
-    async getUserTableRows(): Promise<UserTableRowsFromDb> {
-        return await prisma.user.findMany(userTableRowsSelect);
+    async findAllUserAccountDetails(): Promise<UserAccountDetailsListFromDb> {
+        return prisma.user.findMany(userAccountDetailsSelect);
     },
 
-    /**
-     * Retrieves a user's password hash.
-     * @param id - User ID.
-     * @returns Object containing password hash or null if not found.
-     */
-    async getPasswordHash(id: number) {
-        return await prisma.user.findUnique({
+    async findPasswordHashByUserId(id: number) {
+        return prisma.user.findUnique({
             where: { id },
             select: { passwordHash: true },
         });
     },
 
-    /**
-     * Updates a user's password hash.
-     * @param id - User ID.
-     */
-    async updatePasswordHash(id: number, newPasswordHash: string) {
+    async updatePasswordHashByUserId(id: number, newPasswordHash: string): Promise<void> {
         await prisma.user.update({
             where: { id },
             data: { passwordHash: newPasswordHash },
