@@ -3,12 +3,12 @@ import { UserRole } from '@prisma/client';
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 
 import UserProfileDetails from '@/features/user/ui/user-profile/user-profile-details';
+import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 
-interface UserProfileSectionProps {
+interface UserProfileSectionProps extends PlotsAssignedToUser {
     firstName: string;
     lastName: string;
     role: UserRole;
-    plots: string[];
     createdAt: Date;
     memberSince: Date | null;
 }
@@ -17,7 +17,8 @@ export default function UserProfileSection({
     firstName,
     lastName,
     role,
-    plots,
+    leasePlots,
+    jointlyUsedPlots,
     createdAt,
     memberSince,
 }: UserProfileSectionProps) {
@@ -30,7 +31,8 @@ export default function UserProfileSection({
                 firstName={firstName}
                 lastName={lastName}
                 role={role}
-                plots={plots}
+                leasePlots={leasePlots}
+                jointlyUsedPlots={jointlyUsedPlots}
                 createdAt={createdAt}
                 memberSince={memberSince}
             />

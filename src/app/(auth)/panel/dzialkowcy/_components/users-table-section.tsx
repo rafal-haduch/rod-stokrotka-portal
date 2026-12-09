@@ -3,7 +3,7 @@ import DecorativeLine from '@/components/layout/decorative-line';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 import { UserAccountDetails } from '@/features/user/domain/user-read-models';
-import UsersPanelView from '@/features/user/ui/users-panel-view';
+import UsersPanelView from '@/features/user/ui/users-panel/users-panel-view';
 
 interface UsersTableSectionProps extends ComponentWithPlotOptionsProps {
     userTableRows: UserAccountDetails[];

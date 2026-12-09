@@ -42,7 +42,7 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                             <td>{userRow.firstName}</td>
                             <td>{userRow.lastName}</td>
                             <td>{getUserRoleLabel(userRow.role)}</td>
-                            <td>{userRow.plots}</td>
+                            <td>{userRow.leasePlots.length + userRow.jointlyUsedPlots.length}</td>
                             <td>
                                 {userRow.memberSince
                                     ? new Date(userRow.memberSince).toLocaleDateString('pl-PL')

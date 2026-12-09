@@ -15,8 +15,8 @@ import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { CreateUserModal } from '@/features/user/ui/create-user/create-user-modal';
 import { UpdateUserModal } from '@/features/user/ui/update-user/update-user-modal';
 import DeleteUserModal from '@/features/user/ui/delete-user/delete-user-modal';
-import UsersTable from '@/features/user/ui/users-table';
-import { ReadUserModal } from '@/features/user/ui/details-user/read-user-modal';
+import UsersTable from '@/features/user/ui/users-panel/users-table';
+import { ReadUserModal } from '@/features/user/ui/read-user/read-user-modal';
 
 interface UsersPanelViewProps extends ComponentWithPlotOptionsProps {
     userTableRows: UserAccountDetails[];
@@ -45,7 +45,6 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             lastName: createdUser.lastName,
             role: createdUser.role,
             memberSince: createdUser.memberSince,
-            plots: createdUser.leasePlots.length + createdUser.jointlyUsedPlots.length,
             leasePlots: createdUser.leasePlots,
             jointlyUsedPlots: createdUser.jointlyUsedPlots,
             createdAt: createdUser.createdAt,
@@ -62,7 +61,6 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             lastName: updatedUser.lastName,
             role: updatedUser.role,
             memberSince: updatedUser.memberSince,
-            plots: updatedUser.leasePlots.length + updatedUser.jointlyUsedPlots.length,
             leasePlots: updatedUser.leasePlots,
             jointlyUsedPlots: updatedUser.jointlyUsedPlots,
             createdAt: updatedUser.createdAt,
@@ -108,7 +106,11 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             )}
 
             {activeModal === 'read' && selectedUser && (
-                <ReadUserModal user={selectedUser} onCloseModal={() => closeModal()} />
+                <ReadUserModal
+                    userAccount={selectedUser}
+                    isOpen={activeModal === 'read' && !!selectedUser}
+                    onCloseModal={() => closeModal()}
+                />
             )}
 
             {activeModal === 'update' && selectedUser && (

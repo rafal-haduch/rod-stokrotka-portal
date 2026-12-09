@@ -68,7 +68,7 @@ export function validateOptionalDate(value: unknown): Date | null {
         return null;
     }
 
-    const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(trimmed);
+    const match = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(trimmed);
     if (!match) {
         throw new DomainError(ErrorCode.INVALID_INPUT);
     }
@@ -79,11 +79,7 @@ export function validateOptionalDate(value: unknown): Date | null {
     const year = Number(yearText);
     const date = new Date(year, month - 1, day);
 
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-    ) {
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
         throw new DomainError(ErrorCode.INVALID_INPUT);
     }
 

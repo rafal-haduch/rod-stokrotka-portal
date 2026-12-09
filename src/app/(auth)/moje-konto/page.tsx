@@ -18,10 +18,8 @@ export default async function MyAccountPage() {
             firstName={userProfile.firstName}
             lastName={userProfile.lastName}
             role={userProfile.role}
-            plots={[
-                ...userProfile.leasePlots.map((plot) => plot.number),
-                ...userProfile.jointlyUsedPlots.map((plot) => plot.number),
-            ]}
+            leasePlots={userProfile.leasePlots}
+            jointlyUsedPlots={userProfile.jointlyUsedPlots}
             createdAt={userProfile.createdAt}
             memberSince={userProfile.memberSince}
         />

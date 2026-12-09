@@ -56,16 +56,17 @@ interface UpdateUserInput extends PlotIdsAssignedToUser {
 
 /** Parses and validates form data for user updates. */
 export function parseUpdateUserInput(formData: FormData): UpdateUserInput {
-    const idRaw = formData.get('id');
-    const nameRaw = formData.get('name');
+    const idRaw = formData.get('userId');
+    const firstNameRaw = formData.get('firstName');
+    const lastNameRaw = formData.get('lastName');
     const roleRaw = formData.get('role');
-    const memberSinceRaw = formData.get('rodMemberSince');
-    const leasePlotIdsRaw = formData.getAll('ownedPlotIds');
-    const jointlyUsedPlotIdsRaw = formData.getAll('coOwnedPlotIds');
+    const memberSinceRaw = formData.get('memberSince');
+    const leasePlotIdsRaw = formData.getAll('leasePlotIds');
+    const jointlyUsedPlotIdsRaw = formData.getAll('jointlyUsedPlotIds');
 
     const id = validateId(idRaw);
-    const firstName = validateUserName(nameRaw);
-    const lastName = validateUserName(nameRaw);
+    const firstName = validateUserName(firstNameRaw);
+    const lastName = validateUserName(lastNameRaw);
     const role = validateUserRole(roleRaw);
     const memberSince = validateOptionalDate(memberSinceRaw);
     const leasePlotIds = validatePlotIds(leasePlotIdsRaw);

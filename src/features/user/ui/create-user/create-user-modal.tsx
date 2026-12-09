@@ -3,14 +3,14 @@
 import { useState } from 'react';
 
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
+import Modal from '@/components/ui/modal';
+
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
 
 import { createUser } from '@/features/user/server/actions/create-user-action';
 import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
-
 import { CreateUserForm } from '@/features/user/ui/create-user/create-user-form';
 import { CreateUserSuccess } from '@/features/user/ui/create-user/create-user-success';
-import Modal from '@/components/ui/modal';
 
 interface CreateUserModalProps extends ComponentWithPlotOptionsProps {
     isOpen: boolean;
@@ -34,9 +34,7 @@ export function CreateUserModal({
         setLoading(true);
 
         const formData = new FormData(e.currentTarget);
-
         const res = await safeAction(() => createUser(formData));
-
         setResult(res);
 
         if (res.success) {
@@ -51,7 +49,10 @@ export function CreateUserModal({
     return (
         <Modal
             open={isOpen}
-            onClose={onCloseModal}
+            onClose={() => {
+                setResult(null);
+                onCloseModal();
+            }}
             size="medium"
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
