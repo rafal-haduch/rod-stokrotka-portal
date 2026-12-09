@@ -11,6 +11,7 @@ import SignOutButton from '@/features/auth/ui/sign-out-button';
 
 import Drawer from '@/components/ui/drawer';
 import { isAdminOrBoard } from '@/server/authorization/permissions';
+import { cn } from '@/lib/cn';
 
 export default function AccountNav() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -42,7 +43,12 @@ export default function AccountNav() {
             className="bg-background-primary mx-auto flex min-h-18 max-w-7xl px-2 pt-4"
         >
             <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border mx-auto hidden w-fit rounded-3xl border-3 bg-linear-to-br p-4 sm:flex sm:px-8 md:px-4">
-                <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <ul
+                    className={cn(
+                        'grid grid-cols-2 gap-4',
+                        hasAccessToPanel ? 'md:grid-cols-4' : 'md:grid-cols-3'
+                    )}
+                >
                     <li>
                         <Link
                             href={ROUTES.MY_ACCOUNT.path}

@@ -2,6 +2,8 @@
 
 - review: src/features/user (should I change name create-user into create-user-account etc?)
 
+- add: admin role to user
+
 - fix: prevention against specifying the same plot as both leased and co-used within the user account creation/update form (database error: Unique constraint failed on the fields: (`user_id`,`plot_id`))
 
 - fix: panel dialog (modal etc. Props open? ,  Should its be always fix and with max-w and max-h not w-X and h-X)
