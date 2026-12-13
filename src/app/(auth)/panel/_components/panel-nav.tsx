@@ -15,7 +15,7 @@ export function PanelNav() {
 
     // Closed mobile menu at lg break point.
     useEffect(() => {
-        const mediaQuery = window.matchMedia('(min-width: 640px)');
+        const mediaQuery = window.matchMedia('(min-width: 1024px)');
 
         const handleChange = (e: MediaQueryListEvent) => {
             if (e.matches) {
@@ -33,9 +33,9 @@ export function PanelNav() {
     return (
         <header
             aria-label="Nawigacja konta działkowca"
-            className="bg-background-primary px-4 pt-4 md:h-svh md:w-fit"
+            className="bg-background-primary px-4 pt-4 lg:h-svh lg:w-fit"
         >
-            <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border hidden h-fit w-fit rounded-3xl border-3 bg-linear-to-br p-4 sm:flex-col md:flex md:px-4 lg:px-8">
+            <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border hidden h-fit w-fit rounded-3xl border-3 bg-linear-to-br p-4 sm:flex-col lg:flex lg:px-8">
                 <p className="text-surface-content mb-4 text-center font-semibold">
                     Menu panelu zarządzania
                 </p>
@@ -106,7 +106,7 @@ export function PanelNav() {
             </nav>
             <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="btn btn-primary btn-md md:hidden"
+                className="btn btn-primary btn-md lg:hidden"
             >
                 Nawigacja panelu <Menu />
             </button>

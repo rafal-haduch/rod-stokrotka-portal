@@ -48,7 +48,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             leasePlots: createdUser.leasePlots,
             jointlyUsedPlots: createdUser.jointlyUsedPlots,
             createdAt: createdUser.createdAt,
-            lastLogin: createdUser.lastLogin,
+            lastVisit: createdUser.lastVisit,
         };
 
         setUserRows((prev) => [newUser, ...prev]);
@@ -64,7 +64,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             leasePlots: updatedUser.leasePlots,
             jointlyUsedPlots: updatedUser.jointlyUsedPlots,
             createdAt: updatedUser.createdAt,
-            lastLogin: updatedUser.lastLogin,
+            lastVisit: updatedUser.lastVisit,
         };
 
         setUserRows((prev) => prev.map((u) => (u.id === editedUser.id ? editedUser : u)));
@@ -110,6 +110,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
                     userAccount={selectedUser}
                     isOpen={activeModal === 'read' && !!selectedUser}
                     onCloseModal={() => closeModal()}
+                    onUpdate={openModal}
                 />
             )}
 

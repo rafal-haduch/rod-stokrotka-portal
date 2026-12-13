@@ -2,6 +2,18 @@ import 'server-only';
 
 import { Prisma } from '@prisma/client';
 
+/** Required fields for user authentication during login. */
+export const userForAuthSelect = Prisma.validator<Prisma.UserDefaultArgs>()({
+    select: {
+        id: true,
+        role: true,
+        passwordHash: true,
+    },
+});
+
+/** Representing the result of query using `userForAuthSelect`. */
+export type UserForAuth = Prisma.UserGetPayload<typeof userForAuthSelect>;
+
 /** User and plot assignments with their membership roles. */
 export const userWithPlotAssignmentsInclude = Prisma.validator<Prisma.UserDefaultArgs>()({
     include: {
@@ -61,7 +73,7 @@ export const userAccountDetailsSelect = Prisma.validator<Prisma.UserDefaultArgs>
         role: true,
         memberSince: true,
         createdAt: true,
-        lastLogin: true,
+        lastVisit: true,
         plotMemberships: {
             select: {
                 role: true,

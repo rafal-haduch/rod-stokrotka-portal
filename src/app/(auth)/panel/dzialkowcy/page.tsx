@@ -16,7 +16,7 @@ export default async function UsersPanelPage() {
     const mappedUserTableRows = userTableRows.map((u) => ({
         ...u,
         createdAt: new Date(u.createdAt),
-        lastLogin: u.lastLogin ? new Date(u.lastLogin) : null,
+        lastLogin: u.lastVisit ? new Date(u.lastVisit) : null,
     }));
 
     return (

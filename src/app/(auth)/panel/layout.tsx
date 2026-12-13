@@ -9,7 +9,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     requireAdminOrBoardRole(session.role);
 
     return (
-        <div className="flex flex-col justify-center md:flex-row">
+        <div className="flex flex-col justify-center lg:flex-row">
             <PanelNav />
             <main className="min-h-screen w-full max-w-7xl">{children}</main>
         </div>

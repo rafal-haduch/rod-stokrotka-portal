@@ -15,59 +15,70 @@ interface Props {
 }
 
 export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Props) {
+    function handleRowClick(user: UserAccountDetails) {
+        //NOTE: Tailwind's `md:` breakpoint - because the 'details' button in the table becomes visible starting from this point.
+        if (window.matchMedia('(min-width: 48rem)').matches) return;
+
+        onDetails('read', user);
+    }
+
     return (
         <div className="overflow-x-auto">
             <table
                 atia-label="Tabela konta działkowców"
-                className="table-border table-alternating-rows table-hover-row-brand w-full text-xs md:text-sm lg:text-base"
+                className="table-border table-alternating-rows table-hover-row-brand w-full text-sm md:text-base"
             >
                 <thead className="bg-table-background-head">
                     <tr>
                         <th>lp.</th>
                         <th>Imię</th>
                         <th>Nazwisko</th>
-                        <th>Rola</th>
-                        <th>Działki</th>
-                        <th>Członek od</th>
+                        <th className="hidden lg:table-cell">Rola</th>
+                        <th className="hidden md:table-cell">Działki</th>
                         <th>Logowanie</th>
-                        <th>Szczegóły</th>
-                        <th>Edytuj</th>
+                        <th className="hidden md:table-cell">Szczegóły</th>
+                        <th className="hidden md:table-cell">Edytuj</th>
                         <th>Usuń</th>
                     </tr>
                 </thead>
                 <tbody>
                     {data.map((userRow, i) => (
-                        <tr key={userRow.id}>
+                        <tr key={userRow.id} onClick={() => handleRowClick(userRow)}>
                             <td>{i + 1}</td>
                             <td>{userRow.firstName}</td>
                             <td>{userRow.lastName}</td>
-                            <td>{getUserRoleLabel(userRow.role)}</td>
-                            <td>{userRow.leasePlots.length + userRow.jointlyUsedPlots.length}</td>
-                            <td>
-                                {userRow.memberSince
-                                    ? new Date(userRow.memberSince).toLocaleDateString('pl-PL')
-                                    : '—'}
+                            <td className="hidden lg:table-cell">
+                                {getUserRoleLabel(userRow.role)}
+                            </td>
+                            <td className="hidden md:table-cell">
+                                {userRow.leasePlots.length + userRow.jointlyUsedPlots.length}
                             </td>
                             <td>
-                                {userRow.lastLogin
-                                    ? new Date(userRow.lastLogin).toLocaleDateString('pl-PL')
+                                {userRow.lastVisit
+                                    ? new Date(userRow.lastVisit).toLocaleDateString('pl-PL')
                                     : '—'}
                             </td>
-                            <td>
+                            <td className="hidden md:table-cell">
                                 <button
                                     type="button"
                                     title="Zobacz szczegóły konta"
-                                    onClick={() => onDetails('read', userRow)}
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        onDetails('read', userRow);
+                                    }}
                                     className="btn btn-in-table btn-md btn-action-primary"
                                 >
                                     <Search aria-hidden="true" />
                                 </button>
                             </td>
-                            <td>
+                            <td className="hidden md:table-cell">
                                 <button
                                     type="button"
                                     title="Edytuj dane konta"
-                                    onClick={() => onUpdate('update', userRow)}
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        onUpdate('update', userRow);
+                                    }}
                                     className="btn btn-in-table btn-md btn-action-primary"
                                 >
                                     <Pencil aria-hidden="true" />
@@ -77,7 +88,10 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                                 <button
                                     type="button"
                                     title="Usuń konto"
-                                    onClick={() => onDelete('delete', userRow)}
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        onDelete('delete', userRow);
+                                    }}
                                     className="btn btn-in-table btn-md btn-danger-action"
                                 >
                                     <Trash2 aria-hidden="true" />

@@ -133,7 +133,7 @@ export const ROUTES = {
     // --- Panel ---
     PANEL: {
         path: '/panel',
-        label: 'Panel zarzadzania',
+        label: 'Panel zarządzania',
     },
     PANEL_DASHBOARD: {
         path: '/panel/dashboard',

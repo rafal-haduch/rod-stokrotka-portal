@@ -2,7 +2,8 @@ import { AuthOptions, SessionStrategy } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcrypt';
 
-import { prisma } from '@/lib/prisma/prisma';
+import { userRepository } from '@/features/user/infrastructure/user-repository';
+import { revalidateTag } from 'next/cache';
 
 export const authOptions: AuthOptions = {
     session: {
@@ -14,9 +15,7 @@ export const authOptions: AuthOptions = {
             authorize: async (credentials) => {
                 if (!credentials?.login || !credentials.password) return null;
 
-                const user = await prisma.user.findUnique({
-                    where: { login: credentials.login },
-                });
+                const user = await userRepository.findUserForAuthByLogin(credentials.login);
                 if (!user) return null;
 
                 const correctPassword = await bcrypt.compare(
@@ -25,9 +24,11 @@ export const authOptions: AuthOptions = {
                 );
                 if (!correctPassword) return null;
 
+                await userRepository.updateLastLogin(user.id);
+                revalidateTag('user');
+
                 return {
                     id: user.id.toString(),
-                    name: user.name,
                     role: user.role,
                 };
             },

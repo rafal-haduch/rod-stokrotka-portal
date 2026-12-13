@@ -50,7 +50,7 @@ export function mapToUserAccountDetailsList(
         firstName: userRow.firstName,
         lastName: userRow.lastName,
         role: userRow.role,
-        lastLogin: userRow.lastLogin,
+        lastVisit: userRow.lastVisit,
         memberSince: userRow.memberSince,
         createdAt: userRow.createdAt,
         plots: userRow.plotMemberships.length,
@@ -72,7 +72,7 @@ export function mapToCreatedUser(
         login: input.login,
         password: password,
         createdAt: input.createdAt,
-        lastLogin: null,
+        lastVisit: null,
         ...mapPlotAssignments(input.plotMemberships),
     };
 }
@@ -87,7 +87,7 @@ export function mapToUpdatedUser(
         lastName: input.lastName,
         role: input.role,
         memberSince: input.memberSince,
-        lastLogin: input.lastLogin,
+        lastVisit: input.lastLogin,
         createdAt: input.createdAt,
         ...mapPlotAssignments(input.plotMemberships),
     };

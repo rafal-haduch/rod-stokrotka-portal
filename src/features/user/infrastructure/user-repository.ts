@@ -10,6 +10,8 @@ import {
     UserAccountDetailsListFromDb,
     userAccountDetailsSelect,
     userWithPlotAssignmentsInclude,
+    userForAuthSelect,
+    UserForAuth,
 } from '@/features/user/infrastructure/user-queries';
 
 interface CreateUserDbInput {
@@ -153,6 +155,13 @@ export const userRepository = {
         });
     },
 
+    async findUserForAuthByLogin(login: string): Promise<UserForAuth | null> {
+        return prisma.user.findUnique({
+            where: { login },
+            select: userForAuthSelect.select,
+        });
+    },
+
     async findAllUserAccountDetails(): Promise<UserAccountDetailsListFromDb> {
         return prisma.user.findMany(userAccountDetailsSelect);
     },
@@ -168,6 +177,20 @@ export const userRepository = {
         await prisma.user.update({
             where: { id },
             data: { passwordHash: newPasswordHash },
+        });
+    },
+
+    async updateLastLogin(id: number): Promise<void> {
+        await prisma.user.update({
+            where: { id },
+            data: { lastLogin: new Date() },
+        });
+    },
+
+    async markVisitOnDate(id: number, date: Date) {
+        return prisma.user.update({
+            where: { id },
+            data: { lastVisit: date },
         });
     },
 };

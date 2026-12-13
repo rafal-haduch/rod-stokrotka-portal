@@ -8,7 +8,7 @@ import { ROUTES } from '@/config/routes';
 
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
-import AssignedPlotsListToUser from '@/features/user/ui/display-plot-list-assigned-to-user-in-ui';
+import AssignedPlotsListToUser from '@/features/user/ui/assigned-plots-list-to-user';
 
 interface UserProfileDetailsProps extends PlotsAssignedToUser {
     firstName: string;

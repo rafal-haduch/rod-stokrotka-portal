@@ -12,6 +12,7 @@ import AppProvider from '@/app/app-provider';
 import AppShell from '@/components/layout/app-shell';
 
 import './globals.css';
+import UserVisitTracker from '@/features/user/ui/user-visit-tracker';
 
 const nunito = Nunito({
     weight: ['400', '600', '700'],
@@ -122,6 +123,7 @@ export default function RootLayout({
             </head>
             <body>
                 <AppProvider>
+                      <UserVisitTracker />
                     <AppShell>{children}</AppShell>
                 </AppProvider>
                 <Analytics />

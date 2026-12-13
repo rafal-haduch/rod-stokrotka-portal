@@ -21,7 +21,7 @@ export interface CreatedUserResponse extends PlotsAssignedToUser {
     role: UserRole;
     login: string;
     password: string;
-    lastLogin: null;
+    lastVisit: null;
     memberSince: Date | null;
     createdAt: Date;
 }
@@ -32,7 +32,7 @@ export interface UpdatedUserResponse extends PlotsAssignedToUser {
     firstName: string;
     lastName: string;
     role: UserRole;
-    lastLogin: Date | null;
+    lastVisit: Date | null;
     memberSince: Date | null;
     createdAt: Date;
 }

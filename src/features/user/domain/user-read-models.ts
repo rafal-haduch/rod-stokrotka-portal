@@ -17,7 +17,7 @@ export interface UserAccountDetails extends PlotsAssignedToUser {
     firstName: string;
     lastName: string;
     role: UserRole;
-    lastLogin: Date | null;
+    lastVisit: Date | null;
     memberSince: Date | null;
     createdAt: Date;
 }

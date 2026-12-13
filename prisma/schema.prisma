@@ -51,6 +51,7 @@ model User {
     login        String    @unique
     passwordHash String    @map("password_hash")
     lastLogin    DateTime? @map("last_login")
+    lastVisit    DateTime? @map("last_visit")
 
     createdAt DateTime  @default(now()) @map("created_at")
     updatedAt DateTime? @map("updated_at")
