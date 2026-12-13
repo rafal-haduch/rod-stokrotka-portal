@@ -6,6 +6,7 @@ import { CRUDModalType } from '@/types/crud-modal';
 
 import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
+import AssignedPlotsListToUser from '@/features/user/ui/assigned-plots-list-to-user';
 
 interface Props {
     data: UserAccountDetails[];
@@ -31,9 +32,10 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                 <thead className="bg-table-background-head">
                     <tr>
                         <th>lp.</th>
-                        <th>Imię</th>
-                        <th>Nazwisko</th>
-                        <th className="hidden lg:table-cell">Rola</th>
+                        <th className="sm:hidden">Działkowiec</th>
+                        <th className="hidden sm:table-cell">Imię</th>
+                        <th className="hidden sm:table-cell">Nazwisko</th>
+                        <th className="hidden xl:table-cell">Rola</th>
                         <th className="hidden md:table-cell">Działki</th>
                         <th>Logowanie</th>
                         <th className="hidden md:table-cell">Szczegóły</th>
@@ -45,13 +47,17 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                     {data.map((userRow, i) => (
                         <tr key={userRow.id} onClick={() => handleRowClick(userRow)}>
                             <td>{i + 1}</td>
-                            <td>{userRow.firstName}</td>
-                            <td>{userRow.lastName}</td>
-                            <td className="hidden lg:table-cell">
+                            <td className="sm:hidden">{`${userRow.firstName}  ${userRow.lastName[0]}.`}</td>
+                            <td className="hidden sm:table-cell">{userRow.firstName}</td>
+                            <td className="hidden sm:table-cell">{userRow.lastName}</td>
+                            <td className="hidden xl:table-cell">
                                 {getUserRoleLabel(userRow.role)}
                             </td>
                             <td className="hidden md:table-cell">
-                                {userRow.leasePlots.length + userRow.jointlyUsedPlots.length}
+                                <AssignedPlotsListToUser
+                                    plots={[...userRow.leasePlots, ...userRow.jointlyUsedPlots]}
+                                    centerItems={true}
+                                />
                             </td>
                             <td>
                                 {userRow.lastVisit

@@ -54,6 +54,7 @@ export function CreateUserModal({
                 onCloseModal();
             }}
             size="medium"
+            lockScroll
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
             {result?.success && result.data ? (

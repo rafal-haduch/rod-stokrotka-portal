@@ -1,6 +1,8 @@
 # TODOS:
 
-- review: src/features/user (should I change name create-user into create-user-account etc?)
+- refactor delete user modal
+
+- review: src/features/user (should I change name create-user into create-user-account?)
 
 - add: admin role to user
 

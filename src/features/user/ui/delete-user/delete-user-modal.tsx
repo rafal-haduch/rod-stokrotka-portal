@@ -65,7 +65,7 @@ export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: P
                         </p>
                         <p className="text-theme-foreground-content mb-4 text-center">
                             Czy na pewno chcesz usunąć konto działkowca{' '}
-                            <strong className="whitespace-nowrap">{user.name}</strong>
+                            <strong className="whitespace-nowrap">{user.firstName}</strong>
                             ? <br /> Tę operację może cofnąć jedynie administrator strony!
                         </p>
                         <DeleteUserForm

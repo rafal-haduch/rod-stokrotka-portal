@@ -17,6 +17,7 @@ export function ReadUserModal({ userAccount, isOpen, onCloseModal, onUpdate }: R
             open={isOpen}
             onClose={onCloseModal}
             size="medium"
+            lockScroll
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
             <AccountDetails

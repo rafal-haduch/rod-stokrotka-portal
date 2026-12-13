@@ -87,7 +87,7 @@ export function mapToUpdatedUser(
         lastName: input.lastName,
         role: input.role,
         memberSince: input.memberSince,
-        lastVisit: input.lastLogin,
+        lastVisit: input.lastVisit,
         createdAt: input.createdAt,
         ...mapPlotAssignments(input.plotMemberships),
     };

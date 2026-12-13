@@ -1,10 +1,12 @@
+import { Pencil } from 'lucide-react';
+
 import { formatDate } from '@/utils/format-date';
+
+import { CRUDModalType } from '@/types/crud-modal';
 
 import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import AssignedPlotsListToUser from '@/features/user/ui/assigned-plots-list-to-user';
-import { Pencil } from 'lucide-react';
-import { CRUDModalType } from '@/types/crud-modal';
 
 interface AccountDetailsProps {
     accountData: UserAccountDetails;

@@ -3,7 +3,6 @@ import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcrypt';
 
 import { userRepository } from '@/features/user/infrastructure/user-repository';
-import { revalidateTag } from 'next/cache';
 
 export const authOptions: AuthOptions = {
     session: {
@@ -25,7 +24,6 @@ export const authOptions: AuthOptions = {
                 if (!correctPassword) return null;
 
                 await userRepository.updateLastLogin(user.id);
-                revalidateTag('user');
 
                 return {
                     id: user.id.toString(),
