@@ -3,12 +3,8 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
 
-import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
 import { ActionResult } from '@/contracts/action-result';
-import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
-import { safeAction } from '@/lib/safe-action';
-
-import { Portal } from '@/components/ui/portal';
+import { safeAction, SafeActionResult } from '@/lib/safe-action';
 
 import { deletePlot } from '@/features/plot/domain/actions/delete-plot-action';
 import { DeletePlotData } from '@/features/plot/domain/plot-api-contracts';
@@ -23,9 +19,7 @@ interface Props {
 }
 
 export function DeletePlotModal({ plot, onCloseModal, onPlotDeleted }: Props) {
-    const [result, setResult] = useState<ActionResult<DeletePlotData> | UnexpectedError | null>(
-        null
-    );
+    const [result, setResult] = useState<SafeActionResult<DeletePlotData> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

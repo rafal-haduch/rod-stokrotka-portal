@@ -5,213 +5,136 @@ import { X } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
 import { useEscapeKey } from '@/hooks/use-escape-key';
-
 import { useScrollLock } from '@/hooks/use-scroll-lock';
 import Portal from '@/components/ui/portal';
 
-/**
- * HTML and ARIA attributes forwarded to the dialog panel.
- * Use `panelClassName` for styling and `children` for panel content.
- */
-type DialogPanelHTMLAttributes = Omit<
-    React.HTMLAttributes<HTMLDivElement>,
-    'className' | 'children'
->;
+type PanelAttributes = Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'children'>;
 
-interface DialogCoreProps {
-    /** Controls whether the dialog is open. */
-    open: boolean;
-
-    /** Called when a configured dismissal action requests closing the dialog. */
+export interface DialogSharedProps {
+    isOpen: boolean;
     onClose: () => void;
-
-    /**
-     * HTML and ARIA attributes forwarded to the dialog panel.
-     */
-    panelHTMLAttributes?: DialogPanelHTMLAttributes;
-
-    /** Content rendered inside the dialog panel. */
     children: React.ReactNode;
-}
-
-interface DialogBehaviorProps {
-    /**
-     * Unmounts immediately when closed. When `false`, waits for the panel's
-     * transition to finish before unmounting.
-     *
-     * Use `false` when the panel has a closing transition.
-     */
-    unmountOnExit: boolean;
-
-    /** Locks document body scrolling while the dialog is open. */
-    lockScroll: boolean;
-
-    /** Renders a dimmed backdrop behind the panel. */
-    showOverlay: boolean;
-
-    /** Calls `onClose` when the backdrop is clicked. */
-    closeOnOverlayClick: boolean;
-
-    /** Calls `onClose` when the Escape key is pressed. */
-    closeOnEscape: boolean;
-
-    /** Renders a close button inside the panel. */
-    showCloseButton: boolean;
-}
-
-interface DialogLayoutProps {
-    /** Additional classes applied to the backdrop. */
+    panelHTMLAttributes?: PanelAttributes;
+    lockScroll?: boolean;
+    showOverlay?: boolean;
+    showCloseButton?: boolean;
+    closeOnOverlayClick?: boolean;
+    closeOnEscape?: boolean;
     overlayClassName?: string;
-
-    /**
-     * Additional classes applied to the root positioning container.
-     *
-     * Useful for overriding properties such as `top`, `bottom`
-     * or `inset` when the dialog should not cover the entire screen.
-     */
     rootPositionClassName?: string;
-
-    /**
-     * Additional classes applied to the wrapper responsible for positioning
-     * the dialog panel inside the viewport.
-     */
     wrapperClassName?: string;
-
-    /**
-     * Additional classes applied directly to the dialog panel.
-     *
-     * Useful for overriding appearance such as padding, background,
-     * border radius or shadow.
-     */
     panelClassName?: string;
 }
 
-/**
- * Props for higher-level components that reuse the dialog primitive.
- *
- * Core props (`open`, `onClose`, and `children`) are required.
- * Behavior and layout options are optional so each component can expose
- * only the settings it supports.
- */
-export interface DialogSharedProps
-    extends DialogCoreProps, Partial<DialogBehaviorProps>, Partial<DialogLayoutProps> {}
+interface DialogProps {
+    isOpen: boolean;
+    onClose: () => void;
+    children: React.ReactNode;
+    panelHTMLAttributes?: PanelAttributes;
+    lockScroll: boolean;
+    showOverlay: boolean;
+    showCloseButton: boolean;
+    closeOnOverlayClick: boolean;
+    closeOnEscape: boolean;
+    overlayClassName?: string;
+    rootPositionClassName?: string;
+    wrapperClassName?: string;
+    panelClassName?: string;
+    /** Keeps the panel mounted until its CSS transition finishes. */
+    preserveOnClose: boolean;
+    /** Starting style used for the opening transition. */
+    enterFromClassName: string;
+    /** Fallback exit duration in case the browser emits no transitionend event. */
+    exitDurationMs: number;
+}
 
-/**
- * Complete props required internally by the Dialog primitive.
- *
- * Unlike `DialogSharedProps`, all behavior and layout options are required.
- */
-interface DialogProps extends DialogCoreProps, DialogBehaviorProps, DialogLayoutProps {}
-
-/**
- * Low-level dialog primitive for modal, drawer, and banner components.
- *
- * Renders its panel through a portal and provides optional backdrop,
- * dismissal, body scroll locking, and delayed unmount after the panel's
- * closing transition. Set `unmountOnExit` to `false` only when the panel
- * emits a transition end event while closing.
- */
+/** Shared portal, overlay and panel mechanics. Semantic role belongs to each pattern. */
 export default function Dialog({
-    open,
+    isOpen,
     onClose,
+    children,
+    panelHTMLAttributes,
+    lockScroll,
+    showOverlay,
+    showCloseButton,
+    closeOnOverlayClick,
+    closeOnEscape,
+    overlayClassName,
     rootPositionClassName,
     wrapperClassName,
     panelClassName,
-    panelHTMLAttributes,
-    children,
-    unmountOnExit,
-    lockScroll,
-    showOverlay,
-    closeOnOverlayClick,
-    closeOnEscape,
-    showCloseButton,
-    overlayClassName,
+    preserveOnClose,
+    enterFromClassName,
+    exitDurationMs,
 }: DialogProps) {
-    // Separate mount state lets animated panels remain in the DOM during exit.
-    const [mounted, setMounted] = useState(false);
+    const [present, setPresent] = useState(isOpen);
+    const [entered, setEntered] = useState(false);
 
     useEffect(() => {
-        if (open) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setMounted(true);
+        let frame = 0;
+        let timeout: ReturnType<typeof setTimeout> | undefined;
+        if (isOpen) {
+            setPresent(true);
+            frame = requestAnimationFrame(() => setEntered(true));
+        } else {
+            setEntered(false);
+            if (preserveOnClose) timeout = setTimeout(() => setPresent(false), exitDurationMs + 50);
+            else setPresent(false);
         }
+        return () => {
+            cancelAnimationFrame(frame);
+            if (timeout) clearTimeout(timeout);
+        };
+    }, [isOpen, preserveOnClose, exitDurationMs]);
 
-        if (!open && unmountOnExit) {
-            setMounted(false);
-        }
-    }, [open, unmountOnExit]);
+    useEscapeKey({ onEscape: onClose, enabled: isOpen && closeOnEscape });
+    useScrollLock(lockScroll && isOpen);
 
-    useEscapeKey({
-        enabled: open && closeOnEscape,
-        onEscape: onClose,
-    });
+    if (!present) return null;
 
-    useScrollLock(open && lockScroll);
-
+    const { onTransitionEnd, ...attrs } = panelHTMLAttributes ?? {};
     const handleTransitionEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
-        // Ignore transition events bubbling up from content inside the panel.
-        if (event.target !== event.currentTarget) return;
-
-        if (!open && !unmountOnExit) {
-            setMounted(false);
-        }
+        onTransitionEnd?.(event);
+        if (event.target === event.currentTarget && !isOpen && preserveOnClose) setPresent(false);
     };
-
-    if (!mounted) {
-        return null;
-    }
-
-    // Handle role and aria-modal here; forward the remaining panel attributes.
-    const {
-        role = 'dialog',
-        'aria-modal': ariaModal = true,
-        onTransitionEnd,
-        ...restPanelProps
-    } = panelHTMLAttributes ?? {};
 
     return (
         <Portal>
-            {/* Fixed viewport layer that positions the backdrop and panel. */}
+            {/* --- Root --- */}
             <div className={cn('pointer-events-none fixed inset-0 z-100', rootPositionClassName)}>
-                {/* Backdrop sits behind the panel and optionally dismisses it. */}
+                {/* --- Overlay --- */}
                 {showOverlay && (
                     <div
                         aria-hidden="true"
-                        onClick={closeOnOverlayClick ? onClose : undefined}
+                        onClick={closeOnOverlayClick && isOpen ? onClose : undefined}
                         className={cn(
                             'pointer-events-auto absolute inset-0 bg-black/50',
                             overlayClassName
                         )}
                     />
                 )}
-                {/* Wrapper controls the panel's placement within the viewport. */}
+                {/* --- Wrapper --- */}
                 <div className={cn('relative flex min-h-full overflow-x-hidden', wrapperClassName)}>
-                    {/* Main dialog surface. */}
+                    {/* --- Panel --- */}
                     <div
-                        role={role}
-                        aria-modal={ariaModal}
+                        {...attrs}
+                        onTransitionEnd={handleTransitionEnd}
                         className={cn(
-                            'pointer-events-auto relative w-full min-w-64 bg-white p-2 md:p-4 lg:p-6',
+                            'pointer-events-auto relative min-w-64 bg-white p-2 md:p-4 lg:p-6',
+                            isOpen && !entered && enterFromClassName,
                             panelClassName
                         )}
-                        {...restPanelProps}
-                        onTransitionEnd={(e) => {
-                            onTransitionEnd?.(e);
-                            handleTransitionEnd(e);
-                        }}
                     >
-                        {/* Optional built-in dismissal control. */}
                         {showCloseButton && (
                             <button
                                 type="button"
                                 onClick={onClose}
-                                aria-label="Close dialog"
+                                aria-label="Zamknij panel"
                                 className="absolute top-4 right-4 z-10 cursor-pointer p-1"
                             >
                                 <X size={24} />
                             </button>
                         )}
-                        {/* Content supplied by the component using this primitive. */}
                         {children}
                     </div>
                 </div>

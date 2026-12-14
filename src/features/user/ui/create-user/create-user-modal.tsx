@@ -48,7 +48,7 @@ export function CreateUserModal({
 
     return (
         <Modal
-            open={isOpen}
+            isOpen={isOpen}
             onClose={() => {
                 setResult(null);
                 onCloseModal();

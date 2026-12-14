@@ -1,36 +1,27 @@
 'use client';
 
-import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
 import { cn } from '@/lib/cn';
+import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
 
 type BannerPlacement = 'top' | 'bottom';
-
-const bannerPlacementStyles: Record<BannerPlacement, string> = {
-    top: 'items-start justify-center ',
+const placements: Record<BannerPlacement, string> = {
+    top: 'items-start justify-center',
     bottom: 'items-end justify-center',
 };
-
-const shadowStyles: Record<BannerPlacement, string> = {
+const shadows: Record<BannerPlacement, string> = {
     top: 'shadow-[0_10px_30px_rgba(0,0,0,0.05)]',
     bottom: 'shadow-[0_-10px_30px_rgba(0,0,0,0.05)]',
 };
 
 interface BannerProps extends DialogSharedProps {
-    /** Positions the banner at the top or bottom edge of the viewport. */
     placement?: BannerPlacement;
 }
 
-/**
- * Edge-aligned banner displayed at the top or bottom of the viewport built on top of {@link Dialog}.
- *
- * It appears at the bottom by default, without a backdrop, scroll lock,
- * Escape handling, or a built-in close button. Use the shared dialog props
- * to enable those behaviors. The panel is exposed as a non-modal region;
- * provide an accessible label in `panelHTMLAttributes` when appropriate.
- */
+/** Fixed edge banner. Use Toast for brief status messages and live announcements. */
 export default function Banner({
+    placement = 'bottom',
     // --- DialogSharedProps ---
-    open,
+    isOpen,
     onClose,
     rootPositionClassName,
     wrapperClassName,
@@ -38,34 +29,29 @@ export default function Banner({
     overlayClassName,
     panelHTMLAttributes,
     children,
-    unmountOnExit = true,
     lockScroll = false,
     showOverlay = false,
     closeOnOverlayClick = false,
     closeOnEscape = false,
-    showCloseButton = false,
-    // --- BannerProps ---
-    placement = 'bottom',
+    showCloseButton = true,
 }: BannerProps) {
     return (
         <Dialog
-            open={open}
+            isOpen={isOpen}
             onClose={onClose}
             rootPositionClassName={rootPositionClassName}
             overlayClassName={overlayClassName}
-            panelHTMLAttributes={{
-                role: 'region',
-                'aria-modal': false,
-                ...panelHTMLAttributes,
-            }}
-            unmountOnExit={unmountOnExit}
+            panelHTMLAttributes={{ role: 'region', 'aria-modal': false, ...panelHTMLAttributes }}
             lockScroll={lockScroll}
             showOverlay={showOverlay}
             closeOnOverlayClick={closeOnOverlayClick}
             closeOnEscape={closeOnEscape}
             showCloseButton={showCloseButton}
-            wrapperClassName={cn(bannerPlacementStyles[placement], wrapperClassName)}
-            panelClassName={cn(shadowStyles[placement], panelClassName)}
+            wrapperClassName={cn(placements[placement], wrapperClassName)}
+            panelClassName={cn(shadows[placement], panelClassName)}
+            preserveOnClose={false}
+            enterFromClassName={''}
+            exitDurationMs={0}
         >
             {children}
         </Dialog>

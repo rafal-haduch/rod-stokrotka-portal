@@ -11,7 +11,7 @@ import Drawer from '@/components/ui/drawer';
 export function PanelNav() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-    const { data } = useSession();
+    const { data: session } = useSession();
 
     // Closed mobile menu at lg break point.
     useEffect(() => {
@@ -28,7 +28,7 @@ export function PanelNav() {
         return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
 
-    if (!data?.user) return null;
+    if (!session?.user) return null;
 
     return (
         <header
@@ -111,10 +111,9 @@ export function PanelNav() {
                 Nawigacja panelu <Menu />
             </button>
             <Drawer
-                open={isMobileMenuOpen}
+                isOpen={isMobileMenuOpen}
                 onClose={() => setIsMobileMenuOpen(false)}
                 side="left"
-                size="small"
                 panelClassName="h-fit my-auto w-fit bg-transition min-w-0"
             >
                 <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border ml-2 flex h-fit w-fit flex-col gap-4 rounded-lg border-3 bg-linear-to-br p-4">
@@ -132,6 +131,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 Info
@@ -140,6 +140,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_DASHBOARD.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_DASHBOARD.label}
@@ -148,6 +149,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_USERS.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_USERS.label}
@@ -156,6 +158,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_PLOTS.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_PLOTS.label}
@@ -164,6 +167,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_FEES.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_FEES.label}
@@ -172,6 +176,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_PAYMENTS.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_PAYMENTS.label}
@@ -180,6 +185,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.PANEL_DOCUMENTS.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 {ROUTES.PANEL_DOCUMENTS.label}
@@ -188,6 +194,7 @@ export function PanelNav() {
                         <li>
                             <Link
                                 href={ROUTES.MY_ACCOUNT.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
                                 className="btn btn-outline btn-md w-full"
                             >
                                 Wyjdź z panelu

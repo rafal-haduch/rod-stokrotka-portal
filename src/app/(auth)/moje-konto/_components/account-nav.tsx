@@ -83,11 +83,15 @@ export default function AccountNav() {
                 Nawigacja konta <Menu />
             </button>
             <Drawer
-                open={isMobileMenuOpen}
+                isOpen={isMobileMenuOpen}
                 onClose={() => setIsMobileMenuOpen(false)}
                 side="left"
-                size="small"
                 panelClassName="max-h-1/2 my-auto bg-transition"
+                lockScroll={false}
+                showOverlay={false}
+                showCloseButton={false}
+                closeOnOverlayClick={false}
+                closeOnEscape={false}
             >
                 <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border ml-2 flex h-100 w-fit flex-col gap-4 rounded-lg border-3 bg-linear-to-br p-4 sm:px-8 md:px-4">
                     <button

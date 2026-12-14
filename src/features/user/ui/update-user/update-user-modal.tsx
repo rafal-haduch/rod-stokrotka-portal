@@ -51,7 +51,7 @@ export function UpdateUserModal({
 
     return (
         <Modal
-            open={isOpen}
+            isOpen={isOpen}
             onClose={() => {
                 setResult(null);
                 onCloseModal();
@@ -59,6 +59,13 @@ export function UpdateUserModal({
             size="medium"
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
+            <UpdateUserForm
+                userData={user}
+                plotOptions={plotOptions}
+                onSubmit={handleSubmit}
+                loading={loading}
+                errorMsg={errorMsg}
+            />
             <UpdateUserForm
                 userData={user}
                 plotOptions={plotOptions}

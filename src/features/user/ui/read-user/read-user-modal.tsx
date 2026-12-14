@@ -1,8 +1,9 @@
+import { CRUDModalType } from '@/types/crud-modal';
+
 import Modal from '@/components/ui/modal';
 
 import { UserAccountDetails } from '@/features/user/domain/user-read-models';
 import { AccountDetails } from '@/features/user/ui/read-user/account-details';
-import { CRUDModalType } from '@/types/crud-modal';
 
 interface ReadUserModalProps {
     userAccount: UserAccountDetails;
@@ -14,11 +15,10 @@ interface ReadUserModalProps {
 export function ReadUserModal({ userAccount, isOpen, onCloseModal, onUpdate }: ReadUserModalProps) {
     return (
         <Modal
-            open={isOpen}
+            isOpen={isOpen}
             onClose={onCloseModal}
             size="medium"
-            lockScroll
-            wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
+            wrapperClassName="h-dvh items-center overflow-y-auto"
         >
             <AccountDetails
                 accountData={userAccount}

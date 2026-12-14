@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 interface UseEscapeKeyProps {
-    enabled: boolean;
+    enabled?: boolean;
     onEscape: () => void;
 }
 
@@ -15,10 +15,9 @@ interface UseEscapeKeyProps {
  *
  * Commonly used for closing dialogs, drawers and other overlay components.
  *
- * @param enabled Controls whether the Escape key listener is active.
  * @param onEscape Callback executed when Escape is pressed.
  */
-export function useEscapeKey({ enabled, onEscape }: UseEscapeKeyProps) {
+export function useEscapeKey({ onEscape, enabled = true }: UseEscapeKeyProps) {
     useEffect(() => {
         if (!enabled) return;
 
@@ -33,5 +32,5 @@ export function useEscapeKey({ enabled, onEscape }: UseEscapeKeyProps) {
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [enabled, onEscape]);
+    }, [onEscape, enabled]);
 }

@@ -16,12 +16,16 @@ export function DeleteUserForm({ userData, onSubmit, onCloseModal, loading }: Pr
         <form onSubmit={onSubmit} aria-labelledby="delete-user-form-heading">
             <input type="hidden" name="userId" value={userData.id}></input>
             <div className="flex flex-row items-center justify-evenly gap-4 sm:gap-0">
-                <CustomButton type="submit" disabled={loading} size="md" variant="danger">
+                <button type="submit" disabled={loading} className="btn btn-md btn-danger-action">
                     Usuń konto
-                </CustomButton>
-                <CustomButton type="button" onClick={onCloseModal} size="md" variant="outline">
+                </button>
+                <button
+                    type="button"
+                    onClick={onCloseModal}
+                    className="btn btn-md btn-action-secondary"
+                >
                     Anuluj
-                </CustomButton>
+                </button>
             </div>
         </form>
     );

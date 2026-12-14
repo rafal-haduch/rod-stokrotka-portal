@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 
 import { cn } from '@/lib/cn';
 import { PUBLIC_NAV_ITEMS, ROUTES } from '@/config/routes';
+import Drawer from '@/components/ui/drawer';
 
 import ThemeModeToggle from '@/features/theme/ui/theme-mode-toggle';
 import SignInOrMyAccountLink from '@/features/auth/ui/sign-in-or-my-account-link';
@@ -15,7 +16,7 @@ export default function Navbar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
 
-    // Closed mobile menu at lg break point.
+    // Closes the mobile menu at the `lg` breakpoint in Tailwind.
     useEffect(() => {
         const mediaQuery = window.matchMedia('(min-width: 1024px)');
 
@@ -29,20 +30,6 @@ export default function Navbar() {
 
         return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
-
-    // Block scroll when mobile menu is open.
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-
-        // Cleanup in case of component unmounting
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [isOpen]);
 
     return (
         <header aria-label="Główny baner strony" className="sticky top-0 z-50">
@@ -111,10 +98,17 @@ export default function Navbar() {
                 </button>
             </div>
             {/* --- Mobile Menu --- */}
-            {isOpen && (
+            <Drawer
+                side="top"
+                isOpen={isOpen}
+                onClose={() => setIsOpen(false)}
+                lockScroll
+                rootPositionClassName="top-22"
+                panelClassName="h-full w-full"
+            >
                 <nav
                     aria-label="Główna nawigacja strony"
-                    className="from-navbar-gradient-from to-navbar-gradient-to fixed inset-0 top-22 z-40 flex flex-col justify-evenly overflow-x-auto overflow-y-auto border-b-4 bg-linear-to-br pt-8 pb-10 text-center font-serif text-lg font-bold transition-transform duration-500"
+                    className="from-navbar-gradient-from to-navbar-gradient-to flex h-full w-full flex-col justify-evenly overflow-y-auto border-b-4 bg-linear-to-br pt-8 pb-10 text-center font-serif text-lg font-bold"
                 >
                     <ul className="mx-auto mb-4 space-y-4 whitespace-nowrap">
                         {PUBLIC_NAV_ITEMS.map((item, i) => (
@@ -136,7 +130,7 @@ export default function Navbar() {
                         <SignInOrMyAccountLink onClick={() => setIsOpen(false)} />
                     </div>
                 </nav>
-            )}
+            </Drawer>
         </header>
     );
 }
