@@ -3,10 +3,8 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-import { SYSTEM_MESSAGES } from '@/shared/constants/system-messages';
 import { ActionResult } from '@/contracts/action-result';
-import { UNEXPECTED_ERROR, UnexpectedError } from '@/server/error/technical-error';
-import { safeAction } from '@/lib/safe-action';
+import { safeAction, SafeActionResult } from '@/lib/safe-action';
 
 import { createPlot } from '@/features/plot/domain/actions/create-plot-action';
 import { CreatePlotData } from '@/features/plot/domain/plot-api-contracts';
@@ -20,9 +18,7 @@ interface Props {
 }
 
 export function CreatePlotModal({ onCloseModal, onPlotCreated }: Props) {
-    const [result, setResult] = useState<ActionResult<CreatePlotData> | UnexpectedError | null>(
-        null
-    );
+    const [result, setResult] = useState<SafeActionResult<CreatePlotData> | null>(null);
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -37,19 +33,14 @@ export function CreatePlotModal({ onCloseModal, onPlotCreated }: Props) {
 
         setResult(res);
 
-        if (res !== UNEXPECTED_ERROR && res.success) {
+        if (res.success) {
             onPlotCreated(res.data);
         }
 
         setLoading(false);
     }
 
-    const errorMsg =
-        result === UNEXPECTED_ERROR
-            ? SYSTEM_MESSAGES.TECHNICAL_ERROR
-            : result && !result.success
-              ? result.errorMsg
-              : null;
+    const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
 
     return (
         <Portal>

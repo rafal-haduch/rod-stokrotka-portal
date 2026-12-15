@@ -11,6 +11,7 @@ import { DeletePlotData } from '@/features/plot/domain/plot-api-contracts';
 import { PlotTableRow } from '@/features/plot/domain/plot-read-models';
 
 import { DeletePlotForm } from '@/features/plot/ui/crud-forms/delete-plot-form';
+import Portal from '@/components/ui/portal';
 
 interface Props {
     plot: PlotTableRow;
@@ -34,19 +35,14 @@ export function DeletePlotModal({ plot, onCloseModal, onPlotDeleted }: Props) {
 
         setResult(res);
 
-        if (res !== UNEXPECTED_ERROR && res.success) {
+        if (res.success) {
             onPlotDeleted(res.data);
         }
 
         setLoading(false);
     }
 
-    const errorMsg =
-        result === UNEXPECTED_ERROR
-            ? SYSTEM_MESSAGES.TECHNICAL_ERROR
-            : result && !result.success
-              ? result.errorMsg
-              : null;
+    const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
 
     return (
         <Portal>

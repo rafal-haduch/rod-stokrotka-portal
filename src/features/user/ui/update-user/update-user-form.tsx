@@ -3,7 +3,7 @@
 import { Save } from 'lucide-react';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
-import { MultiSelectDropdown } from '@/components/ui/multi-select-plots-dropdown';
+import { MultiSelectDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { UserAccountDetails } from '@/features/user/domain/user-read-models';

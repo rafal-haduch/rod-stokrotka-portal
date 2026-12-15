@@ -17,7 +17,7 @@ interface UpdateUserModalProps {
     plotOptions: PlotMinimalReference[];
     isOpen: boolean;
     onCloseModal: () => void;
-    onUpdatedUser: (updatedUserRow: UpdatedUserResponse) => void;
+    onUserUpdated: (updatedUserRow: UpdatedUserResponse) => void;
 }
 
 export function UpdateUserModal({
@@ -25,7 +25,7 @@ export function UpdateUserModal({
     plotOptions,
     isOpen,
     onCloseModal,
-    onUpdatedUser,
+    onUserUpdated: onUpdatedUser,
 }: UpdateUserModalProps) {
     const [result, setResult] = useState<SafeActionResult<UpdatedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);

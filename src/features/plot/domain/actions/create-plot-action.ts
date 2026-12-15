@@ -3,8 +3,7 @@
 import { revalidateTag } from 'next/cache';
 
 import { ActionResult } from '@/contracts/action-result';
-import { canPerform } from '@/server/auth/can-perform';
-import { PERMISSION_KEYS } from '@/server/authorization/permissions';
+import { canPerform, PERMISSION_KEYS } from '@/server/authorization/permissions';
 import { requireSession } from '@/server/authorization/require-session';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';

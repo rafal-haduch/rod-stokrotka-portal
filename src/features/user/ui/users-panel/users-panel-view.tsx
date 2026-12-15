@@ -120,7 +120,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
                     plotOptions={plotOptions}
                     isOpen={activeModal === 'update' && !!selectedUser}
                     onCloseModal={() => closeModal()}
-                    onUpdatedUser={(updatedUser: UpdatedUserResponse) => {
+                    onUserUpdated={(updatedUser: UpdatedUserResponse) => {
                         closeModal();
                         updateUserInTable(updatedUser);
                     }}

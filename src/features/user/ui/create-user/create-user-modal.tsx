@@ -15,7 +15,7 @@ import { CreateUserSuccess } from '@/features/user/ui/create-user/create-user-su
 interface CreateUserModalProps extends ComponentWithPlotOptionsProps {
     isOpen: boolean;
     onCloseModal: () => void;
-    onUserCreated: (newUserData: CreatedUserResponse) => void;
+    onUserCreated: (createdUser: CreatedUserResponse) => void;
 }
 
 export function CreateUserModal({

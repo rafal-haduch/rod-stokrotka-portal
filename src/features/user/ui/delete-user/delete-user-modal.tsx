@@ -16,11 +16,12 @@ import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface Props {
     user: UserAccountDetails;
+    isOpen: boolean;
     onCloseModal: () => void;
     onUserDeleted: (deletedUser: DeletedUserResponse) => void;
 }
 
-export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: Props) {
+export default function DeleteUserModal({ user, isOpen, onCloseModal, onUserDeleted }: Props) {
     const [result, setResult] = useState<SafeActionResult<DeletedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -46,7 +47,7 @@ export default function DeleteUserModal({ user, onCloseModal, onUserDeleted }: P
     const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
 
     return (
-        <Modal isOpen onClose={onCloseModal}>
+        <Modal isOpen={isOpen} onClose={onCloseModal}>
             {errorMsg ? (
                 <p className="text-state-error text-center">{errorMsg}</p>
             ) : (
