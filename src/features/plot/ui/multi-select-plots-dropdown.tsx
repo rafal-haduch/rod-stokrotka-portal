@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
 
-export interface MultiSelectOption {
+interface Option {
     id: number;
     label: string;
     disabled?: boolean;
@@ -14,12 +14,12 @@ export interface MultiSelectOption {
 interface Props {
     id: string; //html attribute
     name: string; //html form field
-    options: MultiSelectOption[]; // lista dostępnych opcji
+    options: Option[]; // lista dostępnych opcji
     initialSelectedIds?: number[]; // już przypisane
     className?: string;
 }
 
-export function MultiSelectDropdown({
+export function MultiSelectPlotsDropdown({
     id,
     name,
     options,

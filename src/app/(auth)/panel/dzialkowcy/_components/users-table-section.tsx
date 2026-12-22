@@ -2,11 +2,11 @@ import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-sect
 import DecorativeLine from '@/components/layout/decorative-line';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UserDetails } from '@/features/user/domain/user-read-models';
 import UsersPanelView from '@/features/user/ui/users-panel/users-panel-view';
 
 interface UsersTableSectionProps extends ComponentWithPlotOptionsProps {
-    userTableRows: UserAccountDetails[];
+    userTableRows: UserDetails[];
 }
 
 export default function UsersTableSection({ userTableRows, plotOptions }: UsersTableSectionProps) {

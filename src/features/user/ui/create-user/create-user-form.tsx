@@ -1,13 +1,13 @@
 'use client';
 
 import { UserRole } from '@prisma/client';
-import { CirclePlus } from 'lucide-react';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
-import { MultiSelectDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
+import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
+import { UserPlusIcon } from 'lucide-react';
 
 interface CreateUserFormProps extends ComponentWithPlotOptionsProps {
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
@@ -120,7 +120,7 @@ export function CreateUserForm({ plotOptions, onSubmit, loading, errorMsg }: Cre
                     >
                         Dzierżawi
                     </label>
-                    <MultiSelectDropdown
+                    <MultiSelectPlotsDropdown
                         id="leasePlotIds"
                         name="leasePlotIds"
                         options={plotOptionsForSelect}
@@ -133,7 +133,7 @@ export function CreateUserForm({ plotOptions, onSubmit, loading, errorMsg }: Cre
                     >
                         Współużytkuje
                     </label>
-                    <MultiSelectDropdown
+                    <MultiSelectPlotsDropdown
                         id="jointlyUsedPlotIds"
                         name="jointlyUsedPlotIds"
                         options={plotOptionsForSelect}
@@ -160,8 +160,8 @@ export function CreateUserForm({ plotOptions, onSubmit, loading, errorMsg }: Cre
                     disabled={loading}
                     className="btn btn-lg btn-primary min-h-11 w-full sm:w-auto"
                 >
-                    {loading ? 'Dodawanie…' : 'Dodaj'}
-                    {!loading && <CirclePlus aria-hidden="true" className="ml-2" size={18} />}
+                    {loading ? 'Tworzenie…' : 'Utwórz konto'}
+                    {<UserPlusIcon aria-hidden="true" />}
                 </button>
             </div>
         </form>

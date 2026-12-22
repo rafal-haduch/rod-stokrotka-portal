@@ -11,8 +11,8 @@ export interface UserProfile extends PlotsAssignedToUser {
     createdAt: Date;
 }
 
-/** User account details for display in the UI. */
-export interface UserAccountDetails extends PlotsAssignedToUser {
+/** User account details for display in the UI in the management panel. */
+export interface UserDetails extends PlotsAssignedToUser {
     id: number;
     firstName: string;
     lastName: string;

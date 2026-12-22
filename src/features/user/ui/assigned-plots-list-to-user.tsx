@@ -7,7 +7,7 @@ interface AssignedPlotsListToUserProps {
 }
 
 /** Displays a user's assigned plots as a compact list. */
-export default function AssignedPlotsListToUser({
+export function AssignedPlotsListToUser({
     plots,
     centerItems = false,
 }: AssignedPlotsListToUserProps) {

@@ -1,20 +1,30 @@
 'use client';
 
-import { CustomButton } from '@/components/ui/custom-button';
+import { UserDetails } from '@/features/user/domain/user-read-models';
 
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
-
-interface Props {
-    userData: UserAccountDetails;
+interface DeleteUserFormProps {
+    userId: UserDetails['id'];
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     onCloseModal: () => void;
     loading: boolean;
+    errorMsg: string | null;
 }
 
-export function DeleteUserForm({ userData, onSubmit, onCloseModal, loading }: Props) {
+export function DeleteUserForm({
+    userId,
+    onSubmit,
+    onCloseModal,
+    loading,
+    errorMsg,
+}: DeleteUserFormProps) {
     return (
         <form onSubmit={onSubmit} aria-labelledby="delete-user-form-heading">
-            <input type="hidden" name="userId" value={userData.id}></input>
+            <input type="hidden" name="userId" value={userId}></input>
+            {errorMsg && (
+                <p role="alert" className="text-state-error mb-4 text-center">
+                    {errorMsg}
+                </p>
+            )}
             <div className="flex flex-row items-center justify-evenly gap-4 sm:gap-0">
                 <button type="submit" disabled={loading} className="btn btn-md btn-danger-action">
                     Usuń konto

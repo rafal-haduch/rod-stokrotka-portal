@@ -1,34 +1,35 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { PlusIcon } from 'lucide-react';
 
 import { CRUDModalType } from '@/types/crud-modal';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+
 import {
     CreatedUserResponse,
     DeletedUserResponse,
     UpdatedUserResponse,
 } from '@/features/user/contracts/user-api-contracts';
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UserDetails } from '@/features/user/domain/user-read-models';
+import { UsersTable } from '@/features/user/ui/users-panel/users-table';
 import { CreateUserModal } from '@/features/user/ui/create-user/create-user-modal';
-import { UpdateUserModal } from '@/features/user/ui/update-user/update-user-modal';
-import DeleteUserModal from '@/features/user/ui/delete-user/delete-user-modal';
-import UsersTable from '@/features/user/ui/users-panel/users-table';
 import { ReadUserModal } from '@/features/user/ui/read-user/read-user-modal';
+import { UpdateUserModal } from '@/features/user/ui/update-user/update-user-modal';
+import { DeleteUserModal } from '@/features/user/ui/delete-user/delete-user-modal';
 
 interface UsersPanelViewProps extends ComponentWithPlotOptionsProps {
-    userTableRows: UserAccountDetails[];
+    userTableRows: UserDetails[];
 }
 
 export default function UsersPanelView({ userTableRows, plotOptions }: UsersPanelViewProps) {
     //NOTE: Copy user table rows into state for local update after server action mutation.
-    const [userRows, setUserRows] = useState<UserAccountDetails[]>(userTableRows);
+    const [userRows, setUserRows] = useState<UserDetails[]>(userTableRows);
     const [activeModal, setActiveModal] = useState<CRUDModalType>(null);
-    const [selectedUser, setSelectedUser] = useState<UserAccountDetails | null>(null);
+    const [selectedUser, setSelectedUser] = useState<UserDetails | null>(null);
 
-    const openModal = (type: CRUDModalType, user?: UserAccountDetails) => {
+    const openModal = (type: CRUDModalType, user?: UserDetails) => {
         setSelectedUser(user ?? null);
         setActiveModal(type);
     };
@@ -39,7 +40,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
     };
 
     const addUserInTable = (createdUser: CreatedUserResponse) => {
-        const newUser: UserAccountDetails = {
+        const newUser: UserDetails = {
             id: createdUser.id,
             firstName: createdUser.firstName,
             lastName: createdUser.lastName,
@@ -55,7 +56,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
     };
 
     const updateUserInTable = (updatedUser: UpdatedUserResponse) => {
-        const editedUser: UserAccountDetails = {
+        const editedUser: UserDetails = {
             id: updatedUser.id,
             firstName: updatedUser.firstName,
             lastName: updatedUser.lastName,
@@ -82,11 +83,11 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
                 onClick={() => openModal('create')}
                 className="btn btn-lg btn-action-primary mx-auto mb-4"
             >
-                <Plus />
+                <PlusIcon aria-hidden="true" />
             </button>
 
             <UsersTable
-                data={userRows}
+                usersList={userRows}
                 onDetails={openModal}
                 onUpdate={openModal}
                 onDelete={openModal}
@@ -94,9 +95,8 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
 
             {activeModal === 'create' && (
                 <CreateUserModal
-                    isOpen={activeModal === 'create'}
                     plotOptions={plotOptions}
-                    onCloseModal={() => {
+                    onClose={() => {
                         closeModal();
                     }}
                     onUserCreated={(createdUser: CreatedUserResponse) => {
@@ -107,10 +107,9 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
 
             {activeModal === 'read' && selectedUser && (
                 <ReadUserModal
-                    userAccount={selectedUser}
-                    isOpen={activeModal === 'read' && !!selectedUser}
-                    onCloseModal={() => closeModal()}
-                    onUpdate={openModal}
+                    user={selectedUser}
+                    onClose={() => closeModal()}
+                    onRequestEdit={openModal}
                 />
             )}
 
@@ -118,8 +117,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
                 <UpdateUserModal
                     user={selectedUser}
                     plotOptions={plotOptions}
-                    isOpen={activeModal === 'update' && !!selectedUser}
-                    onCloseModal={() => closeModal()}
+                    onClose={() => closeModal()}
                     onUserUpdated={(updatedUser: UpdatedUserResponse) => {
                         closeModal();
                         updateUserInTable(updatedUser);
@@ -130,7 +128,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             {activeModal === 'delete' && selectedUser && (
                 <DeleteUserModal
                     user={selectedUser}
-                    onCloseModal={closeModal}
+                    onClose={closeModal}
                     onUserDeleted={(deletedUser: DeletedUserResponse) => {
                         closeModal();
                         removeUserFromTable(deletedUser.id);

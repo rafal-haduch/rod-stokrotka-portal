@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { Copy, TriangleAlert } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
-import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
+
 import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface CreateUserSuccessProps {
     result: CreatedUserResponse;
@@ -21,7 +22,7 @@ export function CreateUserSuccess({ result }: CreateUserSuccessProps) {
 
         try {
             await navigator.clipboard.writeText(
-                `Login: ${result.login}\nHasło: ${result.password}`
+                `${result.firstName} ${result.lastName} - login: ${result.login} hasło: ${result.password}`
             );
             setCopied(true);
             window.setTimeout(() => setCopied(false), 3000);

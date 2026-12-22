@@ -13,17 +13,11 @@ import { CreateUserForm } from '@/features/user/ui/create-user/create-user-form'
 import { CreateUserSuccess } from '@/features/user/ui/create-user/create-user-success';
 
 interface CreateUserModalProps extends ComponentWithPlotOptionsProps {
-    isOpen: boolean;
-    onCloseModal: () => void;
+    onClose: () => void;
     onUserCreated: (createdUser: CreatedUserResponse) => void;
 }
 
-export function CreateUserModal({
-    isOpen,
-    onCloseModal,
-    onUserCreated,
-    plotOptions,
-}: CreateUserModalProps) {
+export function CreateUserModal({ onClose, onUserCreated, plotOptions }: CreateUserModalProps) {
     const [result, setResult] = useState<SafeActionResult<CreatedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -48,10 +42,10 @@ export function CreateUserModal({
 
     return (
         <Modal
-            isOpen={isOpen}
+            isOpen
             onClose={() => {
                 setResult(null);
-                onCloseModal();
+                onClose();
             }}
             size="medium"
             lockScroll

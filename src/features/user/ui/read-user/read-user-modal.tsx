@@ -2,28 +2,24 @@ import { CRUDModalType } from '@/types/crud-modal';
 
 import Modal from '@/components/ui/modal';
 
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
-import { AccountDetails } from '@/features/user/ui/read-user/account-details';
+import { UserDetails } from '@/features/user/domain/user-read-models';
+import { UserDetailsView } from '@/features/user/ui/read-user/user-details-view';
 
 interface ReadUserModalProps {
-    userAccount: UserAccountDetails;
-    isOpen: boolean;
-    onCloseModal: () => void;
-    onUpdate: (type: CRUDModalType, user: UserAccountDetails) => void;
+    user: UserDetails;
+    onClose: () => void;
+    onRequestEdit: (type: CRUDModalType, user: UserDetails) => void;
 }
 
-export function ReadUserModal({ userAccount, isOpen, onCloseModal, onUpdate }: ReadUserModalProps) {
+export function ReadUserModal({ user, onClose, onRequestEdit }: ReadUserModalProps) {
     return (
         <Modal
-            isOpen={isOpen}
-            onClose={onCloseModal}
+            isOpen
+            onClose={onClose}
             size="medium"
             wrapperClassName="h-dvh items-center overflow-y-auto"
         >
-            <AccountDetails
-                accountData={userAccount}
-                onUpdate={() => onUpdate('update', userAccount)}
-            />
+            <UserDetailsView user={user} onRequestEdit={() => onRequestEdit('update', user)} />
         </Modal>
     );
 }

@@ -8,24 +8,22 @@ import Modal from '@/components/ui/modal';
 import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
 
 import { updateUser } from '@/features/user/server/actions/update-user-action';
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UserDetails } from '@/features/user/domain/user-read-models';
 import { UpdatedUserResponse } from '@/features/user/contracts/user-api-contracts';
 import { UpdateUserForm } from '@/features/user/ui/update-user/update-user-form';
 
 interface UpdateUserModalProps {
-    user: UserAccountDetails;
+    user: UserDetails;
     plotOptions: PlotMinimalReference[];
-    isOpen: boolean;
-    onCloseModal: () => void;
+    onClose: () => void;
     onUserUpdated: (updatedUserRow: UpdatedUserResponse) => void;
 }
 
 export function UpdateUserModal({
     user,
     plotOptions,
-    isOpen,
-    onCloseModal,
-    onUserUpdated: onUpdatedUser,
+    onClose,
+    onUserUpdated,
 }: UpdateUserModalProps) {
     const [result, setResult] = useState<SafeActionResult<UpdatedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
@@ -41,7 +39,7 @@ export function UpdateUserModal({
         setResult(res);
 
         if (res.success) {
-            onUpdatedUser(res.data);
+            onUserUpdated(res.data);
         }
 
         setLoading(false);
@@ -51,21 +49,14 @@ export function UpdateUserModal({
 
     return (
         <Modal
-            isOpen={isOpen}
+            isOpen
             onClose={() => {
                 setResult(null);
-                onCloseModal();
+                onClose();
             }}
             size="medium"
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
-            <UpdateUserForm
-                userData={user}
-                plotOptions={plotOptions}
-                onSubmit={handleSubmit}
-                loading={loading}
-                errorMsg={errorMsg}
-            />
             <UpdateUserForm
                 userData={user}
                 plotOptions={plotOptions}

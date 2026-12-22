@@ -1,6 +1,6 @@
 import { UserRole } from '@prisma/client';
 
-import { UserProfile, UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UserProfile, UserDetails } from '@/features/user/domain/user-read-models';
 import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 
 // --- For Queries ---
@@ -9,7 +9,7 @@ import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 export interface GetUserProfileResponse extends UserProfile {}
 
 /** API contract representing data returned by the get user table rows query. */
-export type GetUserAccountDetailsListResponse = UserAccountDetails[];
+export type GetUserAccountDetailsListResponse = UserDetails[];
 
 // --- For Actions ---
 

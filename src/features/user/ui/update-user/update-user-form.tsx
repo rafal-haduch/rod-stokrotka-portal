@@ -2,18 +2,20 @@
 
 import { Save } from 'lucide-react';
 
+import { formatDate } from '@/utils/format-date';
+
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
-import { MultiSelectDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
+import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
+
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
-import { formatDate } from '@/utils/format-date';
+import { UserDetails } from '@/features/user/domain/user-read-models';
 
 interface UpdateUserFormProps extends ComponentWithPlotOptionsProps {
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     loading: boolean;
     errorMsg: string | null;
-    userData: UserAccountDetails;
+    userData: UserDetails;
 }
 
 export function UpdateUserForm({
@@ -133,7 +135,7 @@ export function UpdateUserForm({
                     >
                         Dzierżawi
                     </label>
-                    <MultiSelectDropdown
+                    <MultiSelectPlotsDropdown
                         id="leasePlotIds"
                         name="leasePlotIds"
                         initialSelectedIds={userData.leasePlots.map((plot) => plot.id)}
@@ -147,7 +149,7 @@ export function UpdateUserForm({
                     >
                         Współużytkuje
                     </label>
-                    <MultiSelectDropdown
+                    <MultiSelectPlotsDropdown
                         id="jointlyUsedPlotIds"
                         name="jointlyUsedPlotIds"
                         initialSelectedIds={userData.jointlyUsedPlots.map((plot) => plot.id)}

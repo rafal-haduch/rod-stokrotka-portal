@@ -4,19 +4,19 @@ import { Pencil, Search, Trash2 } from 'lucide-react';
 
 import { CRUDModalType } from '@/types/crud-modal';
 
-import { UserAccountDetails } from '@/features/user/domain/user-read-models';
+import { UserDetails } from '@/features/user/domain/user-read-models';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
-import AssignedPlotsListToUser from '@/features/user/ui/assigned-plots-list-to-user';
+import { AssignedPlotsListToUser } from '@/features/user/ui/assigned-plots-list-to-user';
 
 interface Props {
-    data: UserAccountDetails[];
-    onDetails: (type: CRUDModalType, user: UserAccountDetails) => void;
-    onUpdate: (type: CRUDModalType, user: UserAccountDetails) => void;
-    onDelete: (type: CRUDModalType, user: UserAccountDetails) => void;
+    usersList: UserDetails[];
+    onDetails: (type: CRUDModalType, user: UserDetails) => void;
+    onUpdate: (type: CRUDModalType, user: UserDetails) => void;
+    onDelete: (type: CRUDModalType, user: UserDetails) => void;
 }
 
-export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Props) {
-    function handleRowClick(user: UserAccountDetails) {
+export function UsersTable({ usersList, onDetails, onUpdate, onDelete }: Props) {
+    function handleRowClick(user: UserDetails) {
         //NOTE: Tailwind's `md:` breakpoint - because the 'details' button in the table becomes visible starting from this point.
         if (window.matchMedia('(min-width: 48rem)').matches) return;
 
@@ -44,24 +44,24 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                     </tr>
                 </thead>
                 <tbody>
-                    {data.map((userRow, i) => (
-                        <tr key={userRow.id} onClick={() => handleRowClick(userRow)}>
+                    {usersList.map((userItem, i) => (
+                        <tr key={userItem.id} onClick={() => handleRowClick(userItem)}>
                             <td>{i + 1}</td>
-                            <td className="sm:hidden">{`${userRow.firstName}  ${userRow.lastName[0]}.`}</td>
-                            <td className="hidden sm:table-cell">{userRow.firstName}</td>
-                            <td className="hidden sm:table-cell">{userRow.lastName}</td>
+                            <td className="sm:hidden">{`${userItem.firstName}  ${userItem.lastName[0]}.`}</td>
+                            <td className="hidden sm:table-cell">{userItem.firstName}</td>
+                            <td className="hidden sm:table-cell">{userItem.lastName}</td>
                             <td className="hidden xl:table-cell">
-                                {getUserRoleLabel(userRow.role)}
+                                {getUserRoleLabel(userItem.role)}
                             </td>
                             <td className="hidden md:table-cell">
                                 <AssignedPlotsListToUser
-                                    plots={[...userRow.leasePlots, ...userRow.jointlyUsedPlots]}
+                                    plots={[...userItem.leasePlots, ...userItem.jointlyUsedPlots]}
                                     centerItems={true}
                                 />
                             </td>
                             <td>
-                                {userRow.lastVisit
-                                    ? new Date(userRow.lastVisit).toLocaleDateString('pl-PL')
+                                {userItem.lastVisit
+                                    ? new Date(userItem.lastVisit).toLocaleDateString('pl-PL')
                                     : '—'}
                             </td>
                             <td className="hidden md:table-cell">
@@ -70,7 +70,7 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                                     title="Zobacz szczegóły konta"
                                     onClick={(event) => {
                                         event.stopPropagation();
-                                        onDetails('read', userRow);
+                                        onDetails('read', userItem);
                                     }}
                                     className="btn btn-in-table btn-md btn-action-primary"
                                 >
@@ -83,7 +83,7 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                                     title="Edytuj dane konta"
                                     onClick={(event) => {
                                         event.stopPropagation();
-                                        onUpdate('update', userRow);
+                                        onUpdate('update', userItem);
                                     }}
                                     className="btn btn-in-table btn-md btn-action-primary"
                                 >
@@ -96,7 +96,7 @@ export default function UsersTable({ data, onDetails, onUpdate, onDelete }: Prop
                                     title="Usuń konto"
                                     onClick={(event) => {
                                         event.stopPropagation();
-                                        onDelete('delete', userRow);
+                                        onDelete('delete', userItem);
                                     }}
                                     className="btn btn-in-table btn-md btn-danger-action"
                                 >
