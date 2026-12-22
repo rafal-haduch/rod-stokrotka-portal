@@ -25,7 +25,9 @@ interface ModalProps extends DialogSharedProps {
  * By default, it displays a backdrop and close button, closes on Escape,
  * and keeps the panel centered in the viewport. Clicking the backdrop
  * closes it by default; configure the dismissal behavior with the
- * corresponding dialog props.
+ * corresponding dialog props. Prefer controlling its presence in the parent
+ * and passing `isOpen={true}`; `isOpen` is also available for cases where the
+ * modal should stay mounted while its visibility is controlled by the parent.
  */
 export default function Modal({
     size = 'medium',

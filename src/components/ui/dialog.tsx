@@ -11,6 +11,7 @@ import Portal from '@/components/ui/portal';
 type PanelAttributes = Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'children'>;
 
 export interface DialogSharedProps {
+    /** Controls visibility while mounted; use conditional rendering in the parent to mount/unmount the dialog. */
     isOpen: boolean;
     onClose: () => void;
     children: React.ReactNode;
