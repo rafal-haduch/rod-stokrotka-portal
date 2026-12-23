@@ -1,8 +1,8 @@
-import { Download, ExternalLink, FileText } from 'lucide-react';
+import Link from 'next/link';
+import { DownloadIcon, ExternalLinkIcon, FileTextIcon } from 'lucide-react';
 
 import { DownloadableDocument } from '@/content/documents';
 import { NotFoundContent } from '@/components/layout/not-found-content';
-import { CustomButton } from '@/components/ui/custom-button';
 
 interface ListOfDocumentsProps {
     documents: ReadonlyArray<DownloadableDocument>;
@@ -22,41 +22,38 @@ export default function ListOfDocuments({ documents }: ListOfDocumentsProps) {
                             download
                             className="flex w-fit items-center hover:underline sm:hidden"
                         >
-                            <FileText size={32} color="var(--background-brand-secondary-accent)" />
+                            <FileTextIcon
+                                size={32}
+                                color="var(--background-brand-secondary-accent)"
+                            />
                             {item.title}
                         </a>
                         {/* Desktop View */}
                         <div className="hidden w-full gap-8 sm:flex sm:justify-between md:gap-12 lg:gap-16">
                             <div className="flex items-center gap-1">
-                                <FileText
+                                <FileTextIcon
                                     size={32}
                                     color="var(--background-brand-secondary-accent)"
                                 />
                                 {item.title}
                             </div>
                             <div className="flex gap-4">
-                                <CustomButton
+                                <Link
                                     href={item.href}
-                                    external
                                     target="_blank"
-                                    variant="outline"
-                                    size="md"
-                                    className="hidden md:flex"
+                                    className="btn btn-lg btn-outline hidden md:flex"
                                 >
-                                    <ExternalLink />
+                                    <ExternalLinkIcon />
                                     Otwórz
-                                </CustomButton>
-                                <CustomButton
+                                </Link>
+                                <Link
                                     href={item.href}
-                                    external
                                     download
-                                    variant="outline"
-                                    size="md"
-                                    className="hidden sm:flex"
+                                    className="btn btn-lg btn-outline hidden md:flex"
                                 >
-                                    <Download />
+                                    <DownloadIcon />
                                     Pobierz
-                                </CustomButton>
+                                </Link>
                             </div>
                         </div>
                     </li>

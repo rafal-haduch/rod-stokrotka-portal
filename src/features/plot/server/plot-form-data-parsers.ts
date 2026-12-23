@@ -1,16 +1,17 @@
 import { validateId } from '@/server/helpers/validate-id';
 
-import { validatePlotArea, validatePlotNumber } from '@/features/plot/domain/plot-validation';
+import { validatePlotArea, validatePlotNumber } from '@/features/plot/server/plot-validations';
 
-// CREATE PLOT ACTION
+// --- Create Plot ---
+
 export interface CreatePlotInput {
     number: string;
     area: number | null;
 }
-
+/** Parses and validates form data for plot creation. */
 export function parseCreatePlotInput(formData: FormData): CreatePlotInput {
-    const numberRow = formData.get('number');
-    const areaRaw = formData.get('area');
+    const numberRow = formData.get('plotNumber');
+    const areaRaw = formData.get('plotArea');
 
     const number = validatePlotNumber(numberRow);
     const area = validatePlotArea(areaRaw);
@@ -21,17 +22,19 @@ export function parseCreatePlotInput(formData: FormData): CreatePlotInput {
     };
 }
 
-// UPDATE PLOT ACTION
+// --- Update Plot ---
+
 export interface UpdatePlotInput {
     id: number;
     plotNumber: string;
     area: number | null;
 }
 
+/** Parses and validates form data for plot updates. */
 export function parseUpdatePlotInput(formData: FormData): UpdatePlotInput {
     const idRaw = formData.get('id');
     const plotNumberRaw = formData.get('plotNumber');
-    const areaRaw = formData.get('area');
+    const areaRaw = formData.get('plotArea');
 
     const id = validateId(idRaw);
     const plotNumber = validatePlotNumber(plotNumberRaw);
@@ -44,11 +47,13 @@ export function parseUpdatePlotInput(formData: FormData): UpdatePlotInput {
     };
 }
 
-// DELETE PLOT ACTION
+// --- Delete Plot ---
+
 export interface DeletePlotInput {
     id: number;
 }
 
+/** Parses and validates form data for plot deletion. */
 export function parseDeletePlotInput(formData: FormData): DeletePlotInput {
     const idRaw = formData.get('id');
 

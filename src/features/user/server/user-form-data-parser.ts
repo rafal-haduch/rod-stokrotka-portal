@@ -4,7 +4,7 @@ import type { UserRole } from '@prisma/client';
 
 import { validateId } from '@/server/helpers/validate-id';
 
-import { validatePlotIds } from '@/features/plot/domain/plot-validation';
+import { validatePlotIds } from '@/features/plot/server/plot-validations';
 
 import {
     validateUserName,

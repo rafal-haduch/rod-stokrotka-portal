@@ -3,22 +3,21 @@
 import { revalidateTag } from 'next/cache';
 
 import { ActionResult } from '@/contracts/action-result';
-import { requireSession } from '@/server/authorization/require-session';
+import { requireSessionOrThrow } from '@/server/authorization/require-session';
 import { isAdminOrBoard } from '@/server/authorization/permissions';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { handleActionError } from '@/server/error/handle-action-error';
 
-import { UpdatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { UpdatedUserResponse } from '@/features/user/server/user-api-responses';
 import { parseUpdateUserInput } from '@/features/user/server/user-form-data-parser';
 import { userRepository } from '@/features/user/infrastructure/user-repository';
 import { mapToUpdatedUser } from '@/features/user/server/user-mapper';
 
 /** Updates a user's details and plot assignments. */
 export async function updateUser(formData: FormData): Promise<ActionResult<UpdatedUserResponse>> {
-    const session = await requireSession();
-
     try {
+        const session = await requireSessionOrThrow();
         if (!isAdminOrBoard(session.role)) {
             throw new DomainError(ErrorCode.NO_PERMISSION);
         }

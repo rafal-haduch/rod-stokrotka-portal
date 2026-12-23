@@ -1,21 +1,20 @@
 import { PlotRole } from '@prisma/client';
 
-import { AssignmentPlotToUser } from '@/features/plot/domain/plot-db-types';
-
 import {
     CreatedUserResponse,
-    GetUserAccountDetailsListResponse,
+    GetUserDetailsListResponse,
     GetUserProfileResponse,
     UpdatedUserResponse,
-} from '@/features/user/contracts/user-api-contracts';
+} from '@/features/user/server/user-api-responses';
 
 import {
     UserProfileFromDb,
-    UserAccountDetailsListFromDb,
+    UserDetailsListFromDb,
 } from '@/features/user/infrastructure/user-queries';
 import { userRepository } from '@/features/user/infrastructure/user-repository';
 
 import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
+import { AssignmentPlotToUser } from '@/features/plot/domain/plot-types';
 
 /** Maps database plot memberships to the user's plot assignments. */
 function mapPlotAssignments(plotMembershipsFromDb: AssignmentPlotToUser[]): PlotsAssignedToUser {
@@ -29,7 +28,7 @@ function mapPlotAssignments(plotMembershipsFromDb: AssignmentPlotToUser[]): Plot
     };
 }
 
-/** Maps the profile query result to the client response. */
+/** Maps the profile query result (from database) to the client response. */
 export function mapToUserProfile(input: UserProfileFromDb): GetUserProfileResponse {
     return {
         firstName: input.firstName,
@@ -41,10 +40,8 @@ export function mapToUserProfile(input: UserProfileFromDb): GetUserProfileRespon
     };
 }
 
-/** Maps account detail query results to the client response. */
-export function mapToUserAccountDetailsList(
-    input: UserAccountDetailsListFromDb
-): GetUserAccountDetailsListResponse {
+/** Maps the user details query results (from database) to the client response. */
+export function mapToUserDetailsList(input: UserDetailsListFromDb): GetUserDetailsListResponse {
     return input.map((userRow) => ({
         id: userRow.id,
         firstName: userRow.firstName,
@@ -58,7 +55,7 @@ export function mapToUserAccountDetailsList(
     }));
 }
 
-/** Maps the created user record from the database  to the client response. */
+/** Maps the created user record from the database to the client response. */
 export function mapToCreatedUser(
     input: Awaited<ReturnType<typeof userRepository.create>>,
     password: string

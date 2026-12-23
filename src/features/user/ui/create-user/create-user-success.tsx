@@ -5,7 +5,7 @@ import { Copy, TriangleAlert } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
 
-import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { CreatedUserResponse } from '@/features/user/server/user-api-responses';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface CreateUserSuccessProps {

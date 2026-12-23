@@ -1,13 +1,13 @@
 'use client';
 
 import { UserRole } from '@prisma/client';
+import { UserPlusIcon } from 'lucide-react';
 
-import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
-import { UserPlusIcon } from 'lucide-react';
 
 interface CreateUserFormProps extends ComponentWithPlotOptionsProps {
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;

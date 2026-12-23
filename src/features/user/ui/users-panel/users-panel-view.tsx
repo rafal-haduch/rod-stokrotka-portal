@@ -5,13 +5,13 @@ import { PlusIcon } from 'lucide-react';
 
 import { CRUDModalType } from '@/types/crud-modal';
 
-import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 
 import {
     CreatedUserResponse,
     DeletedUserResponse,
     UpdatedUserResponse,
-} from '@/features/user/contracts/user-api-contracts';
+} from '@/features/user/server/user-api-responses';
 import { UserDetails } from '@/features/user/domain/user-read-models';
 import { UsersTable } from '@/features/user/ui/users-panel/users-table';
 import { CreateUserModal } from '@/features/user/ui/create-user/create-user-modal';
@@ -87,7 +87,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             </button>
 
             <UsersTable
-                usersList={userRows}
+                userList={userRows}
                 onDetails={openModal}
                 onUpdate={openModal}
                 onDelete={openModal}

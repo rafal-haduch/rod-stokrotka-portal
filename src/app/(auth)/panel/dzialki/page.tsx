@@ -1,13 +1,14 @@
+import PlotsTableSection from '@/app/(auth)/panel/dzialki/_components/plots-table-section';
 import { SEO } from '@/config/seo';
 
-import { getPlotTableRows } from '@/features/plot/domain/queries/get-plot-table-rows-query';
+import { getPlotDetailsList } from '@/features/plot/server/queries/get-plot-details-list';
 
-import { CMSPlotsView } from '@/features/plot/ui/cms-plots-view';
+import { PlotsPanelView } from '@/features/plot/ui/plots-panel/plots-panel-view';
 
 export const metadata = SEO.PANEL_PLOTS;
 
 export default async function CMSPlotsPage() {
-    const plotTableRows = await getPlotTableRows();
+    const plotTableRows = await getPlotDetailsList();
 
-    return <CMSPlotsView plotTableRows={plotTableRows} />;
+    return <PlotsTableSection plotTableRows={plotTableRows} />;
 }

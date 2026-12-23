@@ -5,10 +5,10 @@ import { useState } from 'react';
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import Modal from '@/components/ui/modal';
 
-import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 
 import { createUser } from '@/features/user/server/actions/create-user-action';
-import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { CreatedUserResponse } from '@/features/user/server/user-api-responses';
 import { CreateUserForm } from '@/features/user/ui/create-user/create-user-form';
 import { CreateUserSuccess } from '@/features/user/ui/create-user/create-user-success';
 

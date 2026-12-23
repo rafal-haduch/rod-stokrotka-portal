@@ -5,11 +5,11 @@ import { useState } from 'react';
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import Modal from '@/components/ui/modal';
 
-import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
+import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
 
 import { updateUser } from '@/features/user/server/actions/update-user-action';
 import { UserDetails } from '@/features/user/domain/user-read-models';
-import { UpdatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { UpdatedUserResponse } from '@/features/user/server/user-api-responses';
 import { UpdateUserForm } from '@/features/user/ui/update-user/update-user-form';
 
 interface UpdateUserModalProps {

@@ -1,7 +1,7 @@
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 import DecorativeLine from '@/components/layout/decorative-line';
 
-import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { UserDetails } from '@/features/user/domain/user-read-models';
 import UsersPanelView from '@/features/user/ui/users-panel/users-panel-view';
 

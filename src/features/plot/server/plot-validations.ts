@@ -1,7 +1,7 @@
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 
-// Ids
+/** Normalizes and validates a plot id. */
 export function validatePlotIds(values: unknown[]): number[] {
     if (!Array.isArray(values)) {
         throw new DomainError(ErrorCode.INVALID_INPUT);
@@ -24,7 +24,7 @@ export function validatePlotIds(values: unknown[]): number[] {
     return normalized;
 }
 
-// Number
+/** Normalizes and validates a plot number. */
 export function validatePlotNumber(value: unknown): string {
     if (typeof value !== 'string') {
         throw new DomainError(ErrorCode.INVALID_INPUT);
@@ -47,7 +47,7 @@ export function validatePlotNumber(value: unknown): string {
     return normalized;
 }
 
-// Area
+/** Normalizes and validates a plot area. */
 export function validatePlotArea(value: unknown): number | null {
     if (typeof value !== 'string') {
         throw new DomainError(ErrorCode.INVALID_INPUT);

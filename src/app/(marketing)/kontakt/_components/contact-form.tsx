@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, SendHorizontal } from 'lucide-react';
+import { SendHorizontalIcon } from 'lucide-react';
 
 import { Popup } from '@/components/ui/popup';
-import { CustomButton } from '@/components/ui/custom-button';
 
 //TODO: Refactor
 
@@ -147,7 +146,7 @@ export default function ContactForm() {
                     className="btn btn-lg btn-primary mx-auto w-1/2"
                 >
                     <span>{status === 'loading' ? 'Wysyłanie...' : 'Wyślij'}</span>
-                    <SendHorizontal />
+                    <SendHorizontalIcon aria-hidden="true" />
                 </button>
             </form>
             {/* --- Legal info --- */}

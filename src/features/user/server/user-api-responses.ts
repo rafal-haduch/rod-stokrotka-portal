@@ -9,7 +9,7 @@ import { PlotsAssignedToUser } from '@/features/user/domain/user-types';
 export interface GetUserProfileResponse extends UserProfile {}
 
 /** API contract representing data returned by the get user table rows query. */
-export type GetUserAccountDetailsListResponse = UserDetails[];
+export type GetUserDetailsListResponse = UserDetails[];
 
 // --- For Actions ---
 

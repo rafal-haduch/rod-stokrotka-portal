@@ -3,27 +3,22 @@
 import { revalidateTag } from 'next/cache';
 import bcrypt from 'bcrypt';
 
-import { DomainError } from '@/server/error/domain-error';
-import { ErrorCode } from '@/server/error/error-codes';
 import { ActionResult } from '@/contracts/action-result';
-import { requireSession } from '@/server/authorization/require-session';
-import { isAdminOrBoard } from '@/server/authorization/permissions';
+import { requireSessionOrThrow } from '@/server/authorization/require-session';
+import { requireAdminOrBoardRoleOrThrow } from '@/server/authorization/require-admin-or-board-role';
 import { handleActionError } from '@/server/error/handle-action-error';
 
 import { parseCreateUserInput } from '@/features/user/server/user-form-data-parser';
 import { userRepository } from '@/features/user/infrastructure/user-repository';
 import { generateLogin, generateTemporaryPassword } from '@/features/user/server/user-utils';
-import { CreatedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { CreatedUserResponse } from '@/features/user/server/user-api-responses';
 import { mapToCreatedUser } from '@/features/user/server/user-mapper';
 
 /** Creates a user, assigns plots, and returns the generated credentials. */
 export async function createUser(formData: FormData): Promise<ActionResult<CreatedUserResponse>> {
-    const session = await requireSession();
-
     try {
-        if (!isAdminOrBoard(session.role)) {
-            throw new DomainError(ErrorCode.NO_PERMISSION);
-        }
+        const session = await requireSessionOrThrow();
+        requireAdminOrBoardRoleOrThrow(session.role);
 
         const { firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds } =
             parseCreateUserInput(formData);

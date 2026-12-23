@@ -4,7 +4,7 @@ import { Save } from 'lucide-react';
 
 import { formatDate } from '@/utils/format-date';
 
-import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-options-props';
+import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 
 import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
@@ -12,10 +12,10 @@ import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { UserDetails } from '@/features/user/domain/user-read-models';
 
 interface UpdateUserFormProps extends ComponentWithPlotOptionsProps {
+    userData: UserDetails;
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     loading: boolean;
     errorMsg: string | null;
-    userData: UserDetails;
 }
 
 export function UpdateUserForm({

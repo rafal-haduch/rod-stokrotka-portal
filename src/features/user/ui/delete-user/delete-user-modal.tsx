@@ -7,7 +7,7 @@ import Modal from '@/components/ui/modal';
 
 import { UserDetails } from '@/features/user/domain/user-read-models';
 import { deleteUser } from '@/features/user/server/actions/delete-user-action';
-import { DeletedUserResponse } from '@/features/user/contracts/user-api-contracts';
+import { DeletedUserResponse } from '@/features/user/server/user-api-responses';
 import { DeleteUserForm } from '@/features/user/ui/delete-user/delete-user-form';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 

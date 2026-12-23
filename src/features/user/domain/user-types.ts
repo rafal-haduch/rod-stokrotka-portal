@@ -1,4 +1,4 @@
-import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
+import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
 
 /** Plot identifiers grouped by the role of their assignment to a user. */
 export interface PlotIdsAssignedToUser {

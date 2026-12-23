@@ -1,12 +1,12 @@
-import { requireSession } from '@/server/authorization/require-session';
-import { requireAdminOrBoardRole } from '@/server/authorization/require-admin-or-board-role';
+import { requireSessionOrRedirect } from '@/server/authorization/require-session';
+import { requireAdminOrBoardRoleOrRedirect } from '@/server/authorization/require-admin-or-board-role';
 
 import { PanelNav } from '@/app/(auth)/panel/_components/panel-nav';
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-    const session = await requireSession();
+    const session = await requireSessionOrRedirect();
 
-    requireAdminOrBoardRole(session.role);
+    requireAdminOrBoardRoleOrRedirect(session.role);
 
     return (
         <div className="flex flex-col justify-center lg:flex-row">

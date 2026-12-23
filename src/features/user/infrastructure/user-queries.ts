@@ -64,8 +64,8 @@ export const userProfileSelect = Prisma.validator<Prisma.UserDefaultArgs>()({
 /** Representing the result of query using `userProfileSelect`. */
 export type UserProfileFromDb = Prisma.UserGetPayload<typeof userProfileSelect>;
 
-/** Fields needed for account details shown in the admin area. */
-export const userAccountDetailsSelect = Prisma.validator<Prisma.UserDefaultArgs>()({
+/** Fields needed for account details shown in the management panel. */
+export const userDetailsSelect = Prisma.validator<Prisma.UserDefaultArgs>()({
     select: {
         id: true,
         firstName: true,
@@ -89,4 +89,4 @@ export const userAccountDetailsSelect = Prisma.validator<Prisma.UserDefaultArgs>
 });
 
 /** Representing the result of query using  `userAccountDetailsSelect`. */
-export type UserAccountDetailsListFromDb = Prisma.UserGetPayload<typeof userAccountDetailsSelect>[];
+export type UserDetailsListFromDb = Prisma.UserGetPayload<typeof userDetailsSelect>[];

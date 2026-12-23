@@ -9,13 +9,13 @@ import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { AssignedPlotsListToUser } from '@/features/user/ui/assigned-plots-list-to-user';
 
 interface Props {
-    usersList: UserDetails[];
+    userList: UserDetails[];
     onDetails: (type: CRUDModalType, user: UserDetails) => void;
     onUpdate: (type: CRUDModalType, user: UserDetails) => void;
     onDelete: (type: CRUDModalType, user: UserDetails) => void;
 }
 
-export function UsersTable({ usersList, onDetails, onUpdate, onDelete }: Props) {
+export function UsersTable({ userList, onDetails, onUpdate, onDelete }: Props) {
     function handleRowClick(user: UserDetails) {
         //NOTE: Tailwind's `md:` breakpoint - because the 'details' button in the table becomes visible starting from this point.
         if (window.matchMedia('(min-width: 48rem)').matches) return;
@@ -44,7 +44,7 @@ export function UsersTable({ usersList, onDetails, onUpdate, onDelete }: Props) 
                     </tr>
                 </thead>
                 <tbody>
-                    {usersList.map((userItem, i) => (
+                    {userList.map((userItem, i) => (
                         <tr key={userItem.id} onClick={() => handleRowClick(userItem)}>
                             <td>{i + 1}</td>
                             <td className="sm:hidden">{`${userItem.firstName}  ${userItem.lastName[0]}.`}</td>

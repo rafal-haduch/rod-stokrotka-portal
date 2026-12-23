@@ -1,7 +1,11 @@
 import { prisma } from '@/lib/prisma/prisma';
 
-import { PlotTableRowsFromDb, plotTableRowsSelect } from '@/features/plot/domain/plot-db-types';
-import { PlotMinimalReference } from '@/features/plot/domain/plot-read-models';
+import {
+    AvailablePlotsListFromDb,
+    PlotDetailsListFromDb,
+    plotDetailsSelect,
+    selectAvailablePlots,
+} from '@/features/plot/infrastructure/plot-queries';
 
 interface CreatePlotData {
     number: string;
@@ -16,13 +20,13 @@ interface UpdatePlotData {
 
 export const plotRepository = {
     async create({ number, area }: CreatePlotData) {
-        return await prisma.plot.create({
+        return prisma.plot.create({
             data: { number, area },
         });
     },
 
     async update({ id, number, area }: UpdatePlotData) {
-        return await prisma.plot.update({
+        return prisma.plot.update({
             where: { id },
             data: { number, area },
         });
@@ -50,19 +54,14 @@ export const plotRepository = {
         return prisma.plot.findMany();
     },
 
-    // --- Special for queries ---
-
-    async getAvailablePlotsMinimalReference(): Promise<PlotMinimalReference[]> {
+    async findAvailablePlots(): Promise<AvailablePlotsListFromDb> {
         return prisma.plot.findMany({
+            ...selectAvailablePlots,
             orderBy: { number: 'asc' },
-            select: {
-                id: true,
-                number: true,
-            },
         });
     },
 
-    async getPlotTableRows(): Promise<PlotTableRowsFromDb> {
-        return await prisma.plot.findMany(plotTableRowsSelect);
+    async findAllPlotDetails(): Promise<PlotDetailsListFromDb> {
+        return prisma.plot.findMany(plotDetailsSelect);
     },
 };

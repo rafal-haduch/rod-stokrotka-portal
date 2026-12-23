@@ -7,8 +7,8 @@ import { prisma } from '@/lib/prisma/prisma';
 import {
     UserProfileFromDb,
     userProfileSelect,
-    UserAccountDetailsListFromDb,
-    userAccountDetailsSelect,
+    UserDetailsListFromDb,
+    userDetailsSelect,
     userWithPlotAssignmentsInclude,
     userForAuthSelect,
     UserForAuth,
@@ -162,8 +162,8 @@ export const userRepository = {
         });
     },
 
-    async findAllUserAccountDetails(): Promise<UserAccountDetailsListFromDb> {
-        return prisma.user.findMany(userAccountDetailsSelect);
+    async findAllUserDetails(): Promise<UserDetailsListFromDb> {
+        return prisma.user.findMany(userDetailsSelect);
     },
 
     async findPasswordHashByUserId(id: number) {
