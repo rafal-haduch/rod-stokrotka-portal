@@ -2,23 +2,24 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { Menu, X } from 'lucide-react';
+import { MenuIcon, XIcon } from 'lucide-react';
 
-import { ROUTES } from '@/config/routes';
+import { cn } from '@/lib/cn';
+import { ACCOUNT_NAV_ITEMS, ROUTES } from '@/config/routes';
+import Drawer from '@/components/ui/drawer';
+import { isAdminOrBoard } from '@/server/authorization/permissions';
 
 import SignOutButton from '@/features/auth/ui/sign-out-button';
 
-import Drawer from '@/components/ui/drawer';
-import { isAdminOrBoard } from '@/server/authorization/permissions';
-import { cn } from '@/lib/cn';
-
 export default function AccountNav() {
+    const pathname = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const { data } = useSession();
 
-    // Closed mobile menu at lg break point.
+    // Closed mobile menu at `lg` Tailwind breakpoint.
     useEffect(() => {
         const mediaQuery = window.matchMedia('(min-width: 640px)');
 
@@ -42,6 +43,7 @@ export default function AccountNav() {
             aria-label="Nawigacja konta działkowca"
             className="bg-background-primary mx-auto flex min-h-18 max-w-7xl px-2 pt-4"
         >
+            {/* --- Desktop Nav --- */}
             <nav className="from-surface-gradient-from to-surface-gradient-to border-surface-border mx-auto hidden w-fit rounded-3xl border-3 bg-linear-to-br p-4 sm:flex sm:px-8 md:px-4">
                 <ul
                     className={cn(
@@ -49,17 +51,19 @@ export default function AccountNav() {
                         hasAccessToPanel ? 'md:grid-cols-4' : 'md:grid-cols-3'
                     )}
                 >
-                    <li>
-                        <Link
-                            href={ROUTES.MY_ACCOUNT.path}
-                            className="btn btn-outline btn-md w-full"
-                        >
-                            {ROUTES.MY_ACCOUNT.label}
-                        </Link>
-                    </li>
-                    <Link href={ROUTES.MY_PAYMENTS.path} className="btn btn-outline btn-md w-full">
-                        {ROUTES.MY_PAYMENTS.label}
-                    </Link>
+                    {ACCOUNT_NAV_ITEMS.map((item) => (
+                        <li key={item.path}>
+                            <Link
+                                href={item.path}
+                                className={cn(
+                                    `btn btn-md w-full`,
+                                    pathname === item.path ? 'btn-primary' : 'btn-outline'
+                                )}
+                            >
+                                {item.label}
+                            </Link>
+                        </li>
+                    ))}
                     {hasAccessToPanel && (
                         <li>
                             <Link
@@ -67,7 +71,7 @@ export default function AccountNav() {
                                 title="Panel zarządu"
                                 className="btn btn-md btn-outline w-full"
                             >
-                                {ROUTES.PANEL.label}
+                                Panel zarządzania
                             </Link>
                         </li>
                     )}
@@ -76,12 +80,14 @@ export default function AccountNav() {
                     </li>
                 </ul>
             </nav>
+            {/* --- Hamburger Button --- */}
             <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="btn btn-primary btn-md sm:hidden"
             >
-                Nawigacja konta <Menu />
+                Nawigacja konta <MenuIcon />
             </button>
+            {/* --- Mobile Nav --- */}
             <Drawer
                 isOpen={isMobileMenuOpen}
                 onClose={() => setIsMobileMenuOpen(false)}
@@ -98,31 +104,32 @@ export default function AccountNav() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="text-foreground-brand-secondary-accent btn ml-auto"
                     >
-                        <X />
+                        <XIcon />
                     </button>
                     <ul className="flex flex-col gap-4">
-                        <li>
-                            <Link
-                                href={ROUTES.MY_ACCOUNT.path}
-                                className="btn btn-outline btn-md w-full"
-                            >
-                                {ROUTES.MY_ACCOUNT.label}
-                            </Link>
-                        </li>
-                        <Link
-                            href={ROUTES.MY_PAYMENTS.path}
-                            className="btn btn-outline btn-md w-full"
-                        >
-                            {ROUTES.MY_PAYMENTS.label}
-                        </Link>
+                        {ACCOUNT_NAV_ITEMS.map((item) => (
+                            <li key={item.path}>
+                                <Link
+                                    href={item.path}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className={cn(
+                                        `btn btn-md w-full`,
+                                        pathname === item.path ? 'btn-primary' : 'btn-outline'
+                                    )}
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
                         {hasAccessToPanel && (
                             <li>
                                 <Link
                                     href={ROUTES.PANEL.path}
                                     title="Panel zarządu"
+                                    onClick={() => setIsMobileMenuOpen(false)}
                                     className="btn btn-md btn-outline w-full"
                                 >
-                                    {ROUTES.PANEL.label}
+                                    Panel zarządzania
                                 </Link>
                             </li>
                         )}

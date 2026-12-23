@@ -16,7 +16,7 @@ const getCachedPlotDetailsList = unstable_cache(
     },
     ['plot-table-rows'],
     {
-        revalidate: 60 * 30 * 24 * 30, // 30 days
+        revalidate: 60 * 60 * 24 * 30, // 30 days
         tags: ['plots'],
     }
 );

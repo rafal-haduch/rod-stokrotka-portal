@@ -1,14 +1,10 @@
-/**
- * Navigation menu links.
- */
+/** Navigation menu links. */
 interface NavItem {
     /** Sort order in navigation (ascending). */
     order: number;
 }
 
-/**
- * Application route definition.
- */
+/** Application route definition. */
 interface AppRoute {
     /** URL path for the route. */
     path: string;
@@ -133,59 +129,55 @@ export const ROUTES = {
     // --- Panel ---
     PANEL: {
         path: '/panel',
-        label: 'Panel zarządzania',
+        label: 'Info',
+        panelNav: { order: 1 },
     },
     PANEL_DASHBOARD: {
         path: '/panel/dashboard',
         label: 'Podsumowanie',
-        panelNav: { order: 1 },
+        panelNav: { order: 2 },
         parent: 'PANEL',
     },
     PANEL_USERS: {
         path: '/panel/dzialkowcy',
         label: 'Działkowcy',
-        panelNav: { order: 2 },
+        panelNav: { order: 3 },
         parent: 'PANEL',
     },
     PANEL_PLOTS: {
         path: '/panel/dzialki',
         label: 'Działki',
-        panelNav: { order: 3 },
+        panelNav: { order: 4 },
         parent: 'PANEL',
     },
     PANEL_FEES: {
         path: '/panel/oplaty',
         label: 'Opłaty',
-        panelNav: { order: 4 },
+        panelNav: { order: 5 },
         parent: 'PANEL',
     },
     PANEL_PAYMENTS: {
         path: '/panel/platnosci',
         label: 'Płatności',
-        panelNav: { order: 5 },
+        panelNav: { order: 6 },
         parent: 'PANEL',
     },
     PANEL_DOCUMENTS: {
         path: '/panel/dokumenty',
         label: 'Dokumenty',
-        panelNav: { order: 6 },
+        panelNav: { order: 7 },
         parent: 'PANEL',
     },
 } as const satisfies Record<string, AppRoute>;
 
-/**
- * Union type of all route keys.
- */
+/** Union type of all route keys. */
 export type RouteNames = keyof typeof ROUTES;
 
-/**
- * JSDoc
- */
+//TODO: JSDoc
+/** ... */
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]['path'];
 
-/**
- * List of all routes.
- */
+/** List of all routes. */
 const ROUTE_LIST: AppRoute[] = Object.values(ROUTES);
 
 /** Items for the public navigation menu. */
