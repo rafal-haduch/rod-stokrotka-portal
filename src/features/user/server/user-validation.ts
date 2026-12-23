@@ -85,3 +85,9 @@ export function validateOptionalDate(value: unknown): Date | null {
 
     return date;
 }
+
+export function validatePlotAssignments(leasePlotIds: number[], jointlyUsedPlotIds: number[]): void {
+    if (leasePlotIds.some((id) => jointlyUsedPlotIds.includes(id))) {
+        throw new DomainError(ErrorCode.INVALID_INPUT);
+    }
+}

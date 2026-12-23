@@ -10,6 +10,7 @@ import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-
 
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { UserDetails } from '@/features/user/domain/user-read-models';
+import { useState } from 'react';
 
 interface UpdateUserFormProps extends ComponentWithPlotOptionsProps {
     userData: UserDetails;
@@ -27,14 +28,36 @@ export function UpdateUserForm({
     loading,
     errorMsg,
 }: UpdateUserFormProps) {
+    const [leasePlotIds, setLeasePlotIds] = useState<number[]>(
+        userData.leasePlots.map((plot) => plot.id)
+    );
+    const [jointlyUsedPlotIds, setJointlyUsedPlotIds] = useState<number[]>(
+        userData.jointlyUsedPlots.map((plot) => plot.id)
+    );
+
+    const conflictingPlotIds = leasePlotIds.filter((id) => jointlyUsedPlotIds.includes(id));
+    const conflictingPlotNumbers = conflictingPlotIds
+        .map((id) => plotOptions.find((plot) => plot.id === id)?.number)
+        .filter((number): number is string => number !== undefined);
+
     const plotOptionsForSelect = plotOptions.map((plot) => ({
         id: plot.id,
         label: `${plot.number}`,
     }));
 
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        console.log(conflictingPlotIds);
+        if (conflictingPlotIds.length > 0) {
+            e.preventDefault();
+            return;
+        }
+
+        onSubmit(e);
+    }
+
     return (
         <form
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
             aria-labelledby="update-user-form-heading"
             aria-busy={loading}
             className="w-full"
@@ -142,6 +165,11 @@ export function UpdateUserForm({
                         name="leasePlotIds"
                         initialSelectedIds={userData.leasePlots.map((plot) => plot.id)}
                         options={plotOptionsForSelect}
+                        onSelectionChange={setLeasePlotIds}
+                        ariaInvalid={conflictingPlotIds.length > 0}
+                        ariaDescribedBy={
+                            conflictingPlotIds.length > 0 ? 'plot-assignment-error' : undefined
+                        }
                         className="input-form"
                     />
                     {/* --- Jointly Used Plots  --- */}
@@ -156,8 +184,23 @@ export function UpdateUserForm({
                         name="jointlyUsedPlotIds"
                         initialSelectedIds={userData.jointlyUsedPlots.map((plot) => plot.id)}
                         options={plotOptionsForSelect}
+                        onSelectionChange={setJointlyUsedPlotIds}
+                        ariaInvalid={conflictingPlotIds.length > 0}
+                        ariaDescribedBy={
+                            conflictingPlotIds.length > 0 ? 'plot-assignment-error' : undefined
+                        }
                         className="input-form"
                     />
+                    {conflictingPlotIds.length > 0 && (
+                        <p
+                            id="plot-assignment-error"
+                            role="alert"
+                            className="text-state-error col-span-full text-center text-sm"
+                        >
+                            Działka {conflictingPlotNumbers.join(', ')} jest jednocześnie zaznaczona
+                            jako dzierżawiona i współużytkowana.
+                        </p>
+                    )}
                 </div>
             </fieldset>
 
@@ -176,9 +219,9 @@ export function UpdateUserForm({
             <div className="flex justify-center">
                 <button
                     type="submit"
-                    disabled={loading}
                     title="Zapisz wprowadzone dane konta"
-                    className="btn btn-lg btn-primary min-h-11 w-full sm:w-auto"
+                    disabled={loading || conflictingPlotIds.length > 0}
+                    className="btn btn-lg btn-primary min-h-11 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                     {loading ? 'Zapisywanie…' : 'Zapisz'}
                     {!loading && <Save aria-hidden="true" />}

@@ -2,6 +2,7 @@
 
 import { UserPlusIcon } from 'lucide-react';
 import { UserRole } from '@prisma/client';
+import { useState } from 'react';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
@@ -22,14 +23,31 @@ export function CreateUserForm({
     loading,
     errorMsg,
 }: CreateUserFormProps) {
+    const [leasePlotIds, setLeasePlotIds] = useState<number[]>([]);
+    const [jointlyUsedPlotIds, setJointlyUsedPlotIds] = useState<number[]>([]);
+
+    const conflictingPlotIds = leasePlotIds.filter((id) => jointlyUsedPlotIds.includes(id));
+    const conflictingPlotNumbers = conflictingPlotIds
+        .map((id) => plotOptions.find((plot) => plot.id === id)?.number)
+        .filter((number): number is string => number !== undefined);
+
     const plotOptionsForSelect = plotOptions.map((plot) => ({
         id: plot.id,
         label: `${plot.number}`,
     }));
 
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        if (conflictingPlotIds.length > 0) {
+            e.preventDefault();
+            return;
+        }
+
+        onSubmit(e);
+    }
+
     return (
         <form
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit}
             aria-labelledby="create-user-form-heading"
             aria-busy={loading}
             className="w-full"
@@ -131,6 +149,11 @@ export function CreateUserForm({
                         name="leasePlotIds"
                         options={plotOptionsForSelect}
                         className="input-form"
+                        onSelectionChange={setLeasePlotIds}
+                        ariaInvalid={conflictingPlotIds.length > 0}
+                        ariaDescribedBy={
+                            conflictingPlotIds.length > 0 ? 'plot-assignment-error' : undefined
+                        }
                     />
                     {/* --- Jointly Used Plots  --- */}
                     <label
@@ -144,7 +167,22 @@ export function CreateUserForm({
                         name="jointlyUsedPlotIds"
                         options={plotOptionsForSelect}
                         className="input-form"
+                        onSelectionChange={setJointlyUsedPlotIds}
+                        ariaInvalid={conflictingPlotIds.length > 0}
+                        ariaDescribedBy={
+                            conflictingPlotIds.length > 0 ? 'plot-assignment-error' : undefined
+                        }
                     />
+                    {conflictingPlotIds.length > 0 && (
+                        <p
+                            id="plot-assignment-error"
+                            role="alert"
+                            className="text-state-error col-span-full text-center text-sm"
+                        >
+                            Działka {conflictingPlotNumbers.join(', ')} jest jednocześnie zaznaczona
+                            jako dzierżawiona i współużytkowana.
+                        </p>
+                    )}
                 </div>
             </fieldset>
 
@@ -163,8 +201,8 @@ export function CreateUserForm({
             <div className="flex justify-center">
                 <button
                     type="submit"
-                    disabled={loading}
-                    className="btn btn-lg btn-primary min-h-11 w-full sm:w-auto"
+                    disabled={loading || conflictingPlotIds.length > 0}
+                    className="btn btn-lg btn-primary min-h-11 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                     {loading ? 'Tworzenie…' : 'Utwórz konto'}
                     {<UserPlusIcon aria-hidden="true" />}

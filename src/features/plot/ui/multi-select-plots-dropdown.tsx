@@ -17,6 +17,9 @@ interface Props {
     options: Option[]; // lista dostępnych opcji
     initialSelectedIds?: number[]; // już przypisane
     className?: string;
+    onSelectionChange?: (selectedIds: number[]) => void;
+    ariaInvalid?: boolean;
+    ariaDescribedBy?: string;
 }
 
 export function MultiSelectPlotsDropdown({
@@ -25,6 +28,9 @@ export function MultiSelectPlotsDropdown({
     options,
     initialSelectedIds = [],
     className,
+    onSelectionChange,
+    ariaInvalid,
+    ariaDescribedBy,
 }: Props) {
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState<number[]>(initialSelectedIds);
@@ -32,7 +38,11 @@ export function MultiSelectPlotsDropdown({
     const triggerRef = useRef<HTMLButtonElement>(null);
 
     function toggle(id: number) {
-        setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+        const next = selected.includes(id)
+            ? selected.filter((selectedId) => selectedId !== id)
+            : [...selected, id];
+        setSelected(next);
+        onSelectionChange?.(next);
     }
 
     function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -65,6 +75,8 @@ export function MultiSelectPlotsDropdown({
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}
                 aria-controls={`${id}-options`}
+                aria-invalid={ariaInvalid || undefined}
+                aria-describedby={ariaDescribedBy}
                 className={cn(
                     'bg-theme-bg-primary border-surface-border w-full hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
                     className
@@ -91,14 +103,16 @@ export function MultiSelectPlotsDropdown({
 
             {/* dropdown */}
             {open && (
-                <div className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md border bg-white shadow">
+                <div
+                    id={`${id}-options`}
+                    className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md border bg-white shadow"
+                >
                     {options.map((opt) => (
                         <label
                             key={opt.id}
                             className={`flex items-center gap-2 px-3 py-1 text-slate-700 ${opt.disabled ? 'opacity-50' : 'cursor-pointer hover:bg-gray-100'}`}
                         >
                             <input
-                                id={id}
                                 type="checkbox"
                                 disabled={opt.disabled}
                                 checked={selected.includes(opt.id)}

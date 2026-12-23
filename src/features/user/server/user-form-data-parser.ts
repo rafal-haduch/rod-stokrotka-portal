@@ -11,6 +11,7 @@ import {
     validateUserRole,
     validateUserPassword,
     validateOptionalDate,
+    validatePlotAssignments,
 } from '@/features/user/server/user-validation';
 import type { PlotIdsAssignedToUser } from '@/features/user/domain/user-types';
 import { DomainError } from '@/server/error/domain-error';
@@ -40,6 +41,8 @@ export function parseCreateUserInput(formData: FormData): CreateUserInput {
     const memberSince = validateOptionalDate(memberSinceRaw);
     const leasePlotIds = validatePlotIds(leasePlotIdsRaw);
     const jointlyUsedPlotIds = validatePlotIds(jointlyUsedPlotIdsRaw);
+
+    validatePlotAssignments(leasePlotIds, jointlyUsedPlotIds);
 
     return { firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds };
 }
@@ -71,6 +74,8 @@ export function parseUpdateUserInput(formData: FormData): UpdateUserInput {
     const memberSince = validateOptionalDate(memberSinceRaw);
     const leasePlotIds = validatePlotIds(leasePlotIdsRaw);
     const jointlyUsedPlotIds = validatePlotIds(jointlyUsedPlotIdsRaw);
+
+    validatePlotAssignments(leasePlotIds, jointlyUsedPlotIds);
 
     return {
         id,

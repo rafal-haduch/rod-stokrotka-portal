@@ -1,8 +1,6 @@
 # TODOS:
 
-- add: admin role to user
-
-- fix: prevention against specifying the same plot as both leased and co-used within the user account creation/update form (database error: Unique constraint failed on the fields: (`user_id`,`plot_id`))
+- feat: add into prisma schema plot type: shared / for lease, whether it is connected to the electrical mains, is the plot area accounted for with us, note (ex. parking, water tank etc...)
 
 # REVIEWS:
 
