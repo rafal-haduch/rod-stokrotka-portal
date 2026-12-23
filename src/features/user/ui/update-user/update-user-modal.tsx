@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { UserRole } from '@prisma/client';
 
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import Modal from '@/components/ui/modal';
@@ -14,6 +15,7 @@ import { UpdateUserForm } from '@/features/user/ui/update-user/update-user-form'
 
 interface UpdateUserModalProps {
     user: UserDetails;
+    assignableRoles: UserRole[];
     plotOptions: PlotMinimalReference[];
     onClose: () => void;
     onUserUpdated: (updatedUserRow: UpdatedUserResponse) => void;
@@ -21,6 +23,7 @@ interface UpdateUserModalProps {
 
 export function UpdateUserModal({
     user,
+    assignableRoles,
     plotOptions,
     onClose,
     onUserUpdated,
@@ -60,6 +63,7 @@ export function UpdateUserModal({
         >
             <UpdateUserForm
                 userData={user}
+                assignableRoles={assignableRoles}
                 plotOptions={plotOptions}
                 onSubmit={handleSubmit}
                 loading={loading}

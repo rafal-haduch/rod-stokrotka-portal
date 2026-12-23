@@ -1,5 +1,6 @@
 'use server';
 
+import { UserRole } from '@prisma/client';
 import { revalidateTag } from 'next/cache';
 
 import { ActionResult } from '@/contracts/action-result';
@@ -24,6 +25,10 @@ export async function updateUser(formData: FormData): Promise<ActionResult<Updat
 
         const { id, firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds } =
             parseUpdateUserInput(formData);
+
+        if (role === UserRole.ADMIN && session.role !== UserRole.ADMIN) {
+            throw new DomainError(ErrorCode.NO_PERMISSION);
+        }
 
         const result = await userRepository.update({
             id,

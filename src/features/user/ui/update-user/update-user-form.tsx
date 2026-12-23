@@ -1,18 +1,19 @@
 'use client';
 
 import { Save } from 'lucide-react';
+import { UserRole } from '@prisma/client';
 
 import { formatDate } from '@/utils/format-date';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 
-import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { UserDetails } from '@/features/user/domain/user-read-models';
 
 interface UpdateUserFormProps extends ComponentWithPlotOptionsProps {
     userData: UserDetails;
+    assignableRoles: UserRole[];
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     loading: boolean;
     errorMsg: string | null;
@@ -20,6 +21,7 @@ interface UpdateUserFormProps extends ComponentWithPlotOptionsProps {
 
 export function UpdateUserForm({
     userData,
+    assignableRoles,
     plotOptions,
     onSubmit,
     loading,
@@ -99,7 +101,7 @@ export function UpdateUserForm({
                         defaultValue={userData.role}
                         className="input-form w-full min-w-0"
                     >
-                        {ASSIGNABLE_USER_ROLES.map((role) => (
+                        {assignableRoles.map((role) => (
                             <option key={role} value={role}>
                                 {getUserRoleLabel(role)}
                             </option>

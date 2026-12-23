@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { PlusIcon } from 'lucide-react';
+import type { UserRole } from '@prisma/client';
 
 import { CRUDModalType } from '@/types/crud-modal';
 
@@ -21,9 +22,14 @@ import { DeleteUserModal } from '@/features/user/ui/delete-user/delete-user-moda
 
 interface UsersPanelViewProps extends ComponentWithPlotOptionsProps {
     userTableRows: UserDetails[];
+    assignableRoles: UserRole[];
 }
 
-export default function UsersPanelView({ userTableRows, plotOptions }: UsersPanelViewProps) {
+export default function UsersPanelView({
+    userTableRows,
+    plotOptions,
+    assignableRoles,
+}: UsersPanelViewProps) {
     //NOTE: Copy user table rows into state for local update after server action mutation.
     const [userRows, setUserRows] = useState<UserDetails[]>(userTableRows);
     const [activeModal, setActiveModal] = useState<CRUDModalType>(null);
@@ -96,6 +102,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             {activeModal === 'create' && (
                 <CreateUserModal
                     plotOptions={plotOptions}
+                    assignableRoles={assignableRoles}
                     onClose={() => {
                         closeModal();
                     }}
@@ -116,6 +123,7 @@ export default function UsersPanelView({ userTableRows, plotOptions }: UsersPane
             {activeModal === 'update' && selectedUser && (
                 <UpdateUserModal
                     user={selectedUser}
+                    assignableRoles={assignableRoles}
                     plotOptions={plotOptions}
                     onClose={() => closeModal()}
                     onUserUpdated={(updatedUser: UpdatedUserResponse) => {

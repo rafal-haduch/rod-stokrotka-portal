@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { UserRole } from '@prisma/client';
 
 import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import Modal from '@/components/ui/modal';
@@ -15,9 +16,15 @@ import { CreateUserSuccess } from '@/features/user/ui/create-user/create-user-su
 interface CreateUserModalProps extends ComponentWithPlotOptionsProps {
     onClose: () => void;
     onUserCreated: (createdUser: CreatedUserResponse) => void;
+    assignableRoles: UserRole[];
 }
 
-export function CreateUserModal({ onClose, onUserCreated, plotOptions }: CreateUserModalProps) {
+export function CreateUserModal({
+    onClose,
+    onUserCreated,
+    plotOptions,
+    assignableRoles,
+}: CreateUserModalProps) {
     const [result, setResult] = useState<SafeActionResult<CreatedUserResponse> | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -58,6 +65,7 @@ export function CreateUserModal({ onClose, onUserCreated, plotOptions }: CreateU
                 <CreateUserForm
                     onSubmit={handleSubmit}
                     plotOptions={plotOptions}
+                    assignableRoles={assignableRoles}
                     loading={loading}
                     errorMsg={errorMsg}
                 />

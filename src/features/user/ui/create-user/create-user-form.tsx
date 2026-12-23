@@ -1,21 +1,27 @@
 'use client';
 
-import { UserRole } from '@prisma/client';
 import { UserPlusIcon } from 'lucide-react';
+import { UserRole } from '@prisma/client';
 
 import { ComponentWithPlotOptionsProps } from '@/features/plot/domain/plot-types';
 import { MultiSelectPlotsDropdown } from '@/features/plot/ui/multi-select-plots-dropdown';
 
-import { ASSIGNABLE_USER_ROLES } from '@/features/user/domain/user-constants';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 
 interface CreateUserFormProps extends ComponentWithPlotOptionsProps {
+    assignableRoles: UserRole[];
     onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     loading: boolean;
     errorMsg: string | null;
 }
 
-export function CreateUserForm({ plotOptions, onSubmit, loading, errorMsg }: CreateUserFormProps) {
+export function CreateUserForm({
+    plotOptions,
+    assignableRoles,
+    onSubmit,
+    loading,
+    errorMsg,
+}: CreateUserFormProps) {
     const plotOptionsForSelect = plotOptions.map((plot) => ({
         id: plot.id,
         label: `${plot.number}`,
@@ -87,7 +93,7 @@ export function CreateUserForm({ plotOptions, onSubmit, loading, errorMsg }: Cre
                         defaultValue={UserRole.ALLOTMENT_GARDENER}
                         className="input-form w-full min-w-0"
                     >
-                        {ASSIGNABLE_USER_ROLES.map((role) => (
+                        {assignableRoles.map((role) => (
                             <option key={role} value={role}>
                                 {getUserRoleLabel(role)}
                             </option>

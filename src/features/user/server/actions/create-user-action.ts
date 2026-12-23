@@ -1,11 +1,14 @@
 'use server';
 
+import { UserRole } from '@prisma/client';
 import { revalidateTag } from 'next/cache';
 import bcrypt from 'bcrypt';
 
 import { ActionResult } from '@/contracts/action-result';
 import { requireSessionOrThrow } from '@/server/authorization/require-session';
 import { requireAdminOrBoardRoleOrThrow } from '@/server/authorization/require-admin-or-board-role';
+import { DomainError } from '@/server/error/domain-error';
+import { ErrorCode } from '@/server/error/error-codes';
 import { handleActionError } from '@/server/error/handle-action-error';
 
 import { parseCreateUserInput } from '@/features/user/server/user-form-data-parser';
@@ -22,6 +25,10 @@ export async function createUser(formData: FormData): Promise<ActionResult<Creat
 
         const { firstName, lastName, role, memberSince, leasePlotIds, jointlyUsedPlotIds } =
             parseCreateUserInput(formData);
+
+        if (role === UserRole.ADMIN && session.role !== UserRole.ADMIN) {
+            throw new DomainError(ErrorCode.NO_PERMISSION);
+        }
 
         const login = generateLogin(firstName, lastName);
         const password = generateTemporaryPassword();
