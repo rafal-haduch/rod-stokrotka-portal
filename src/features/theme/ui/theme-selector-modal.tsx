@@ -47,12 +47,15 @@ export default function ThemeSelectorModal({ isOpen, onClose }: ThemeSelectorMod
                 isOpen={isOpen}
                 onClose={onClose}
                 size="small"
+                ariaLabelledBy="theme-selector-modal-title"
                 panelClassName="bg-linear-to-br from-surface-gradient-from to-surface-gradient-to text-surface-content border-2 border-surface-border"
             >
                 <div className="flex w-full flex-col gap-4 pt-4 text-center">
                     <ThemeModeToggle />
                     <fieldset className="w-full">
-                        <legend className="mx-auto mb-4">{modalLabel}</legend>
+                        <legend id="theme-selector-modal-title" className="mx-auto mb-4">
+                            {modalLabel}
+                        </legend>
                         <div className="mx-auto grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
                             {seasonalThemeOptions.map((t) => (
                                 <label

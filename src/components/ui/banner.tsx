@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/cn';
-import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
+import OverlayPanel, { OverlayPanelSharedProps } from '@/components/ui/overlay-panel';
 
 type BannerPlacement = 'top' | 'bottom';
 const placements: Record<BannerPlacement, string> = {
@@ -13,14 +13,15 @@ const shadows: Record<BannerPlacement, string> = {
     bottom: 'shadow-[0_-10px_30px_rgba(0,0,0,0.05)]',
 };
 
-interface BannerProps extends DialogSharedProps {
+interface BannerProps extends OverlayPanelSharedProps {
+    /** Viewport edge where the banner is positioned. */
     placement?: BannerPlacement;
 }
 
-/** Fixed edge banner. Use Toast for brief status messages and live announcements. */
+/** Fixed-position panel attached to the top or bottom edge of the viewport. */
 export default function Banner({
     placement = 'bottom',
-    // --- DialogSharedProps ---
+    // --- OverlayPanelSharedProps ---
     isOpen,
     onClose,
     rootPositionClassName,
@@ -36,16 +37,17 @@ export default function Banner({
     showCloseButton = true,
 }: BannerProps) {
     return (
-        <Dialog
+        <OverlayPanel
             isOpen={isOpen}
             onClose={onClose}
             rootPositionClassName={rootPositionClassName}
             overlayClassName={overlayClassName}
-            panelHTMLAttributes={{ role: 'region', 'aria-modal': false, ...panelHTMLAttributes }}
+            panelHTMLAttributes={panelHTMLAttributes}
             lockScroll={lockScroll}
             showOverlay={showOverlay}
             closeOnOverlayClick={closeOnOverlayClick}
             closeOnEscape={closeOnEscape}
+            trapFocus={false}
             showCloseButton={showCloseButton}
             wrapperClassName={cn(placements[placement], wrapperClassName)}
             panelClassName={cn(shadows[placement], panelClassName)}
@@ -54,6 +56,6 @@ export default function Banner({
             exitDurationMs={0}
         >
             {children}
-        </Dialog>
+        </OverlayPanel>
     );
 }

@@ -46,10 +46,8 @@ export function DeletePlotModal({ plot, onClose, onPlotDeleted }: DeletePlotModa
             isOpen
             onClose={onClose}
             size="small"
-            panelHTMLAttributes={{
-                'aria-labelledby': 'delete-plot-modal-title',
-                'aria-describedby': 'delete-plot-modal-description',
-            }}
+            ariaLabelledBy="delete-plot-modal-title"
+            ariaDescribedBy="delete-plot-modal-description"
         >
             <>
                 <h2 id="delete-plot-modal-title" className="mb-4 px-6 text-xl">

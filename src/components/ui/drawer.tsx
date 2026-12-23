@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/cn';
-import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
+import OverlayPanel, { OverlayPanelSharedProps } from '@/components/ui/overlay-panel';
 
 type DrawerSide = 'top' | 'bottom' | 'left' | 'right';
 type DrawerAnimationDuration = 'slow' | 'medium' | 'fast' | 'instant';
@@ -31,25 +31,34 @@ const durationMs: Record<DrawerAnimationDuration, number> = {
     instant: 0,
 };
 
-interface DrawerProps extends DialogSharedProps {
+interface DrawerProps extends OverlayPanelSharedProps {
+    /** Declares the drawer as a modal dialog and traps focus inside while open. */
+    modal?: boolean;
+    /** Moves focus into the drawer and keeps Tab navigation inside while open. */
+    trapFocus?: boolean;
+    /** Edge from which the drawer enters. */
     side?: DrawerSide;
+    /** Whether to animate the drawer entering and leaving. */
     animation?: boolean;
+    /** Duration of the enter and exit transitions. */
     animationDuration?: DrawerAnimationDuration;
 }
 
 /** Edge panel with controlled visibility and an exit transition before unmount. */
 export default function Drawer({
     side = 'right',
+    modal = false,
+    trapFocus = true,
     animation = true,
     animationDuration = 'medium',
-    // --- DialogSharedProps ---
+    // --- OverlayPanelSharedProps ---
     isOpen,
     onClose,
-    lockScroll = false,
-    showOverlay = false,
-    closeOnOverlayClick = false,
-    closeOnEscape = false,
-    showCloseButton = false,
+    lockScroll = modal,
+    showOverlay = modal,
+    closeOnOverlayClick = modal,
+    closeOnEscape = modal,
+    showCloseButton = modal,
     wrapperClassName,
     panelClassName,
     panelHTMLAttributes,
@@ -57,19 +66,19 @@ export default function Drawer({
     ...rest
 }: DrawerProps) {
     return (
-        <Dialog
+        <OverlayPanel
             {...rest}
             isOpen={isOpen}
             onClose={onClose}
             panelHTMLAttributes={{
-                role: 'dialog',
-                'aria-modal': true,
+                ...(modal ? { role: 'dialog', 'aria-modal': true } : {}),
                 ...panelHTMLAttributes,
             }}
             lockScroll={lockScroll}
             showOverlay={showOverlay}
             closeOnOverlayClick={closeOnOverlayClick}
             closeOnEscape={closeOnEscape}
+            trapFocus={trapFocus}
             showCloseButton={showCloseButton}
             preserveOnClose={animation}
             enterFromClassName={animation ? closedTransforms[side] : ''}
@@ -83,6 +92,6 @@ export default function Drawer({
             )}
         >
             {children}
-        </Dialog>
+        </OverlayPanel>
     );
 }

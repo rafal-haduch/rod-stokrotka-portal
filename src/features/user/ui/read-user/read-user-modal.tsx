@@ -17,6 +17,7 @@ export function ReadUserModal({ user, onClose, onRequestEdit }: ReadUserModalPro
             isOpen
             onClose={onClose}
             size="medium"
+            ariaLabelledBy="read-user-details-heading"
             wrapperClassName="h-dvh items-center overflow-y-auto"
         >
             <UserDetailsView user={user} onRequestEdit={() => onRequestEdit('update', user)} />

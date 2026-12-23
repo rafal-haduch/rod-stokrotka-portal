@@ -48,6 +48,7 @@ export function CreateUserModal({ onClose, onUserCreated, plotOptions }: CreateU
                 onClose();
             }}
             size="medium"
+            ariaLabelledBy="create-user-form-heading"
             lockScroll
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >

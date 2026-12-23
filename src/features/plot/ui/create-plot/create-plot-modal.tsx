@@ -47,6 +47,7 @@ export function CreatePlotModal({ onClose, onPlotCreated }: CreatePlotModalProps
                 onClose();
             }}
             size="medium"
+            ariaLabelledBy="create-plot-form-heading"
             lockScroll
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >

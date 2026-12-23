@@ -47,10 +47,8 @@ export function DeleteUserModal({ user, onClose, onUserDeleted }: DeleteUserModa
             isOpen
             onClose={onClose}
             size="small"
-            panelHTMLAttributes={{
-                'aria-labelledby': 'delete-user-modal-title',
-                'aria-describedby': 'delete-user-modal-description',
-            }}
+            ariaLabelledBy="delete-user-modal-title"
+            ariaDescribedBy="delete-user-modal-description"
         >
             <>
                 <h2 id="delete-user-modal-title" className="mb-4 px-6 text-xl">

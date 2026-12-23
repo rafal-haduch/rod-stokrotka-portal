@@ -55,6 +55,7 @@ export function UpdateUserModal({
                 onClose();
             }}
             size="medium"
+            ariaLabelledBy="update-user-form-heading"
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
             <UpdateUserForm

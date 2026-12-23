@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/cn';
-import Dialog, { DialogSharedProps } from '@/components/ui/dialog';
+import OverlayPanel, { OverlayPanelSharedProps } from '@/components/ui/overlay-panel';
 
 type ModalSize = 'extraSmall' | 'small' | 'medium' | 'large' | 'extraLarge' | 'full';
 
@@ -14,24 +14,36 @@ const modalSizeStyles: Record<ModalSize, string> = {
     full: 'w-[95vw] h-[95vh]',
 };
 
-interface ModalProps extends DialogSharedProps {
-    /** Controls the modal panel's maximum width. Defaults to `lg`. */
+type ModalProps = OverlayPanelSharedProps & {
+    /** Controls the modal panel's maximum width. Defaults to `medium`. */
     size?: ModalSize;
-}
+    /** ID of text that describes the dialog. */
+    ariaDescribedBy?: string;
+} & (
+        | {
+              /** Accessible name when the dialog has no visible heading. */ ariaLabel: string;
+              ariaLabelledBy?: never;
+          }
+        | {
+              /** ID of the visible heading that names the dialog. */ ariaLabelledBy: string;
+              ariaLabel?: never;
+          }
+    );
 
 /**
- * Centered modal dialog built on top of {@link Dialog}.
+ * Centered, modal dialog built on top of {@link OverlayPanel}.
  *
  * By default, it displays a backdrop and close button, closes on Escape,
  * and keeps the panel centered in the viewport. Clicking the backdrop
- * closes it by default; configure the dismissal behavior with the
- * corresponding dialog props. Prefer controlling its presence in the parent
- * and passing `isOpen={true}`; `isOpen` is also available for cases where the
- * modal should stay mounted while its visibility is controlled by the parent.
+ * closes it by default. Provide `ariaLabel` or `ariaLabelledBy` so assistive
+ * technology can identify the dialog.
  */
 export default function Modal({
     size = 'medium',
-    // --- DialogSharedProps ---
+    ariaLabel,
+    ariaLabelledBy,
+    ariaDescribedBy,
+    // --- OverlayPanelSharedProps ---
     isOpen,
     onClose,
     wrapperClassName,
@@ -39,20 +51,28 @@ export default function Modal({
     panelHTMLAttributes,
     lockScroll = true,
     showOverlay = true,
-    closeOnOverlayClick = true,
+    closeOnOverlayClick = false,
     closeOnEscape = true,
     showCloseButton = true,
     children,
 }: ModalProps) {
     return (
-        <Dialog
+        <OverlayPanel
             isOpen={isOpen}
             onClose={onClose}
-            panelHTMLAttributes={{ role: 'dialog', 'aria-modal': true, ...panelHTMLAttributes }}
+            panelHTMLAttributes={{
+                role: 'dialog',
+                'aria-modal': true,
+                'aria-label': ariaLabel,
+                'aria-labelledby': ariaLabelledBy,
+                'aria-describedby': ariaDescribedBy,
+                ...panelHTMLAttributes,
+            }}
             lockScroll={lockScroll}
             showOverlay={showOverlay}
             closeOnOverlayClick={closeOnOverlayClick}
             closeOnEscape={closeOnEscape}
+            trapFocus
             showCloseButton={showCloseButton}
             wrapperClassName={cn(
                 'flex min-h-full max-h-dvh items-start justify-center overflow-y-auto p-4',
@@ -68,6 +88,6 @@ export default function Modal({
             exitDurationMs={0}
         >
             {children}
-        </Dialog>
+        </OverlayPanel>
     );
 }

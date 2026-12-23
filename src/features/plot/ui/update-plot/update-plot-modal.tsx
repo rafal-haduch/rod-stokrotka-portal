@@ -49,6 +49,7 @@ export function UpdatePlotModal({ plot, onClose, onPlotUpdated }: UpdatePlotModa
                 onClose();
             }}
             size="medium"
+            ariaLabelledBy="edit-plot-form-heading"
             wrapperClassName="h-dvh items-start md:items-center overflow-y-auto"
         >
             <UpdatePlotForm
