@@ -5,15 +5,15 @@ import { unstable_cache } from 'next/cache';
 import { requireSessionOrThrow } from '@/server/authorization/require-session';
 import { requireAdminOrBoardRoleOrThrow } from '@/server/authorization/require-admin-or-board-role';
 
-import { GetAvailablePlotOptionsResponse } from '@/features/plot/server/plot-api-responses';
+import { GetAvailablePlotListForAssignableResponse } from '@/features/plot/server/plot-api-responses';
 import { plotRepository } from '@/features/plot/infrastructure/plot-repository';
-import { mapToAvailablePlotOptions } from '@/features/plot/server/plot-mappers';
+import { mapToAvailablePlotListForAssignable } from '@/features/plot/server/plot-mappers';
 
-const getCachedAvailablePlotOptions = unstable_cache(
+const getCachedAvailablePlotListForAssignable = unstable_cache(
     async () => {
-        const result = await plotRepository.findAvailablePlots();
+        const result = await plotRepository.findAvailablePlotsForAssignable();
 
-        return mapToAvailablePlotOptions(result);
+        return mapToAvailablePlotListForAssignable(result);
     },
     ['available-plots'],
     {
@@ -26,11 +26,11 @@ const getCachedAvailablePlotOptions = unstable_cache(
  * Returns available plot option list for UI select inputs.
  *
  * The returned data is cached.
- *  @see {@link getCachedAvailablePlotOptions}
+ *  @see {@link getCachedAvailablePlotListForAssignable}
  */
-export async function getAvailablePlotOptions(): Promise<GetAvailablePlotOptionsResponse> {
+export async function getAvailablePlotListForAssignable(): Promise<GetAvailablePlotListForAssignableResponse> {
     const session = await requireSessionOrThrow();
     requireAdminOrBoardRoleOrThrow(session.role);
 
-    return getCachedAvailablePlotOptions();
+    return getCachedAvailablePlotListForAssignable();
 }

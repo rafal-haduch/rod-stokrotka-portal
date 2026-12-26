@@ -3,32 +3,69 @@ import { prisma } from '@/lib/prisma/prisma';
 import {
     AvailablePlotsListFromDb,
     PlotDetailsListFromDb,
-    plotDetailsSelect,
+    selectPlotDetails,
     selectAvailablePlots,
 } from '@/features/plot/infrastructure/plot-queries';
 
 interface CreatePlotData {
     number: string;
     area: number | null;
+    isLeasable: boolean;
+    note: string | null;
+    isConnectedToElectricityGrid: boolean;
+    isOwnedByAssociation: boolean;
 }
 
 interface UpdatePlotData {
     id: number;
     number: string;
     area: number | null;
+    isLeasable: boolean;
+    note: string | null;
+    isConnectedToElectricityGrid: boolean;
+    isOwnedByAssociation: boolean;
 }
 
 export const plotRepository = {
-    async create({ number, area }: CreatePlotData) {
+    async create({
+        number,
+        area,
+        isLeasable,
+        note,
+        isConnectedToElectricityGrid,
+        isOwnedByAssociation,
+    }: CreatePlotData) {
         return prisma.plot.create({
-            data: { number, area },
+            data: {
+                number,
+                area,
+                isLeasable,
+                note,
+                isConnectedToElectricityGrid,
+                isOwnedByAssociation,
+            },
         });
     },
 
-    async update({ id, number, area }: UpdatePlotData) {
+    async update({
+        id,
+        number,
+        area,
+        isLeasable,
+        note,
+        isConnectedToElectricityGrid,
+        isOwnedByAssociation,
+    }: UpdatePlotData) {
         return prisma.plot.update({
             where: { id },
-            data: { number, area },
+            data: {
+                number,
+                area,
+                isLeasable,
+                note,
+                isConnectedToElectricityGrid,
+                isOwnedByAssociation,
+            },
         });
     },
 
@@ -54,14 +91,15 @@ export const plotRepository = {
         return prisma.plot.findMany();
     },
 
-    async findAvailablePlots(): Promise<AvailablePlotsListFromDb> {
+    async findAvailablePlotsForAssignable(): Promise<AvailablePlotsListFromDb> {
         return prisma.plot.findMany({
             ...selectAvailablePlots,
+            where: { isLeasable: true },
             orderBy: { number: 'asc' },
         });
     },
 
     async findAllPlotDetails(): Promise<PlotDetailsListFromDb> {
-        return prisma.plot.findMany(plotDetailsSelect);
+        return prisma.plot.findMany(selectPlotDetails);
     },
 };

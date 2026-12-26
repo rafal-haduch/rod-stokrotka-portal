@@ -94,7 +94,7 @@ export default function UsersPanelView({
 
             <UsersTable
                 userList={userRows}
-                onDetails={openModal}
+                onRead={openModal}
                 onUpdate={openModal}
                 onDelete={openModal}
             />

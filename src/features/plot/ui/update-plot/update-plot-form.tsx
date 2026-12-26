@@ -1,6 +1,7 @@
 'use client';
 
 import { SaveIcon } from 'lucide-react';
+import { useState } from 'react';
 
 import { PlotDetails } from '@/features/plot/domain/plot-read-models';
 
@@ -12,6 +13,8 @@ interface UpdatePlotFormProps {
 }
 
 export function UpdatePlotForm({ plotData, onSubmit, loading, errorMsg }: UpdatePlotFormProps) {
+    const [isLeasable, setIsLeasable] = useState(plotData.isLeasable);
+
     return (
         <form
             onSubmit={onSubmit}
@@ -65,6 +68,65 @@ export function UpdatePlotForm({ plotData, onSubmit, loading, errorMsg }: Update
                         }
                         className="input-form w-full min-w-0"
                     />
+                    {/* --- Is Leasable --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isLeasable"
+                            type="checkbox"
+                            name="isLeasable"
+                            value="true"
+                            checked={isLeasable}
+                            onChange={(event) => setIsLeasable(event.currentTarget.checked)}
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="flex flex-col">
+                            <span className="font-medium">Działka przeznaczona do dzierżawy</span>
+                        </span>
+                    </label>
+                    {/* --- Note --- */}
+                    {!isLeasable && (
+                        <div className="sm:col-span-2">
+                            <label htmlFor="plotNote" className="mb-1 block text-sm font-medium">
+                                Opis terenu wspólnego (opcjonalnie)
+                            </label>
+                            <input
+                                id="plotNote"
+                                type="text"
+                                name="note"
+                                defaultValue={plotData.note ?? ''}
+                                maxLength={100}
+                                placeholder="Np. Parking górny, dom działkowca"
+                                className="input-form w-full min-w-0"
+                            />
+                            <p className="text-foreground-muted mt-1 text-xs">
+                                Maksymalnie 100 znaków.
+                            </p>
+                        </div>
+                    )}
+                    {/* --- Is Connected To Electricity Grid --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isConnectedToElectricityGrid"
+                            type="checkbox"
+                            name="isConnectedToElectricityGrid"
+                            value="true"
+                            defaultChecked={plotData.isConnectedToElectricityGrid}
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="font-medium">Podłączona do sieci energetycznej</span>
+                    </label>
+                    {/* --- Is Owned By Association --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isOwnedByAssociation"
+                            type="checkbox"
+                            name="isOwnedByAssociation"
+                            value="true"
+                            defaultChecked={plotData.isOwnedByAssociation}
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="font-medium">Należy do stowarzyszenia</span>
+                    </label>
                 </div>
                 {/* --- Info --- */}
                 <p className="text-foreground-muted mt-4 text-center text-xs sm:text-sm">

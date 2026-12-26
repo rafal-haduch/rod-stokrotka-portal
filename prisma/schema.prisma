@@ -63,9 +63,13 @@ model User {
 }
 
 model Plot {
-    id     Int      @id @default(autoincrement())
-    number String   @unique @db.VarChar(10)
-    area   Decimal? @db.Decimal(6, 2)
+    id                           Int      @id @default(autoincrement())
+    number                       String   @unique @db.VarChar(10)
+    area                         Decimal? @db.Decimal(6, 2)
+    isLeasable                   Boolean  @default(true) @map("is_leasable")
+    note                         String?  @db.VarChar(100)
+    isConnectedToElectricityGrid Boolean  @default(false) @map("is_connected_to_electricity_grid")
+    isOwnedByAssociation         Boolean  @default(true) @map("is_owned_by_association")
 
     createdAt DateTime  @default(now()) @map("created_at")
     updatedAt DateTime  @updatedAt @map("updated_at")

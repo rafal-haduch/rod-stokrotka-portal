@@ -16,14 +16,15 @@ import { CreatePlotModal } from '@/features/plot/ui/create-plot/create-plot-moda
 import { DeletePlotModal } from '@/features/plot/ui/delete-plot/delete-plot-modal';
 import { UpdatePlotModal } from '@/features/plot/ui/update-plot/update-plot-modal';
 import { PlotsTable } from '@/features/plot/ui/plots-panel/plots-table';
+import { ReadPlotModal } from '@/features/plot/ui/read-plot/read-plot-modal';
 
 interface PlotsPanelViewProps {
-    plotTableRows: PlotDetails[];
+    plotDetailsList: PlotDetails[];
 }
 
-export function PlotsPanelView({ plotTableRows }: PlotsPanelViewProps) {
+export function PlotsPanelView({ plotDetailsList }: PlotsPanelViewProps) {
     //NOTE: Copy plot table rows into state for local update after server action mutation.
-    const [plotRows, setPlotRows] = useState<PlotDetails[]>(plotTableRows);
+    const [plotRows, setPlotRows] = useState<PlotDetails[]>(plotDetailsList);
     const [activeModal, setActiveModal] = useState<CRUDModalType>(null);
     const [selectedPlot, setSelectedPlot] = useState<PlotDetails | null>(null);
 
@@ -42,6 +43,10 @@ export function PlotsPanelView({ plotTableRows }: PlotsPanelViewProps) {
             id: createdPlot.id,
             number: createdPlot.number,
             area: createdPlot.area,
+            isLeasable: createdPlot.isLeasable,
+            isConnectedToElectricityGrid: createdPlot.isConnectedToElectricityGrid,
+            isOwnedByAssociation: createdPlot.isOwnedByAssociation,
+            note: createdPlot.note,
         };
 
         setPlotRows((prev) => [newPlot, ...prev]);
@@ -52,6 +57,10 @@ export function PlotsPanelView({ plotTableRows }: PlotsPanelViewProps) {
             id: updatedPlot.id,
             number: updatedPlot.number,
             area: updatedPlot.area,
+            isLeasable: updatedPlot.isLeasable,
+            isConnectedToElectricityGrid: updatedPlot.isConnectedToElectricityGrid,
+            isOwnedByAssociation: updatedPlot.isOwnedByAssociation,
+            note: updatedPlot.note,
         };
 
         setPlotRows((prev) => prev.map((p) => (p.id === updatedPlot.id ? editedPlot : p)));
@@ -72,7 +81,12 @@ export function PlotsPanelView({ plotTableRows }: PlotsPanelViewProps) {
                 <PlusIcon aria-hidden="true" />
             </button>
 
-            <PlotsTable plotList={plotRows} onEdit={openModal} onDelete={openModal} />
+            <PlotsTable
+                plotList={plotRows}
+                onRead={openModal}
+                onEdit={openModal}
+                onDelete={openModal}
+            />
 
             {activeModal === 'create' && (
                 <CreatePlotModal
@@ -83,6 +97,14 @@ export function PlotsPanelView({ plotTableRows }: PlotsPanelViewProps) {
                         closeModal();
                         addPlotInTable(createdPlot);
                     }}
+                />
+            )}
+
+            {activeModal === 'read' && selectedPlot && (
+                <ReadPlotModal
+                    plot={selectedPlot}
+                    onClose={() => closeModal()}
+                    onRequestEdit={openModal}
                 />
             )}
 

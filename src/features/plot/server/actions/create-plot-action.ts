@@ -17,9 +17,9 @@ export async function createPlot(formData: FormData): Promise<ActionResult<Creat
         const session = await requireSessionOrThrow();
         requireAdminOrBoardRoleOrThrow(session.role);
 
-        const { number, area } = parseCreatePlotInput(formData);
+        const plotData = parseCreatePlotInput(formData);
 
-        const result = await plotRepository.create({ number, area });
+        const result = await plotRepository.create(plotData);
 
         revalidateTag('plots');
 

@@ -1,19 +1,27 @@
 'use client';
 
-import { PencilIcon, Trash2Icon } from 'lucide-react';
+import { PencilIcon, SearchIcon, Trash2Icon } from 'lucide-react';
 
+import { getBooleanLabel } from '@/utils/format-boolean-label';
 import { CRUDModalType } from '@/types/crud-modal';
 
-import { formatPlotCode } from '@/features/plot/domain/plot-utils';
 import { PlotDetails } from '@/features/plot/domain/plot-read-models';
 
 interface PlotsTableProps {
     plotList: PlotDetails[];
-    onEdit: (type: CRUDModalType, user: PlotDetails) => void;
-    onDelete: (type: CRUDModalType, user: PlotDetails) => void;
+    onRead: (type: CRUDModalType, plot: PlotDetails) => void;
+    onEdit: (type: CRUDModalType, plot: PlotDetails) => void;
+    onDelete: (type: CRUDModalType, plot: PlotDetails) => void;
 }
 
-export function PlotsTable({ plotList, onEdit, onDelete }: PlotsTableProps) {
+export function PlotsTable({ plotList, onEdit, onRead, onDelete }: PlotsTableProps) {
+    function handleRowClick(plot: PlotDetails) {
+        //NOTE: Tailwind's `md:` breakpoint - because the 'details' button in the table becomes visible starting from this point.
+        if (window.matchMedia('(min-width: 48rem)').matches) return;
+
+        onRead('read', plot);
+    }
+
     return (
         <table
             atia-label="Tabela działek w ogrodzie"
@@ -22,27 +30,52 @@ export function PlotsTable({ plotList, onEdit, onDelete }: PlotsTableProps) {
             <thead className="bg-table-background-head">
                 <tr>
                     <th>Numer</th>
-                    <th>Kod</th>
                     <th>Powierzchnia (m²)</th>
-                    <th>Edytuj</th>
+                    <th>Pod dzierżawę </th>
+                    <th className="hidden sm:table-cell">Prąd </th>
+                    <th className="hidden sm:table-cell">Własność stowarzyszenia</th>
+                    <th className="hidden md:table-cell">Szczegóły</th>
+                    <th className="hidden md:table-cell">Edytuj</th>
                     <th>Usuń</th>
                 </tr>
             </thead>
             <tbody>
                 {plotList.map((plotItem) => (
-                    <tr key={plotItem.id} className="hover:bg-theme-bg-secondary">
+                    <tr key={plotItem.id} onClick={() => handleRowClick(plotItem)}>
                         <td>{plotItem.number}</td>
-                        <td>{formatPlotCode(plotItem.number)}</td>
                         <td>
                             {plotItem.area !== null && plotItem.area !== undefined
                                 ? plotItem.area.toString()
                                 : '—'}
                         </td>
-                        <td className="px-4 align-middle">
+                        <td>{getBooleanLabel(plotItem.isLeasable)}</td>
+                        <td className="hidden sm:table-cell">
+                            {getBooleanLabel(plotItem.isConnectedToElectricityGrid)}
+                        </td>
+                        <td className="hidden sm:table-cell">
+                            {getBooleanLabel(plotItem.isOwnedByAssociation)}
+                        </td>
+                        <td className="hidden px-4 align-middle md:table-cell">
+                            <button
+                                type="button"
+                                title="Zobacz szczegóły działki"
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    onRead('read', plotItem);
+                                }}
+                                className="btn btn-md btn-in-table btn-action-primary"
+                            >
+                                <SearchIcon aria-hidden="true" />
+                            </button>
+                        </td>
+                        <td className="hidden px-4 align-middle md:table-cell">
                             <button
                                 type="button"
                                 title="Edytuj dane działki"
-                                onClick={() => onEdit('update', plotItem)}
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    onEdit('update', plotItem);
+                                }}
                                 className="btn btn-md btn-in-table btn-action-primary"
                             >
                                 <PencilIcon aria-hidden="true" />
@@ -52,7 +85,10 @@ export function PlotsTable({ plotList, onEdit, onDelete }: PlotsTableProps) {
                             <button
                                 type="button"
                                 title="Usuń działkę"
-                                onClick={() => onDelete('delete', plotItem)}
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    onDelete('delete', plotItem);
+                                }}
                                 className="btn btn-md btn-in-table btn-danger-action"
                             >
                                 <Trash2Icon aria-hidden="true" />

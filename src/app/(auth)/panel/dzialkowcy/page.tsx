@@ -1,7 +1,7 @@
 import { SEO } from '@/config/seo';
 
 import { getUserDetailsList } from '@/features/user/server/queries/get-user-details-list';
-import { getAvailablePlotOptions } from '@/features/plot/server/queries/get-available-plot-options';
+import { getAvailablePlotListForAssignable } from '@/features/plot/server/queries/get-available-plot-list-for-assignable';
 
 import UsersTableSection from '@/app/(auth)/panel/dzialkowcy/_components/users-table-section';
 import { getAssignableUserRoles } from '@/features/user/domain/user-utils';
@@ -15,7 +15,7 @@ export default async function UsersPanelPage() {
 
     const [userTableRows, availablePlots] = await Promise.all([
         getUserDetailsList(),
-        getAvailablePlotOptions(),
+        getAvailablePlotListForAssignable(),
     ]);
 
     const mappedUserTableRows = userTableRows.map((u) => ({
@@ -27,7 +27,7 @@ export default async function UsersPanelPage() {
     return (
         <UsersTableSection
             userTableRows={mappedUserTableRows}
-            plotOptions={availablePlots.plotOptions}
+            plotOptions={availablePlots.plotList}
             assignableRoles={assignableRoles}
         />
     );

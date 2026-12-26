@@ -8,19 +8,19 @@ import { UserDetails } from '@/features/user/domain/user-read-models';
 import { getUserRoleLabel } from '@/features/user/ui/user-role-labels';
 import { AssignedPlotsListToUser } from '@/features/user/ui/assigned-plots-list-to-user';
 
-interface Props {
+interface UsersTableProps {
     userList: UserDetails[];
-    onDetails: (type: CRUDModalType, user: UserDetails) => void;
+    onRead: (type: CRUDModalType, user: UserDetails) => void;
     onUpdate: (type: CRUDModalType, user: UserDetails) => void;
     onDelete: (type: CRUDModalType, user: UserDetails) => void;
 }
 
-export function UsersTable({ userList, onDetails, onUpdate, onDelete }: Props) {
+export function UsersTable({ userList, onRead, onUpdate, onDelete }: UsersTableProps) {
     function handleRowClick(user: UserDetails) {
         //NOTE: Tailwind's `md:` breakpoint - because the 'details' button in the table becomes visible starting from this point.
         if (window.matchMedia('(min-width: 48rem)').matches) return;
 
-        onDetails('read', user);
+        onRead('read', user);
     }
 
     return (
@@ -70,7 +70,7 @@ export function UsersTable({ userList, onDetails, onUpdate, onDelete }: Props) {
                                     title="Zobacz szczegóły konta"
                                     onClick={(event) => {
                                         event.stopPropagation();
-                                        onDetails('read', userItem);
+                                        onRead('read', userItem);
                                     }}
                                     className="btn btn-in-table btn-md btn-action-primary"
                                 >

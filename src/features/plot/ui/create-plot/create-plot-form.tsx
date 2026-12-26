@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { CirclePlusIcon } from 'lucide-react';
 
 interface CreatePlotFormProps {
@@ -9,6 +10,8 @@ interface CreatePlotFormProps {
 }
 
 export function CreatePlotForm({ onSubmit, loading, errorMsg }: CreatePlotFormProps) {
+    const [isLeasable, setIsLeasable] = useState(true);
+
     return (
         <form
             onSubmit={onSubmit}
@@ -54,6 +57,63 @@ export function CreatePlotForm({ onSubmit, loading, errorMsg }: CreatePlotFormPr
                         name="plotArea"
                         className="input-form w-full min-w-0"
                     />
+                    {/* --- Is Leasable --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isLeasable"
+                            type="checkbox"
+                            name="isLeasable"
+                            value="true"
+                            checked={isLeasable}
+                            onChange={(event) => setIsLeasable(event.currentTarget.checked)}
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="flex flex-col">
+                            <span className="font-medium">Działka przeznaczona do dzierżawy</span>
+                        </span>
+                    </label>
+                    {/* --- Note --- */}
+                    {!isLeasable && (
+                        <div className="sm:col-span-2">
+                            <label htmlFor="plotNote" className="mb-1 block text-sm font-medium">
+                                Opis terenu wspólnego (opcjonalnie)
+                            </label>
+                            <input
+                                id="plotNote"
+                                type="text"
+                                name="note"
+                                maxLength={100}
+                                placeholder="Np. Parking górny, dom działkowca"
+                                className="input-form w-full min-w-0"
+                            />
+                            <p className="text-foreground-muted mt-1 text-xs">
+                                Maksymalnie 100 znaków.
+                            </p>
+                        </div>
+                    )}
+                    {/* --- Is Connected To Electricity Grid --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isConnectedToElectricityGrid"
+                            type="checkbox"
+                            name="isConnectedToElectricityGrid"
+                            value="true"
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="font-medium">Podłączona do sieci energetycznej</span>
+                    </label>
+                    {/* --- Is Owned By Association --- */}
+                    <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">
+                        <input
+                            id="isOwnedByAssociation"
+                            type="checkbox"
+                            name="isOwnedByAssociation"
+                            value="true"
+                            defaultChecked
+                            className="h-5 w-5 shrink-0 accent-emerald-700"
+                        />
+                        <span className="font-medium">Należy do stowarzyszenia</span>
+                    </label>
                 </div>
             </fieldset>
             {/* --- Info --- */}

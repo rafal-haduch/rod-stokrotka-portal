@@ -1,13 +1,22 @@
 import { validateId } from '@/server/helpers/validate-id';
 
-import { validatePlotArea, validatePlotNumber } from '@/features/plot/server/plot-validations';
+import {
+    validatePlotArea,
+    validatePlotNote,
+    validatePlotNumber,
+} from '@/features/plot/server/plot-validations';
 
 // --- Create Plot ---
 
 export interface CreatePlotInput {
     number: string;
     area: number | null;
+    isLeasable: boolean;
+    note: string | null;
+    isConnectedToElectricityGrid: boolean;
+    isOwnedByAssociation: boolean;
 }
+
 /** Parses and validates form data for plot creation. */
 export function parseCreatePlotInput(formData: FormData): CreatePlotInput {
     const numberRow = formData.get('plotNumber');
@@ -15,10 +24,18 @@ export function parseCreatePlotInput(formData: FormData): CreatePlotInput {
 
     const number = validatePlotNumber(numberRow);
     const area = validatePlotArea(areaRaw);
+    const isLeasable = formData.get('isLeasable') === 'true';
+    const note = isLeasable ? null : validatePlotNote(formData.get('note'));
+    const isConnectedToElectricityGrid = formData.get('isConnectedToElectricityGrid') === 'true';
+    const isOwnedByAssociation = formData.get('isOwnedByAssociation') === 'true';
 
     return {
         number,
         area,
+        isLeasable,
+        note,
+        isConnectedToElectricityGrid,
+        isOwnedByAssociation,
     };
 }
 
@@ -28,6 +45,10 @@ export interface UpdatePlotInput {
     id: number;
     plotNumber: string;
     area: number | null;
+    isLeasable: boolean;
+    note: string | null;
+    isConnectedToElectricityGrid: boolean;
+    isOwnedByAssociation: boolean;
 }
 
 /** Parses and validates form data for plot updates. */
@@ -39,11 +60,19 @@ export function parseUpdatePlotInput(formData: FormData): UpdatePlotInput {
     const id = validateId(idRaw);
     const plotNumber = validatePlotNumber(plotNumberRaw);
     const area = validatePlotArea(areaRaw);
+    const isLeasable = formData.get('isLeasable') === 'true';
+    const note = isLeasable ? null : validatePlotNote(formData.get('note'));
+    const isConnectedToElectricityGrid = formData.get('isConnectedToElectricityGrid') === 'true';
+    const isOwnedByAssociation = formData.get('isOwnedByAssociation') === 'true';
 
     return {
         id,
         plotNumber,
         area,
+        isLeasable,
+        note,
+        isConnectedToElectricityGrid,
+        isOwnedByAssociation,
     };
 }
 

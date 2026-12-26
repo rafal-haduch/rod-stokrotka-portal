@@ -65,3 +65,14 @@ export function validatePlotArea(value: unknown): number | null {
 
     return normalized;
 }
+
+/** Trims and validates an optional note describing a non-leasable plot. */
+export function validatePlotNote(value: unknown): string | null {
+    if (value === null) return null;
+    if (typeof value !== 'string') throw new DomainError(ErrorCode.INVALID_INPUT);
+
+    const normalized = value.trim();
+    if (normalized.length > 100) throw new DomainError(ErrorCode.INVALID_INPUT);
+
+    return normalized || null;
+}

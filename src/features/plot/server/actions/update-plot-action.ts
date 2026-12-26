@@ -17,9 +17,9 @@ export async function updatePlot(formData: FormData): Promise<ActionResult<Updat
         const session = await requireSessionOrThrow();
         requireAdminOrBoardRoleOrThrow(session.role);
 
-        const { id, plotNumber, area } = parseUpdatePlotInput(formData);
+        const { id, plotNumber, ...plotData } = parseUpdatePlotInput(formData);
 
-        const result = await plotRepository.update({ id, number: plotNumber, area });
+        const result = await plotRepository.update({ id, number: plotNumber, ...plotData });
 
         revalidateTag('plots');
         //REVIEW: shoud revalidate user tag?
