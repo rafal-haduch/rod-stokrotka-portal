@@ -102,4 +102,26 @@ export const plotRepository = {
     async findAllPlotDetails(): Promise<PlotDetailsListFromDb> {
         return prisma.plot.findMany(selectPlotDetails);
     },
+
+    async findUserNamesAssignedToPlotByPlotId(id: number) {
+        return prisma.plot.findUnique({
+            where: { id },
+            select: {
+                number: true,
+                members: {
+                    where: {
+                        user: { deletedAt: null },
+                    },
+                    select: {
+                        user: {
+                            select: {
+                                firstName: true,
+                                lastName: true,
+                            },
+                        },
+                    },
+                },
+            },
+        });
+    },
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { pln } from '@/utils/format-price-pln';
+import { formatPrice } from '@/utils/format-price-pln';
 
 import { dataForFeeSchedule } from '@/content/fees';
 import { MEMBERSHIP_FEE, RATE_PER_M2, WASTE_FEE } from '@/data/fee-rates';
@@ -41,11 +41,13 @@ export default function CurrentAnnualFeesTable() {
                                 >
                                     <td className="px-3 py-1">{row.plotNumber}</td>
                                     <td className="px-3 py-1">{row.plotArea} m²</td>
-                                    <td className="px-3 py-1">{pln(areaCost)}</td>
-                                    <td className="px-3 py-1">{pln(WASTE_FEE)}</td>
-                                    <td className="px-3 py-1">{pln(MEMBERSHIP_FEE)}</td>
-                                    <td className="px-3 py-1">{pln(energy)}</td>
-                                    <td className="px-3 py-1 font-semibold">{pln(total)}</td>
+                                    <td className="px-3 py-1">{formatPrice(areaCost)}</td>
+                                    <td className="px-3 py-1">{formatPrice(WASTE_FEE)}</td>
+                                    <td className="px-3 py-1">{formatPrice(MEMBERSHIP_FEE)}</td>
+                                    <td className="px-3 py-1">{formatPrice(energy)}</td>
+                                    <td className="px-3 py-1 font-semibold">
+                                        {formatPrice(total)}
+                                    </td>
                                 </tr>
                             );
                         })}

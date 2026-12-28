@@ -6,7 +6,7 @@ import { getPlotDetailsList } from '@/features/plot/server/queries/get-plot-deta
 
 export const metadata = SEO.PANEL_PLOTS;
 
-export default async function CMSPlotsPage() {
+export default async function PlotsPanelPage() {
     const plotDetailsList = await getPlotDetailsList();
 
     return <PlotsTableSection plotDetailsList={plotDetailsList} />;

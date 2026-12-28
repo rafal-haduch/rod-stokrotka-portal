@@ -1,0 +1,35 @@
+import 'server-only';
+
+import { unstable_cache } from 'next/cache';
+
+import { requireSessionOrThrow } from '@/server/authorization/require-session';
+import { requireAdminOrBoardRoleOrThrow } from '@/server/authorization/require-admin-or-board-role';
+
+import { GetAnnualFeesDetailsListResponse } from '@/features/annual-fees/server/annual-fees-api-response';
+import { annualFeesRepository } from '@/features/annual-fees/infrastructure/annual-fees-repository';
+import { mapToAnnualFeesDetailsList } from '@/features/annual-fees/server/annual-fees-mappers';
+
+const getCachedAnnualFeesDetailsList = unstable_cache(
+    async () => {
+        const result = await annualFeesRepository.findAllAnnualFeesDetails();
+        return mapToAnnualFeesDetailsList(result);
+    },
+    ['annual-fees-table-rows'],
+    {
+        revalidate: 60 * 60 * 24 * 30, // 30 days
+        tags: ['annual-fees'],
+    }
+);
+
+/**
+ * Returns plot details for the plots table in the management panel.
+ *
+ * The returned data is cached.
+ *  @see {@link getCachedAnnualFeesDetailsList}
+ */
+export async function getAnnualFeesDetailsList(): Promise<GetAnnualFeesDetailsListResponse> {
+    const session = await requireSessionOrThrow();
+    requireAdminOrBoardRoleOrThrow(session.role);
+
+    return getCachedAnnualFeesDetailsList();
+}

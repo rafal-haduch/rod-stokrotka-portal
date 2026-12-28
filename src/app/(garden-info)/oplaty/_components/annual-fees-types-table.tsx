@@ -1,4 +1,4 @@
-import { pln } from '@/utils/format-price-pln';
+import { formatPrice } from '@/utils/format-price-pln';
 
 import { MEMBERSHIP_FEE, RATE_PER_M2, WASTE_FEE } from '@/data/fee-rates';
 
@@ -8,9 +8,9 @@ interface AnnualFeeItem {
 }
 
 export const annualFeeItems: readonly AnnualFeeItem[] = [
-    { label: 'Powierzchnia działki', amount: `${pln(RATE_PER_M2)} / m²` },
-    { label: 'Wywóz nieczystości', amount: `${pln(WASTE_FEE)}` },
-    { label: 'Składka członkowska', amount: `${pln(MEMBERSHIP_FEE)}` },
+    { label: 'Powierzchnia działki', amount: `${formatPrice(RATE_PER_M2)} / m²` },
+    { label: 'Wywóz nieczystości', amount: `${formatPrice(WASTE_FEE)}` },
+    { label: 'Składka członkowska', amount: `${formatPrice(MEMBERSHIP_FEE)}` },
     { label: 'Energia elektryczna', amount: 'według zużycia' },
 ];
 

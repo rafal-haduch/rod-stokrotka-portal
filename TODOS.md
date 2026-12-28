@@ -4,7 +4,9 @@
 
 - add: payments feature
 
-- add permissions
+- add: permissions
+
+- add logs (conole.warn(), console.error() on vercel?)
 
 # REVIEWS:
 

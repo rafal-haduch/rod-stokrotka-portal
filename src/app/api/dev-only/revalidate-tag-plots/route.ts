@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
         await revalidateTag('plots');
         return NextResponse.json({ revalidated: true });
     } catch (err) {
-        console.error('Failed to revalidate users tag:', err);
+        console.error('Failed to revalidate plots tag:', err);
         return NextResponse.json({ revalidated: false, error: String(err) }, { status: 500 });
     }
 }

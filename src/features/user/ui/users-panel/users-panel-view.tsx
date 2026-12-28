@@ -82,7 +82,7 @@ export default function UsersPanelView({
     };
 
     return (
-        <div>
+        <>
             <button
                 type="button"
                 title="Dodaj nowe konto działkowca"
@@ -143,6 +143,6 @@ export default function UsersPanelView({
                     }}
                 />
             )}
-        </div>
+        </>
     );
 }

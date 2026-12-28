@@ -1,23 +1,15 @@
-export default async function CMSFeesPage() {
-    return (
-        <section>
-            <h2>Tabela opłat</h2>
+import AnnualFeesTableSection from '@/app/(auth)/panel/oplaty/_components/annual-fees-table-section';
+import { getAnnualFeesDetailsList } from '@/features/annual-fees/server/queries/get-annual-fees-details-list';
+import { getplotsWhichFeeCanBeAssigned } from '@/features/annual-fees/server/queries/get-plots-which-fee-can-be-assigned';
 
-            <table className="w-full text-xs md:text-sm lg:text-lg">
-                <thead>
-                    <tr>
-                        <th>Rok</th>
-                        <th>Działka</th>
-                        <th>Status</th>
-                        <th>Pełna kwota</th>
-                        <th>Powierzchnia</th>
-                        <th>Nieczystości</th>
-                        <th>Składka</th>
-                        <th>Energia</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </section>
+export default async function AnnualFeesPanelPage() {
+    const feeDetailsList = await getAnnualFeesDetailsList();
+    const plotsWhichFeeCanBeAssigned = await getplotsWhichFeeCanBeAssigned();
+
+    return (
+        <AnnualFeesTableSection
+            feeDetailsList={feeDetailsList}
+            plotsWhichFeeCanBeAssigned={plotsWhichFeeCanBeAssigned}
+        />
     );
 }

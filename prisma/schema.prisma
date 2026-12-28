@@ -99,14 +99,15 @@ model UserPlot {
 }
 
 model Fee {
-    id             Int      @id @default(autoincrement())
-    plotId         Int      @map("plot_id")
-    year           Int
-    paid           Boolean  @default(false)
-    plotAreaFee    Decimal  @map("plot_area_fee") @db.Decimal(10, 2)
-    wasteFee       Decimal  @map("waste_fee") @db.Decimal(10, 2)
-    membershipFee  Decimal  @map("membership_fee") @db.Decimal(10, 2)
-    electricityFee Decimal? @map("electricity_fee") @db.Decimal(10, 2)
+    id                          Int      @id @default(autoincrement())
+    year                        Int
+    plotId                      Int      @map("plot_id")
+    payerNamesSnapshot          String   @default("") @map("payer_names_snapshot") @db.Text
+    plotAreaFee                 Decimal  @map("plot_area_fee") @db.Decimal(10, 2)
+    wasteFee                    Decimal  @map("waste_fee") @db.Decimal(10, 2)
+    membershipFee               Decimal  @map("membership_fee") @db.Decimal(10, 2)
+    electricityFee              Decimal? @map("electricity_fee") @db.Decimal(10, 2)
+    isExemptFromObligationToPay Boolean  @default(false) @map("is_exempt_from_obligation_to_pay")
 
     createdAt DateTime  @default(now()) @map("created_at")
     updatedAt DateTime  @updatedAt @map("updated_at")
