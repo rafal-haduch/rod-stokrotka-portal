@@ -10,7 +10,7 @@ import {
 
 export interface CreatePlotInput {
     number: string;
-    area: number | null;
+    area: number;
     isLeasable: boolean;
     note: string | null;
     isConnectedToElectricityGrid: boolean;
@@ -44,7 +44,7 @@ export function parseCreatePlotInput(formData: FormData): CreatePlotInput {
 export interface UpdatePlotInput {
     id: number;
     plotNumber: string;
-    area: number | null;
+    area: number;
     isLeasable: boolean;
     note: string | null;
     isConnectedToElectricityGrid: boolean;

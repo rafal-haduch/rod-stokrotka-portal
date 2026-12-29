@@ -1,12 +1,15 @@
 'use clienat';
 
+import { useState } from 'react';
+
+import { safeAction, SafeActionResult } from '@/lib/safe-action';
 import Modal from '@/components/ui/modal';
+
+import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
+
 import { createAnnualFee } from '@/features/annual-fees/server/actions/create-annual-fee-action';
 import { CreatedAnnualFeeResponse } from '@/features/annual-fees/server/annual-fees-api-response';
 import CreateAnnualFeeForm from '@/features/annual-fees/ui/create-annual-fee/create-annual-fee-form';
-import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
-import { safeAction, SafeActionResult } from '@/lib/safe-action';
-import { useState } from 'react';
 
 interface CreateAnnualFeeModalProps {
     year: number;
@@ -42,6 +45,7 @@ export default function CreateAnnualFeeModal({
     }
 
     const errorMsg = !result?.success && result?.errorMsg ? result.errorMsg : null;
+
     return (
         <Modal isOpen onClose={() => onClose()} ariaLabelledBy="">
             <CreateAnnualFeeForm

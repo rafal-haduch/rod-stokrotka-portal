@@ -55,7 +55,8 @@ export function UpdatePlotForm({ plotData, onSubmit, loading, errorMsg }: Update
                         htmlFor="plotArea"
                         className="text-sm font-medium sm:justify-self-end sm:pt-2"
                     >
-                        Powierzchnia
+                        <span aria-hidden="true">*</span> Powierzchnia{' '}
+                        <span className="sr-only">(wymagane)</span>
                     </label>
                     <input
                         id="plotArea"
@@ -66,6 +67,7 @@ export function UpdatePlotForm({ plotData, onSubmit, loading, errorMsg }: Update
                                 ? plotData.area
                                 : ''
                         }
+                        required
                         className="input-form w-full min-w-0"
                     />
                     {/* --- Is Leasable --- */}

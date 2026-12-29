@@ -1,9 +1,7 @@
-import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
-
 export interface AnnualFeeDetails {
     id: number;
     year: number;
-    plot: PlotMinimalReference;
+    plotId: number;
     payerNames: string;
     isExemptFromObligationToPay: boolean;
     plotAreaFee: number;

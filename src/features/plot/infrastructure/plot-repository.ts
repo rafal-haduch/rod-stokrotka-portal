@@ -9,7 +9,7 @@ import {
 
 interface CreatePlotData {
     number: string;
-    area: number | null;
+    area: number;
     isLeasable: boolean;
     note: string | null;
     isConnectedToElectricityGrid: boolean;
@@ -19,7 +19,7 @@ interface CreatePlotData {
 interface UpdatePlotData {
     id: number;
     number: string;
-    area: number | null;
+    area: number;
     isLeasable: boolean;
     note: string | null;
     isConnectedToElectricityGrid: boolean;

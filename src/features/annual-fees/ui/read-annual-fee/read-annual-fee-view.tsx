@@ -1,15 +1,17 @@
-import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
-import { CRUDModalType } from '@/types/crud-modal';
-import { getBooleanLabel } from '@/utils/format-boolean-label';
-import { formatPrice } from '@/utils/format-price-pln';
 import { PencilIcon } from 'lucide-react';
 
-interface UserDetailsViewProps {
+import { getBooleanLabel } from '@/utils/format-boolean-label';
+import { formatPrice } from '@/utils/format-price-pln';
+import { CRUDModalType } from '@/types/crud-modal';
+
+import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
+
+interface ReadAnnualFeeViewProps {
     annualFee: AnnualFeeDetails;
     onRequestEdit: (type: CRUDModalType, annualFee: AnnualFeeDetails) => void;
 }
 
-export default function ReadAnnualFeeView({ annualFee, onRequestEdit }: UserDetailsViewProps) {
+export default function ReadAnnualFeeView({ annualFee, onRequestEdit }: ReadAnnualFeeViewProps) {
     console.log(
         annualFee.plotAreaFee +
             annualFee.wasteFee +
@@ -24,7 +26,7 @@ export default function ReadAnnualFeeView({ annualFee, onRequestEdit }: UserDeta
 
             <dl className="divide-surface-border/40 border-surface-border divide-y rounded-2xl border-2 px-4 text-sm sm:px-5">
                 <Field term="Opłata za rok:">{annualFee.year}</Field>
-                <Field term="Numer działki:">{annualFee.plot.number}</Field>
+                <Field term="Numer działki:">{annualFee.plotId}</Field>
                 <Field term="Przypisani płatnicy:">{annualFee.payerNames}</Field>
                 <Field term="Zwolniona z obowiązku do zapłaty:">
                     {getBooleanLabel(annualFee.isExemptFromObligationToPay)}

@@ -1,23 +1,25 @@
 'use client';
 
-import { useState } from 'react';
-
-import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
-import { CRUDModalType } from '@/types/crud-modal';
-import { PlusIcon, SparklesIcon } from 'lucide-react';
-import { AnnualFeesTable } from '@/features/annual-fees/ui/annual-fees-panel/annual-fees-table';
-import GenerateAnnualFeesListModal from '@/features/annual-fees/ui/create-annual-fee/generate-annual-fees-list-modal';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import CreateAnnualFeeModal from '@/features/annual-fees/ui/create-annual-fee/create-annual-fee-modal';
+import { PlusIcon, SparklesIcon } from 'lucide-react';
+
+import { CRUDModalType } from '@/types/crud-modal';
+
+import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
+
 import {
     CreatedAnnualFeeResponse,
     DeletedAnnualFeeResponse,
     UpdatedAnnualFeeResponse,
 } from '@/features/annual-fees/server/annual-fees-api-response';
+import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
+import { AnnualFeesTable } from '@/features/annual-fees/ui/annual-fees-panel/annual-fees-table';
+import GenerateAnnualFeesModal from '@/features/annual-fees/ui/create-annual-fee/generate-annual-fees-modal';
+import CreateAnnualFeeModal from '@/features/annual-fees/ui/create-annual-fee/create-annual-fee-modal';
 import ReadAnnualFeeModal from '@/features/annual-fees/ui/read-annual-fee/read-annual-fee-modal';
 import UpdateAnnualFeeModal from '@/features/annual-fees/ui/update-annual-fee/update-annual-fee-modal';
 import DeleteAnnualFeeModal from '@/features/annual-fees/ui/delete-annual-fee/delete-annual-fee-modal';
-import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
 
 interface AnnualFeesPanelViewProps {
     annualFeeDetailsList: AnnualFeeDetails[];
@@ -36,6 +38,10 @@ export default function AnnualFeesPanelView({
     const [isGenerateModalActive, setIsGenerateModalActive] = useState(false);
     const [selectedYear, setSelectedYear] = useState<number | null>(new Date().getFullYear());
 
+    useEffect(() => {
+        setAnnualFeeRows(annualFeeDetailsList);
+    }, [annualFeeDetailsList]);
+
     const availableYears = [...new Set(annualFeeDetailsList.map((fee) => fee.year))].sort(
         (a, b) => b - a
     );
@@ -44,9 +50,24 @@ export default function AnnualFeesPanelView({
             ? selectedYear
             : (availableYears[0] ?? null);
     const filteredAnnualFees =
-        displayedYear === null
-            ? []
-            : annualFeeDetailsList.filter((fee) => fee.year === displayedYear);
+        displayedYear === null ? [] : annualFeeRows.filter((fee) => fee.year === displayedYear);
+    const currentYear = new Date().getFullYear();
+    const eligiblePlotIds = new Set(plotsWhichFeeCanBeAssigned.map((plot) => plot.id));
+    const currentYearFeePlotIds = new Set(
+        annualFeeRows
+            .filter((fee) => fee.year === currentYear && eligiblePlotIds.has(fee.plotId))
+            .map((fee) => fee.plotId)
+    );
+    const missingCurrentYearFees = plotsWhichFeeCanBeAssigned.filter(
+        (plot) => !currentYearFeePlotIds.has(plot.id)
+    ).length;
+    const currentYearFeeCount = currentYearFeePlotIds.size;
+    const listAction =
+        plotsWhichFeeCanBeAssigned.length > 0 && currentYearFeeCount === 0
+            ? 'generate'
+            : currentYearFeeCount > 0 && missingCurrentYearFees > 0
+              ? 'complete'
+              : null;
 
     const openModal = (type: CRUDModalType, annualFee?: AnnualFeeDetails) => {
         setSelectedAnnualFee(annualFee ?? null);
@@ -61,7 +82,7 @@ export default function AnnualFeesPanelView({
         const newAnnualFee: AnnualFeeDetails = {
             id: createdAnnualFee.id,
             year: createdAnnualFee.year,
-            plot: createdAnnualFee.plot,
+            plotId: createdAnnualFee.plotId,
             payerNames: createdAnnualFee.payerNames,
             isExemptFromObligationToPay: createdAnnualFee.isExemptFromObligationToPay,
             plotAreaFee: createdAnnualFee.plotAreaFee,
@@ -77,7 +98,7 @@ export default function AnnualFeesPanelView({
         const editedAnnualFee: AnnualFeeDetails = {
             id: updatedAnnualFee.id,
             year: updatedAnnualFee.year,
-            plot: updatedAnnualFee.plot,
+            plotId: updatedAnnualFee.plotId,
             payerNames: updatedAnnualFee.payerNames,
             isExemptFromObligationToPay: updatedAnnualFee.isExemptFromObligationToPay,
             plotAreaFee: updatedAnnualFee.plotAreaFee,
@@ -97,15 +118,23 @@ export default function AnnualFeesPanelView({
 
     return (
         <>
-            {!availableYears.includes(new Date().getFullYear()) && (
+            {listAction && (
                 <button
                     type="button"
-                    title="Wygeneruj nową listę rocznych opłat na bieżący sezon"
+                    title={
+                        listAction === 'generate'
+                            ? 'Wygeneruj pełną listę rocznych opłat na bieżący sezon'
+                            : `Uzupełnij listę o ${missingCurrentYearFees} brakujących opłat`
+                    }
                     onClick={() => setIsGenerateModalActive(true)}
                     className="btn btn-lg btn-action-primary mx-auto mb-4"
                 >
-                    Wygeneruj listę
-                    <SparklesIcon aria-hidden="true" />
+                    {listAction === 'generate' ? 'Wygeneruj pełną listę' : 'Uzupełnij listę'}
+                    {listAction === 'generate' ? (
+                        <SparklesIcon aria-hidden="true" />
+                    ) : (
+                        <PlusIcon aria-hidden="true" />
+                    )}
                 </button>
             )}
 
@@ -142,12 +171,13 @@ export default function AnnualFeesPanelView({
             <AnnualFeesTable
                 annualFeesList={filteredAnnualFees}
                 onRead={openModal}
-                onEdit={openModal}
+                onUpdate={openModal}
                 onDelete={openModal}
             />
 
             {isGenerateModalActive && (
-                <GenerateAnnualFeesListModal
+                <GenerateAnnualFeesModal
+                    mode={listAction === 'complete' ? 'complete' : 'generate'}
                     onClose={() => setIsGenerateModalActive(false)}
                     onGenerated={(result) => {
                         setSelectedYear(result.year);
@@ -181,7 +211,7 @@ export default function AnnualFeesPanelView({
             {activeModal === 'update' && selectedAnnualFee && (
                 <UpdateAnnualFeeModal
                     annualFee={selectedAnnualFee}
-                    plotsWhichFeeCanBeAssigned={[]}
+                    plotsWhichFeeCanBeAssigned={plotsWhichFeeCanBeAssigned}
                     onClose={() => closeModal()}
                     onAnnualFeeUpdated={(updatedAnnualFeeRow: UpdatedAnnualFeeResponse) => {
                         closeModal();

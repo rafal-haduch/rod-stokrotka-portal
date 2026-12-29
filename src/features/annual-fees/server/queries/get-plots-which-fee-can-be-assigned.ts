@@ -21,7 +21,7 @@ const getCachedPlotsWhichFeeCanBeAssigned = unstable_cache(
 );
 
 /**
- * Returns plot details for the plots table in the management panel.
+ * Returns list of plots which fee can be assigned for the create/update annual fee components in the management panel.
  *
  * The returned data is cached.
  *  @see {@link getCachedPlotsWhichFeeCanBeAssigned}

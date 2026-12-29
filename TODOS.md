@@ -1,6 +1,6 @@
 # TODOS:
 
-- add: fees feature
+- add: fees feature (fix plotId in UI, add delete)
 
 - add: payments feature
 

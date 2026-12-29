@@ -1,11 +1,12 @@
 import { SEO } from '@/config/seo';
 
-import { getUserDetailsList } from '@/features/user/server/queries/get-user-details-list';
+import { requireSessionOrRedirect } from '@/server/authorization/require-session';
+
 import { getAvailablePlotListForAssignable } from '@/features/plot/server/queries/get-available-plot-list-for-assignable';
+import { getUserDetailsList } from '@/features/user/server/queries/get-user-details-list';
+import { getAssignableUserRoles } from '@/features/user/domain/user-utils';
 
 import UsersTableSection from '@/app/(auth)/panel/dzialkowcy/_components/users-table-section';
-import { getAssignableUserRoles } from '@/features/user/domain/user-utils';
-import { requireSessionOrRedirect } from '@/server/authorization/require-session';
 
 export const metadata = SEO.PANEL_USERS;
 

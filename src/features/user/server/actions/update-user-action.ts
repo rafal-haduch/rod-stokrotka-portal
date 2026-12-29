@@ -41,6 +41,9 @@ export async function updateUser(formData: FormData): Promise<ActionResult<Updat
         });
 
         revalidateTag('users');
+        if (leasePlotIds.length > 0 || jointlyUsedPlotIds.length > 0) {
+            revalidateTag('available-plots-for-assignable-fee');
+        }
 
         return {
             success: true,

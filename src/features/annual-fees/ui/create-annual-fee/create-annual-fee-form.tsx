@@ -1,6 +1,7 @@
+import { PlusIcon } from 'lucide-react';
+
 import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
 import { PlotSelect } from '@/features/plot/ui/plot-select';
-import { PlusIcon } from 'lucide-react';
 
 interface CreateAnnualFeeFormProps {
     year: number;
@@ -109,14 +110,12 @@ export default function CreateAnnualFeeForm({
                         htmlFor="electricityFee"
                         className="text-sm font-medium sm:justify-self-end sm:pt-2"
                     >
-                        <span aria-hidden="true">*</span> Opłata za prąd{' '}
-                        <span className="sr-only">(wymagane)</span>
+                        Opłata za prąd
                     </label>
                     <input
                         id="electricityFee"
                         type="number"
                         name="electricityFee"
-                        required
                         className="input-form w-full min-w-0"
                     />
                     <label className="bg-theme-bg-primary border-surface-border hover:border-foreground-brand-primary-accent focus-within:ring-foreground-brand-primary-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-within:ring-2 sm:col-span-2">

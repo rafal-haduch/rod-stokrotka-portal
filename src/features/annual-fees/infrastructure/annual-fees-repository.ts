@@ -15,6 +15,18 @@ interface CreateAnnualFeeData {
     isExemptFromObligationToPay: boolean;
 }
 
+interface UpdateAnnualFeeData {
+    feeId: number;
+    year: number;
+    plotId: number;
+    payerNames: string;
+    plotAreaFee: number;
+    membershipFee: number;
+    wasteFee: number;
+    electricityFee: number | null;
+    isExemptFromObligationToPay: boolean;
+}
+
 interface GenerateAnnualFeeListData {
     plotId: number;
     year: number;
@@ -49,9 +61,47 @@ export const annualFeesRepository = {
         });
     },
 
+    async update({
+        feeId,
+        year,
+        plotId,
+        payerNames,
+        plotAreaFee,
+        membershipFee,
+        wasteFee,
+        electricityFee,
+        isExemptFromObligationToPay,
+    }: UpdateAnnualFeeData) {
+        return prisma.fee.update({
+            where: { id: feeId },
+            data: {
+                year,
+                plotId,
+                payerNamesSnapshot: payerNames,
+                plotAreaFee,
+                membershipFee,
+                wasteFee,
+                electricityFee,
+                isExemptFromObligationToPay,
+            },
+        });
+    },
+
     async findPlotsForAnnualFeesGeneration() {
         return prisma.plot.findMany({
-            where: { deletedAt: null, isLeasable: true },
+            where: {
+                deletedAt: null,
+                isLeasable: true,
+                members: {
+                    some: {
+                        user: {
+                            is: {
+                                deletedAt: null,
+                            },
+                        },
+                    },
+                },
+            },
             select: {
                 id: true,
                 number: true,
@@ -77,6 +127,10 @@ export const annualFeesRepository = {
 
     async createMany(data: GenerateAnnualFeeListData[]) {
         return prisma.fee.createMany({ data });
+    },
+
+    async createManyMissing(data: GenerateAnnualFeeListData[]) {
+        return prisma.fee.createMany({ data, skipDuplicates: true });
     },
 
     async findAllAnnualFeesDetails(): Promise<AnnualFeesDetailsListFromDb> {

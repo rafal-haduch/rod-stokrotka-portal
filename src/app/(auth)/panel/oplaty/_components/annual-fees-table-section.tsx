@@ -1,8 +1,10 @@
 import PageSection, { PAGE_SECTION_PRESETS } from '@/components/layout/page-section';
 import DecorativeLine from '@/components/layout/decorative-line';
+
+import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
+
 import AnnualFeesPanelView from '@/features/annual-fees/ui/annual-fees-panel/annual-fees-panel-view';
 import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
-import { PlotMinimalReference } from '@/features/plot/domain/plot-types';
 
 interface AnnualFeesTableSectionProps {
     feeDetailsList: AnnualFeeDetails[];

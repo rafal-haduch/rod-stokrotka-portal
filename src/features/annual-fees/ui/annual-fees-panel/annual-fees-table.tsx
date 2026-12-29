@@ -2,22 +2,21 @@
 
 import { PencilIcon, SearchIcon, Trash2Icon } from 'lucide-react';
 
+import { formatPrice } from '@/utils/format-price-pln';
 import { CRUDModalType } from '@/types/crud-modal';
 
 import { AnnualFeeDetails } from '@/features/annual-fees/domain/annual-fees-read-models';
-import { getBooleanLabel } from '@/utils/format-boolean-label';
-import { formatPrice } from '@/utils/format-price-pln';
 
 interface AnnualFeesTableProps {
     annualFeesList: AnnualFeeDetails[];
     onRead: (type: CRUDModalType, annualFee: AnnualFeeDetails) => void;
-    onEdit: (type: CRUDModalType, annualFee: AnnualFeeDetails) => void;
+    onUpdate: (type: CRUDModalType, annualFee: AnnualFeeDetails) => void;
     onDelete: (type: CRUDModalType, annualFee: AnnualFeeDetails) => void;
 }
 
 export function AnnualFeesTable({
     annualFeesList,
-    onEdit,
+    onUpdate,
     onRead,
     onDelete,
 }: AnnualFeesTableProps) {
@@ -47,7 +46,7 @@ export function AnnualFeesTable({
             <tbody>
                 {annualFeesList.map((annualFeeItem) => (
                     <tr key={annualFeeItem.id} onClick={() => handleRowClick(annualFeeItem)}>
-                        <td>{annualFeeItem.plot.number}</td>
+                        <td>{annualFeeItem.plotId}</td>
                         <td>{annualFeeItem.payerNames}</td>
                         <td>{annualFeeItem.electricityFee ? annualFeeItem.electricityFee : ''}</td>
                         <td>
@@ -61,7 +60,7 @@ export function AnnualFeesTable({
                         <td className="hidden px-4 align-middle md:table-cell">
                             <button
                                 type="button"
-                                title="Zobacz szczegóły działki"
+                                title="Zobacz szczegóły opłaty"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     onRead('read', annualFeeItem);
@@ -74,10 +73,10 @@ export function AnnualFeesTable({
                         <td className="hidden px-4 align-middle md:table-cell">
                             <button
                                 type="button"
-                                title="Edytuj dane działki"
+                                title="Edytuj dane opłaty"
                                 onClick={(event) => {
                                     event.stopPropagation();
-                                    onEdit('update', annualFeeItem);
+                                    onUpdate('update', annualFeeItem);
                                 }}
                                 className="btn btn-md btn-in-table btn-action-primary"
                             >
@@ -87,7 +86,7 @@ export function AnnualFeesTable({
                         <td className="px-4 align-middle">
                             <button
                                 type="button"
-                                title="Usuń działkę"
+                                title="Usuń opłatę"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     onDelete('delete', annualFeeItem);

@@ -22,7 +22,7 @@ const getCachedAnnualFeesDetailsList = unstable_cache(
 );
 
 /**
- * Returns plot details for the plots table in the management panel.
+ * Returns annual fee details for the annual fees table in the management panel.
  *
  * The returned data is cached.
  *  @see {@link getCachedAnnualFeesDetailsList}

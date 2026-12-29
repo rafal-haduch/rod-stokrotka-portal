@@ -1,3 +1,4 @@
+import { validatePayerNames } from '@/features/annual-fees/server/fee-validations';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { validateCheckbox } from '@/server/helpers/validate-checkbox';
@@ -61,6 +62,43 @@ export function parseCreateAnnualFeeInput(formData: FormData) {
     return {
         year,
         plotId,
+        plotAreaFee,
+        membershipFee,
+        wasteFee,
+        electricityFee,
+        isExemptFromObligationToPay,
+    };
+}
+
+export function parseUpdateAnnualFeeInput(formData: FormData) {
+    const feeIdRaw = formData.get('id');
+    const yearRaw = formData.get('year');
+    const plotIdRaw = formData.get('plotId');
+    const payerNamesRaw = formData.get('payerNames');
+    const plotAreaFeeRaw = formData.get('plotAreaFee');
+    const membershipFeeRaw = formData.get('membershipFee');
+    const wasteFeeRaw = formData.get('wasteFee');
+    const electricityFeeRaw = formData.get('electricityFee');
+    const isExemptFromObligationToPayRaw = formData.get('isExemptFromObligationToPay');
+
+    const feeId = validateId(feeIdRaw);
+    const year = validateYear(yearRaw);
+    const plotId = validateId(plotIdRaw);
+    const payerNames = validatePayerNames(payerNamesRaw);
+    const plotAreaFee = validateFeeRate(plotAreaFeeRaw);
+    const membershipFee = validateFeeRate(membershipFeeRaw);
+    const wasteFee = validateFeeRate(wasteFeeRaw);
+    const electricityFee =
+        electricityFeeRaw === null || electricityFeeRaw === ''
+            ? null
+            : validateFeeRate(electricityFeeRaw);
+    const isExemptFromObligationToPay = validateCheckbox(isExemptFromObligationToPayRaw);
+
+    return {
+        feeId,
+        year,
+        plotId,
+        payerNames,
         plotAreaFee,
         membershipFee,
         wasteFee,

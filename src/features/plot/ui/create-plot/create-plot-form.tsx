@@ -49,12 +49,14 @@ export function CreatePlotForm({ onSubmit, loading, errorMsg }: CreatePlotFormPr
                         htmlFor="plotArea"
                         className="text-sm font-medium sm:justify-self-end sm:pt-2"
                     >
-                        Powierzchnia
+                        <span aria-hidden="true">*</span> Powierzchnia{' '}
+                        <span className="sr-only">(wymagane)</span>
                     </label>
                     <input
                         id="plotArea"
                         type="text"
                         name="plotArea"
+                        required
                         className="input-form w-full min-w-0"
                     />
                     {/* --- Is Leasable --- */}

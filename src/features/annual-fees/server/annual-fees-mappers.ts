@@ -3,6 +3,7 @@ import { annualFeesRepository } from '@/features/annual-fees/infrastructure/annu
 import {
     CreatedAnnualFeeResponse,
     GetAnnualFeesDetailsListResponse,
+    UpdatedAnnualFeeResponse,
 } from '@/features/annual-fees/server/annual-fees-api-response';
 
 /** Maps the annual fee details list query results (from database) to the client response. */
@@ -12,7 +13,7 @@ export function mapToAnnualFeesDetailsList(
     return input.map((annualFee) => ({
         id: annualFee.id,
         year: annualFee.year,
-        plot: annualFee.plot,
+        plotId: annualFee.plot.id,
         payerNames: annualFee.payerNamesSnapshot,
         isExemptFromObligationToPay: annualFee.isExemptFromObligationToPay,
         plotAreaFee: annualFee.plotAreaFee.toNumber(),
@@ -23,13 +24,28 @@ export function mapToAnnualFeesDetailsList(
 }
 
 export function mapToCreatedAnnualFee(
-    input: Awaited<ReturnType<typeof annualFeesRepository.create>>,
-    plotNumber: string
+    input: Awaited<ReturnType<typeof annualFeesRepository.create>>
 ): CreatedAnnualFeeResponse {
     return {
         id: input.id,
         year: input.year,
-        plot: { id: input.plotId, number: plotNumber },
+        plotId: input.plotId,
+        payerNames: input.payerNamesSnapshot,
+        isExemptFromObligationToPay: input.isExemptFromObligationToPay,
+        plotAreaFee: input.plotAreaFee.toNumber(),
+        membershipFee: input.membershipFee.toNumber(),
+        wasteFee: input.wasteFee.toNumber(),
+        electricityFee: input.electricityFee ? input.electricityFee.toNumber() : null,
+    };
+}
+
+export function mapToUpdatedAnnualFee(
+    input: Awaited<ReturnType<typeof annualFeesRepository.update>>
+): UpdatedAnnualFeeResponse {
+    return {
+        id: input.id,
+        year: input.year,
+        plotId: input.plotId,
         payerNames: input.payerNamesSnapshot,
         isExemptFromObligationToPay: input.isExemptFromObligationToPay,
         plotAreaFee: input.plotAreaFee.toNumber(),

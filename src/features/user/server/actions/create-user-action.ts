@@ -46,7 +46,10 @@ export async function createUser(formData: FormData): Promise<ActionResult<Creat
         });
 
         revalidateTag('users');
-        revalidateTag('plots');
+        revalidateTag('plots'); //REVIEW: Is it needed?
+        if (leasePlotIds.length > 0 || jointlyUsedPlotIds.length > 0) {
+            revalidateTag('available-plots-for-assignable-fee');
+        }
 
         // NOTE: The login and password are returned because they are needed to be passed on to the user for whom the account was created.
         return {

@@ -48,12 +48,12 @@ export function validatePlotNumber(value: unknown): string {
 }
 
 /** Normalizes and validates a plot area. */
-export function validatePlotArea(value: unknown): number | null {
+export function validatePlotArea(value: unknown): number {
     if (typeof value !== 'string') {
         throw new DomainError(ErrorCode.INVALID_INPUT);
     }
 
-    let normalized: number | null = null;
+    let normalized: number = 0;
 
     if (value.trim() !== '') {
         normalized = Number(value.trim());
