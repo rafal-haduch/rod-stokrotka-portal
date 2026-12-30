@@ -14,6 +14,8 @@ const getCachedAnnualFeesDetailsList = unstable_cache(
         const result = await annualFeesRepository.findAllAnnualFeesDetails();
         return mapToAnnualFeesDetailsList(result);
     },
+    // Bump this key when the cached response shape changes so old flat plotId payloads
+    // cannot be returned after switching the client contract to plot: { id, number }.
     ['annual-fees-table-rows'],
     {
         revalidate: 60 * 60 * 24 * 30, // 30 days

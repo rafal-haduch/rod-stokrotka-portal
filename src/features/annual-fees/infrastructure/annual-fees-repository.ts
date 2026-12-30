@@ -27,6 +27,10 @@ interface UpdateAnnualFeeData {
     isExemptFromObligationToPay: boolean;
 }
 
+interface DeleteAnnualFeeData {
+    feeId: number;
+}
+
 interface GenerateAnnualFeeListData {
     plotId: number;
     year: number;
@@ -58,6 +62,7 @@ export const annualFeesRepository = {
                 electricityFee,
                 isExemptFromObligationToPay,
             },
+            include: { plot: { select: { id: true, number: true } } },
         });
     },
 
@@ -84,6 +89,13 @@ export const annualFeesRepository = {
                 electricityFee,
                 isExemptFromObligationToPay,
             },
+            include: { plot: { select: { id: true, number: true } } },
+        });
+    },
+
+    async delete({ feeId }: DeleteAnnualFeeData) {
+        return prisma.fee.delete({
+            where: { id: feeId },
         });
     },
 

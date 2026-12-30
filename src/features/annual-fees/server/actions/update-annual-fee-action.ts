@@ -13,7 +13,7 @@ import { parseUpdateAnnualFeeInput } from '@/features/annual-fees/server/annual-
 import { annualFeesRepository } from '@/features/annual-fees/infrastructure/annual-fees-repository';
 import { mapToUpdatedAnnualFee } from '@/features/annual-fees/server/annual-fees-mappers';
 
-/** Updates a annual fee  and returns. */
+/** Updates an annual fee and returns the complete table row. */
 export async function updateAnnualFee(
     formData: FormData
 ): Promise<ActionResult<UpdatedAnnualFeeResponse>> {
@@ -47,7 +47,6 @@ export async function updateAnnualFee(
 
         revalidateTag('annual-fees');
 
-        // NOTE: The login and password are returned because they are needed to be passed on to the user for whom the account was created.
         return {
             success: true,
             data: mapToUpdatedAnnualFee(result),

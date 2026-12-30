@@ -55,8 +55,8 @@ export default function AnnualFeesPanelView({
     const eligiblePlotIds = new Set(plotsWhichFeeCanBeAssigned.map((plot) => plot.id));
     const currentYearFeePlotIds = new Set(
         annualFeeRows
-            .filter((fee) => fee.year === currentYear && eligiblePlotIds.has(fee.plotId))
-            .map((fee) => fee.plotId)
+            .filter((fee) => fee.year === currentYear && eligiblePlotIds.has(fee.plot.id))
+            .map((fee) => fee.plot.id)
     );
     const missingCurrentYearFees = plotsWhichFeeCanBeAssigned.filter(
         (plot) => !currentYearFeePlotIds.has(plot.id)
@@ -79,36 +79,12 @@ export default function AnnualFeesPanelView({
     };
 
     const addAnnualFeeInTable = (createdAnnualFee: CreatedAnnualFeeResponse) => {
-        const newAnnualFee: AnnualFeeDetails = {
-            id: createdAnnualFee.id,
-            year: createdAnnualFee.year,
-            plotId: createdAnnualFee.plotId,
-            payerNames: createdAnnualFee.payerNames,
-            isExemptFromObligationToPay: createdAnnualFee.isExemptFromObligationToPay,
-            plotAreaFee: createdAnnualFee.plotAreaFee,
-            membershipFee: createdAnnualFee.membershipFee,
-            wasteFee: createdAnnualFee.wasteFee,
-            electricityFee: createdAnnualFee.electricityFee,
-        };
-
-        setAnnualFeeRows((prev) => [newAnnualFee, ...prev]);
+        setAnnualFeeRows((prev) => [createdAnnualFee, ...prev]);
     };
 
-    const updateUserInTable = (updatedAnnualFee: UpdatedAnnualFeeResponse) => {
-        const editedAnnualFee: AnnualFeeDetails = {
-            id: updatedAnnualFee.id,
-            year: updatedAnnualFee.year,
-            plotId: updatedAnnualFee.plotId,
-            payerNames: updatedAnnualFee.payerNames,
-            isExemptFromObligationToPay: updatedAnnualFee.isExemptFromObligationToPay,
-            plotAreaFee: updatedAnnualFee.plotAreaFee,
-            membershipFee: updatedAnnualFee.membershipFee,
-            wasteFee: updatedAnnualFee.wasteFee,
-            electricityFee: updatedAnnualFee.electricityFee,
-        };
-
+    const updateAnnualFeeInTable = (updatedAnnualFee: UpdatedAnnualFeeResponse) => {
         setAnnualFeeRows((prev) =>
-            prev.map((u) => (u.id === editedAnnualFee.id ? editedAnnualFee : u))
+            prev.map((fee) => (fee.id === updatedAnnualFee.id ? updatedAnnualFee : fee))
         );
     };
 
@@ -215,7 +191,7 @@ export default function AnnualFeesPanelView({
                     onClose={() => closeModal()}
                     onAnnualFeeUpdated={(updatedAnnualFeeRow: UpdatedAnnualFeeResponse) => {
                         closeModal();
-                        updateUserInTable(updatedAnnualFeeRow);
+                        updateAnnualFeeInTable(updatedAnnualFeeRow);
                     }}
                 />
             )}

@@ -46,9 +46,13 @@ export function AnnualFeesTable({
             <tbody>
                 {annualFeesList.map((annualFeeItem) => (
                     <tr key={annualFeeItem.id} onClick={() => handleRowClick(annualFeeItem)}>
-                        <td>{annualFeeItem.plotId}</td>
+                        <td>{annualFeeItem.plot.number}</td>
                         <td>{annualFeeItem.payerNames}</td>
-                        <td>{annualFeeItem.electricityFee ? annualFeeItem.electricityFee : ''}</td>
+                        <td>
+                            {annualFeeItem.electricityFee
+                                ? formatPrice(annualFeeItem.electricityFee)
+                                : ''}
+                        </td>
                         <td>
                             {formatPrice(
                                 annualFeeItem.plotAreaFee +

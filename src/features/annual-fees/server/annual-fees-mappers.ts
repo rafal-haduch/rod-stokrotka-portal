@@ -2,6 +2,7 @@ import { AnnualFeesDetailsListFromDb } from '@/features/annual-fees/infrastructu
 import { annualFeesRepository } from '@/features/annual-fees/infrastructure/annual-fees-repository';
 import {
     CreatedAnnualFeeResponse,
+    DeletedAnnualFeeResponse,
     GetAnnualFeesDetailsListResponse,
     UpdatedAnnualFeeResponse,
 } from '@/features/annual-fees/server/annual-fees-api-response';
@@ -13,7 +14,7 @@ export function mapToAnnualFeesDetailsList(
     return input.map((annualFee) => ({
         id: annualFee.id,
         year: annualFee.year,
-        plotId: annualFee.plot.id,
+        plot: { id: annualFee.plot.id, number: annualFee.plot.number },
         payerNames: annualFee.payerNamesSnapshot,
         isExemptFromObligationToPay: annualFee.isExemptFromObligationToPay,
         plotAreaFee: annualFee.plotAreaFee.toNumber(),
@@ -29,13 +30,13 @@ export function mapToCreatedAnnualFee(
     return {
         id: input.id,
         year: input.year,
-        plotId: input.plotId,
+        plot: { id: input.plot.id, number: input.plot.number },
         payerNames: input.payerNamesSnapshot,
         isExemptFromObligationToPay: input.isExemptFromObligationToPay,
         plotAreaFee: input.plotAreaFee.toNumber(),
         membershipFee: input.membershipFee.toNumber(),
         wasteFee: input.wasteFee.toNumber(),
-        electricityFee: input.electricityFee ? input.electricityFee.toNumber() : null,
+        electricityFee: input.electricityFee?.toNumber() ?? null,
     };
 }
 
@@ -45,12 +46,20 @@ export function mapToUpdatedAnnualFee(
     return {
         id: input.id,
         year: input.year,
-        plotId: input.plotId,
+        plot: { id: input.plot.id, number: input.plot.number },
         payerNames: input.payerNamesSnapshot,
         isExemptFromObligationToPay: input.isExemptFromObligationToPay,
         plotAreaFee: input.plotAreaFee.toNumber(),
         membershipFee: input.membershipFee.toNumber(),
         wasteFee: input.wasteFee.toNumber(),
-        electricityFee: input.electricityFee ? input.electricityFee.toNumber() : null,
+        electricityFee: input.electricityFee?.toNumber() ?? null,
+    };
+}
+
+export function mapToDeletedAnnualFee(
+    input: Awaited<ReturnType<typeof annualFeesRepository.delete>>
+): DeletedAnnualFeeResponse {
+    return {
+        id: input.id,
     };
 }

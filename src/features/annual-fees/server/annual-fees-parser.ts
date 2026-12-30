@@ -1,8 +1,7 @@
-import { validatePayerNames } from '@/features/annual-fees/server/fee-validations';
+import { validateFeeRate, validatePayerNames } from '@/features/annual-fees/server/fee-validations';
 import { DomainError } from '@/server/error/domain-error';
 import { ErrorCode } from '@/server/error/error-codes';
 import { validateCheckbox } from '@/server/helpers/validate-checkbox';
-import { validateFeeRate } from '@/server/helpers/validate-fee-rate';
 import { validateId } from '@/server/helpers/validate-id';
 import { validateYear } from '@/server/helpers/validate-year';
 
@@ -104,5 +103,15 @@ export function parseUpdateAnnualFeeInput(formData: FormData) {
         wasteFee,
         electricityFee,
         isExemptFromObligationToPay,
+    };
+}
+
+export function parseDeleteAnnualFeeInput(formData: FormData) {
+    const feeIdRaw = formData.get('id');
+
+    const feeId = validateId(feeIdRaw);
+
+    return {
+        feeId,
     };
 }

@@ -26,7 +26,7 @@ export default function ReadAnnualFeeView({ annualFee, onRequestEdit }: ReadAnnu
 
             <dl className="divide-surface-border/40 border-surface-border divide-y rounded-2xl border-2 px-4 text-sm sm:px-5">
                 <Field term="Opłata za rok:">{annualFee.year}</Field>
-                <Field term="Numer działki:">{annualFee.plotId}</Field>
+                <Field term="Numer działki:">{annualFee.plot.number}</Field>
                 <Field term="Przypisani płatnicy:">{annualFee.payerNames}</Field>
                 <Field term="Zwolniona z obowiązku do zapłaty:">
                     {getBooleanLabel(annualFee.isExemptFromObligationToPay)}

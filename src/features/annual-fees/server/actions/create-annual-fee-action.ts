@@ -16,7 +16,7 @@ import { annualFeesRepository } from '@/features/annual-fees/infrastructure/annu
 import { plotRepository } from '@/features/plot/infrastructure/plot-repository';
 import { mapToCreatedAnnualFee } from '@/features/annual-fees/server/annual-fees-mappers';
 
-/** Creates a user, assigns plots, and returns the generated credentials. */
+/** Creates an annual fee and returns the complete table row. */
 export async function createAnnualFee(
     formData: FormData
 ): Promise<ActionResult<CreatedAnnualFeeResponse>> {
@@ -66,7 +66,6 @@ export async function createAnnualFee(
 
         revalidateTag('annual-fees');
 
-        // NOTE: The login and password are returned because they are needed to be passed on to the user for whom the account was created.
         return {
             success: true,
             data: mapToCreatedAnnualFee(createdAnnualFee),

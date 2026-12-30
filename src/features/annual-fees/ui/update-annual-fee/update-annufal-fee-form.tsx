@@ -68,7 +68,7 @@ export default function UpdateAnnualFeeForm({
                         id="plotId"
                         name="plotId"
                         options={plotsWhichFeeCanBeAssigned}
-                        defaultValue={annualFee.plotId}
+                        defaultValue={annualFee.plot.id}
                         required
                     />
                     {/* --- Payer Names --- */}
